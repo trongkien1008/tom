@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Website bốc thông điệp Tarot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e9e6f2;
+        --bg-2: #ddd6ec;
+        --surface: rgba(255, 253, 248, 0.72);
+        --surface-solid: #fffdf8;
+        --ink: #241d3a;
+        --ink-soft: #5a5175;
+        --line: rgba(62, 48, 110, 0.18);
+        --gold: #a97c1f;
+        --gold-bright: #c99a2e;
+        --gold-ink: #2a1e05;
+        --plum: #3b2a63;
+        --chip: rgba(255, 253, 248, 0.65);
+        --chip-on: #3b2a63;
+        --chip-on-ink: #f5edd8;
+        --shadow: 0 24px 50px -18px rgba(43, 30, 84, 0.35);
+        --star: rgba(80, 62, 140, 0.35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0e1d;
+          --bg-2: #12142a;
+          --surface: rgba(24, 26, 48, 0.72);
+          --surface-solid: #171a33;
+          --ink: #efe9d8;
+          --ink-soft: #b3abd0;
+          --line: rgba(201, 170, 90, 0.22);
+          --gold: #d3a83f;
+          --gold-bright: #e6c25c;
+          --gold-ink: #241a04;
+          --plum: #241a47;
+          --chip: rgba(30, 33, 60, 0.7);
+          --chip-on: #d3a83f;
+          --chip-on-ink: #241a04;
+          --shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.65);
+          --star: rgba(240, 226, 180, 0.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Be Vietnam Pro", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1.5px 1.5px at 12% 8%, var(--star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 28% 22%, var(--star) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 72% 6%, var(--star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 86% 18%, var(--star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 45% 12%, var(--star) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 94% 42%, var(--star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 6% 48%, var(--star) 50%, transparent 51%),
+          radial-gradient(1px 1px at 63% 34%, var(--star) 50%, transparent 51%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 56px; }
+      .brand {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+        font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft);
+      }
+      .brand strong { color: var(--gold); font-weight: 700; }
+      header.hero { text-align: center; margin: 34px auto 30px; max-width: 720px; }
+      .moon-line { color: var(--gold); font-size: 20px; letter-spacing: 0.6em; margin-bottom: 10px; }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600; font-size: clamp(34px, 6vw, 56px); line-height: 1.12; margin: 0 0 14px;
+      }
+      h1 em { color: var(--gold); font-style: italic; }
+      .hero p { color: var(--ink-soft); font-size: 16px; line-height: 1.65; margin: 0; }
+      .layout { display: grid; grid-template-columns: 348px 1fr; gap: 24px; align-items: start; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+        padding: 22px; backdrop-filter: blur(8px); box-shadow: var(--shadow);
+      }
+      .controls { position: sticky; top: 20px; }
+      .field { margin-bottom: 20px; }
+      .field > label, .field > .label {
+        display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px;
+      }
+      textarea {
+        width: 100%; min-height: 64px; resize: vertical; border-radius: 14px;
+        border: 1px solid var(--line); background: var(--surface-solid); color: var(--ink);
+        font: inherit; font-size: 15px; line-height: 1.5; padding: 12px 14px;
+      }
+      textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        appearance: none; border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+        font: inherit; font-size: 14px; font-weight: 500; padding: 9px 15px; border-radius: 999px;
+        cursor: pointer; min-height: 40px; transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .chip:hover { border-color: var(--gold); }
+      .chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: transparent; font-weight: 600; }
+      .segmented { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: var(--chip); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
+      .segmented button {
+        appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 13.5px; font-weight: 600; padding: 10px 4px; border-radius: 10px;
+        cursor: pointer; min-height: 42px; line-height: 1.3;
+      }
+      .segmented button[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); }
+      .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      .toggle-row .t-label { font-size: 14.5px; font-weight: 500; }
+      .toggle-row .t-sub { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; line-height: 1.45; }
+      .switch {
+        appearance: none; flex: none; width: 56px; min-height: 44px; margin: 0; padding: 7px 2px;
+        background: transparent; border: 0; cursor: pointer; border-radius: 999px;
+      }
+      .switch .track {
+        display: block; width: 52px; height: 30px; border-radius: 999px; background: var(--chip);
+        border: 1px solid var(--line); position: relative; transition: background 0.2s; pointer-events: none;
+      }
+      .switch .track::after {
+        content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--ink-soft); transition: transform 0.2s, background 0.2s;
+      }
+      .switch[aria-checked="true"] .track { background: var(--chip-on); }
+      .switch[aria-checked="true"] .track::after { transform: translateX(22px); background: var(--chip-on-ink); }
+      .switch:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .draw-btn {
+        width: 100%; appearance: none; border: 0; cursor: pointer; min-height: 56px;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: var(--gold-ink);
+        font: inherit; font-size: 17px; font-weight: 700; letter-spacing: 0.02em;
+        border-radius: 16px; box-shadow: 0 12px 26px -10px rgba(160, 118, 30, 0.65);
+        transition: transform 0.15s, filter 0.15s;
+      }
+      .draw-btn:hover:not(:disabled) { filter: brightness(1.06); }
+      .draw-btn:active:not(:disabled) { transform: translateY(1px); }
+      .draw-btn:disabled { opacity: 0.65; cursor: wait; }
+      .hint { text-align: center; font-size: 13px; color: var(--ink-soft); margin: 12px 4px 0; line-height: 1.55; }
+
+      .stage { position: relative; padding: 34px 18px 30px; overflow: hidden; }
+      .arch {
+        position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+        width: min(460px, 88%); height: 92%; border: 1px solid var(--line);
+        border-radius: 999px 999px 18px 18px; pointer-events: none;
+      }
+      .arch::after {
+        content: ""; position: absolute; inset: 12px; border: 1px solid var(--line);
+        border-radius: 999px 999px 14px 14px;
+      }
+      .stage-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+      .stage-prompt { text-align: center; color: var(--ink-soft); font-size: 15px; line-height: 1.65; max-width: 420px; margin: 22px 0 0; }
+      .stage-prompt strong { color: var(--ink); font-family: "Playfair Display", serif; font-size: 19px; display: block; margin-bottom: 6px; font-weight: 600; }
+
+      .deck-fan { position: relative; width: 300px; height: 378px; margin-top: 6px; }
+      .deck-fan .fan-card { position: absolute; left: 50%; top: 8px; width: 190px; aspect-ratio: 7 / 12; margin-left: -95px; transition: transform 0.5s ease; container-type: inline-size; }
+      .deck-fan .fan-card:nth-child(1) { transform: rotate(-13deg) translateX(-52px) translateY(14px); }
+      .deck-fan .fan-card:nth-child(2) { transform: rotate(0deg); z-index: 2; }
+      .deck-fan .fan-card:nth-child(3) { transform: rotate(13deg) translateX(52px) translateY(14px); }
+      .deck-fan.shuffling .fan-card:nth-child(1) { animation: shuf1 0.75s ease-in-out; }
+      .deck-fan.shuffling .fan-card:nth-child(2) { animation: shuf2 0.75s ease-in-out; }
+      .deck-fan.shuffling .fan-card:nth-child(3) { animation: shuf3 0.75s ease-in-out; }
+      @keyframes shuf1 { 0%,100% { transform: rotate(-13deg) translateX(-52px) translateY(14px); } 35% { transform: rotate(6deg) translateX(30px) translateY(-8px); } 70% { transform: rotate(-4deg) translateX(-18px) translateY(4px); } }
+      @keyframes shuf2 { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(-8deg) translateX(-36px) translateY(6px); } 70% { transform: rotate(5deg) translateX(22px) translateY(-6px); } }
+      @keyframes shuf3 { 0%,100% { transform: rotate(13deg) translateX(52px) translateY(14px); } 35% { transform: rotate(-6deg) translateX(-30px) translateY(-8px); } 70% { transform: rotate(4deg) translateX(18px) translateY(4px); } }
+
+      .cards-row { display: none; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 28px); width: 100%; }
+      .cards-row.show { display: flex; }
+      .card-slot { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .pos-label { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); text-align: center; }
+      .tarot-card { width: min(258px, 70vw); aspect-ratio: 7 / 12; perspective: 1200px; container-type: inline-size; }
+      .cards-row.three .tarot-card { width: min(196px, 29vw); }
+      .card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.3, 0.7, 0.3, 1); }
+      .tarot-card.flipped .card-inner { transform: rotateY(180deg); }
+      .card-face {
+        position: absolute; inset: 0; border-radius: 6.5cqw; backface-visibility: hidden;
+        -webkit-backface-visibility: hidden; overflow: hidden;
+        box-shadow: 0 22px 40px -14px rgba(10, 6, 30, 0.55);
+      }
+      .card-back {
+        background:
+          radial-gradient(1.2px 1.2px at 22% 18%, rgba(240,226,180,0.8) 50%, transparent 51%),
+          radial-gradient(1px 1px at 78% 30%, rgba(240,226,180,0.7) 50%, transparent 51%),
+          radial-gradient(1.2px 1.2px at 64% 76%, rgba(240,226,180,0.7) 50%, transparent 51%),
+          radial-gradient(1px 1px at 30% 84%, rgba(240,226,180,0.6) 50%, transparent 51%),
+          linear-gradient(160deg, #2c1f57 0%, #1a123d 55%, #120b2e 100%);
+        border: 1px solid #c9a84c;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .card-back::before {
+        content: ""; position: absolute; inset: 4.5cqw; border: 1px solid rgba(201, 168, 76, 0.75);
+        border-radius: 4.5cqw;
+      }
+      .card-back::after {
+        content: ""; position: absolute; inset: 7.5cqw; border: 1px solid rgba(201, 168, 76, 0.4);
+        border-radius: 3.5cqw;
+      }
+      .card-back svg { width: 42cqw; height: auto; color: #e3c878; position: relative; z-index: 1; }
+      .fan-card .card-back { position: relative; width: 100%; height: 100%; border-radius: 13px; }
+      .card-front {
+        transform: rotateY(180deg);
+        background: linear-gradient(175deg, #fdf8ea 0%, #f6ecd2 58%, #efe0ba 100%);
+        border: 1px solid #b08d3e; color: #2e2447;
+      }
+      .front-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 7cqw 6cqw 6cqw; }
+      .front-inner::before {
+        content: ""; position: absolute; inset: 3.6cqw; border: 1.5px solid var(--accent, #a97c1f);
+        border-radius: 4.5cqw; opacity: 0.85; pointer-events: none;
+      }
+      .front-inner::after {
+        content: ""; position: absolute; inset: 5.6cqw; border: 1px solid var(--accent, #a97c1f);
+        border-radius: 3.6cqw; opacity: 0.45; pointer-events: none;
+      }
+      .front-inner.reversed { transform: rotate(180deg); }
+      .card-numeral { font-family: "Playfair Display", serif; font-size: 6.2cqw; letter-spacing: 0.28em; color: var(--accent, #a97c1f); font-weight: 700; margin-left: 0.28em; }
+      .card-emblem {
+        margin-top: 5cqw; width: 52cqw; height: 52cqw; border-radius: 999px 999px 4cqw 4cqw;
+        border: 1.5px solid var(--accent, #a97c1f);
+        background:
+          radial-gradient(1px 1px at 24% 26%, rgba(46,36,71,0.35) 50%, transparent 51%),
+          radial-gradient(1px 1px at 76% 20%, rgba(46,36,71,0.3) 50%, transparent 51%),
+          radial-gradient(1px 1px at 66% 72%, rgba(46,36,71,0.25) 50%, transparent 51%),
+          linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0));
+        display: flex; align-items: center; justify-content: center; color: var(--accent, #a97c1f);
+      }
+      .card-emblem svg { width: 34cqw; height: 34cqw; }
+      .card-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: 9.6cqw; line-height: 1.15; text-align: center; margin-top: 6cqw; }
+      .card-en { font-size: 4.4cqw; letter-spacing: 0.3em; text-transform: uppercase; color: #7a6a45; margin-top: 2cqw; margin-left: 0.3em; text-align: center; }
+      .card-rule { width: 30cqw; border-top: 1px solid var(--accent, #a97c1f); margin-top: auto; opacity: 0.7; position: relative; }
+      .card-rule::after { content: "✦"; position: absolute; left: 50%; top: -3.4cqw; transform: translateX(-50%); font-size: 4.6cqw; color: var(--accent, #a97c1f); background: #f6ecd2; padding: 0 1.6cqw; }
+      .card-kw { font-size: 5cqw; font-style: italic; color: #5a4a2e; text-align: center; line-height: 1.45; margin-top: 4.5cqw; padding: 0 2cqw; }
+
+      .result { display: none; margin-top: 24px; }
+      .result.show { display: block; animation: rise 0.6s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .result-head { text-align: center; margin-bottom: 18px; }
+      .result-head .r-date { font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+      .result-head .r-question { font-family: "Playfair Display", serif; font-style: italic; font-size: 20px; margin-top: 8px; line-height: 1.45; }
+      .reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+      .reading {
+        border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+        background: var(--surface-solid);
+      }
+      .reading .r-pos { font-size: 11.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+      .reading h3 { font-family: "Playfair Display", serif; font-size: 25px; margin: 6px 0 2px; font-weight: 700; line-height: 1.2; }
+      .reading .r-en { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+      .badge {
+        display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700;
+        padding: 4px 11px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold);
+      }
+      .badge.rev { background: var(--plum); color: #e9dcb8; border-color: transparent; }
+      .kw-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+      .kw-row span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
+      .reading p { font-size: 15px; line-height: 1.72; margin: 12px 0 0; }
+      .reading .tip { border-top: 1px dashed var(--line); padding-top: 12px; }
+      .reading .tip strong { color: var(--gold); }
+      .synthesis { margin-top: 16px; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--surface-solid); }
+      .synthesis h3 { font-family: "Playfair Display", serif; margin: 0 0 8px; font-size: 21px; }
+      .synthesis p { margin: 0; font-size: 15px; line-height: 1.72; }
+      .result-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+      .ghost-btn {
+        appearance: none; border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+        font: inherit; font-size: 14.5px; font-weight: 600; padding: 11px 20px; border-radius: 999px;
+        cursor: pointer; min-height: 44px;
+      }
+      .ghost-btn:hover { border-color: var(--gold); }
+      .story-btn {
+        appearance: none; border: 0; cursor: pointer; min-height: 44px;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: var(--gold-ink);
+        font: inherit; font-size: 14.5px; font-weight: 700; padding: 11px 22px; border-radius: 999px;
+        box-shadow: 0 10px 22px -10px rgba(160, 118, 30, 0.65);
+      }
+      .story-btn:hover:not(:disabled) { filter: brightness(1.06); }
+      .story-btn:disabled { opacity: 0.65; cursor: wait; }
+      .story-note { text-align: center; font-size: 12.5px; color: var(--ink-soft); margin: 10px 0 0; }
+      .story-modal {
+        position: fixed; inset: 0; z-index: 50; display: none;
+        align-items: center; justify-content: center; padding: 18px;
+        background: rgba(8, 6, 20, 0.8); backdrop-filter: blur(6px);
+        padding-bottom: max(18px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .story-modal.open { display: flex; }
+      .story-panel { display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 100%; }
+      .story-panel img {
+        height: min(68vh, 640px); aspect-ratio: 9 / 16; width: auto; max-width: 92vw;
+        border-radius: 18px; border: 1px solid rgba(224, 188, 98, 0.5);
+        box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.8); background: #14102e;
+      }
+      .story-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .story-actions a.story-btn { text-decoration: none; display: inline-flex; align-items: center; }
+      .story-modal .ghost-btn { background: rgba(255, 253, 248, 0.1); color: #f3ead2; border-color: rgba(243, 234, 210, 0.35); }
+      .story-modal-note { color: #c9c2e0; font-size: 13px; text-align: center; margin: 0; max-width: 380px; line-height: 1.55; }
+      .history { display: none; margin-top: 24px; text-align: center; }
+      .history.show { display: block; }
+      .history .h-label { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+      .history ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      .history li { font-size: 13px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); }
+      footer { text-align: center; color: var(--ink-soft); font-size: 13px; line-height: 1.65; margin-top: 38px; }
+      footer .sig { font-family: "Playfair Display", serif; font-style: italic; font-size: 15px; color: var(--gold); }
+
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; }
+        .controls { position: static; order: 2; }
+        .stage-wrap { order: 1; }
+        .wrap { padding: 20px 14px 48px; }
+        header.hero { margin: 24px auto 22px; }
+        .deck-fan { width: 260px; height: 340px; }
+        .deck-fan .fan-card { width: 168px; margin-left: -84px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand">
+        <span><strong>Góc nhỏ của NTK</strong></span>
+        <span>Tarot Rider–Waite · 78 lá</span>
+      </div>
+
+      <header class="hero">
+        <div class="moon-line" aria-hidden="true">☾ ✦ ☽</div>
+        <h1>Một lá bài cho điều<br />bạn đang <em>nghĩ</em></h1>
+        <p>Hít một hơi thật chậm, nghĩ về câu hỏi của mình, rồi bốc một lá. Bài không phán quyết thay bạn — nó chỉ soi một góc mà có khi bạn đang né tránh.</p>
+      </header>
+
+      <div class="layout">
+        <section class="panel controls" aria-label="Tuỳ chọn bốc bài">
+          <div class="field">
+            <label for="question">Câu hỏi của bạn <span style="text-transform:none; letter-spacing:0; font-weight:500;">(không bắt buộc)</span></label>
+            <textarea id="question" maxlength="160" placeholder="Ví dụ: Mình có nên nhận công việc mới này không?"></textarea>
+          </div>
+
+          <div class="field">
+            <span class="label" id="topic-label">Khía cạnh muốn hỏi</span>
+            <div class="chips" role="group" aria-labelledby="topic-label" id="topics"></div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="mode-label">Cách bốc</span>
+            <div class="segmented" role="group" aria-labelledby="mode-label" id="modes">
+              <button type="button" data-mode="one" aria-pressed="true">1 lá<br />thông điệp</button>
+              <button type="button" data-mode="three" aria-pressed="false">Trải 3 lá<br />quá khứ–tương lai</button>
+              <button type="button" data-mode="daily" aria-pressed="false">Lá bài<br />hôm nay</button>
+            </div>
+          </div>
+
+          <div class="field toggle-row">
+            <div>
+              <div class="t-label">Cho phép bài ngược</div>
+              <div class="t-sub">Lá ngược thường nói về năng lượng bị tắc, hoặc một điều đang quay vào bên trong.</div>
+            </div>
+            <button type="button" class="switch" id="allow-reversed" role="switch" aria-checked="true" aria-label="Cho phép bài ngược">
+              <span class="track" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <button type="button" class="draw-btn" id="draw-btn">✦ &nbsp;Xáo bài &amp; bốc</button>
+          <p class="hint" id="mode-hint">Bốc một lá ngẫu nhiên trong bộ 78 lá để nhận thông điệp lúc này.</p>
+        </section>
+
+        <div class="stage-wrap">
+          <section class="panel stage" aria-label="Bàn bài">
+            <div class="arch" aria-hidden="true"></div>
+            <div class="stage-inner">
+              <div class="deck-fan" id="deck-fan" aria-hidden="true"></div>
+              <div class="cards-row" id="cards-row"></div>
+              <p class="stage-prompt" id="stage-prompt">
+                <strong>Bộ bài đang chờ bạn</strong>
+                Nghĩ về điều mình muốn hỏi, rồi bấm “Xáo bài &amp; bốc”. Lá bài đầu tiên hiện ra là lá dành cho bạn.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel result" id="result" aria-live="polite"></section>
+
+          <div class="history" id="history">
+            <span class="h-label">Những lần bốc gần đây</span>
+            <ul id="history-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>Tarot là tấm gương để soi chiếu bản thân, không phải lời tiên tri tuyệt đối.<br />
+        Điều quan trọng nhất vẫn là lựa chọn của chính bạn.</p>
+        <p class="sig">— Góc nhỏ của NTK —</p>
+      </footer>
+    </div>
+
+    <div class="story-modal" id="story-modal" role="dialog" aria-modal="true" aria-label="Ảnh thông điệp 9:16 cho story" hidden>
+      <div class="story-panel">
+        <img id="story-img" alt="Ảnh thông điệp Tarot khổ dọc 9:16 để đăng story" />
+        <div class="story-actions">
+          <a class="story-btn" id="story-download" href="#" download>Tải ảnh PNG</a>
+          <button type="button" class="ghost-btn" id="story-share" hidden>Chia sẻ…</button>
+          <button type="button" class="ghost-btn" id="story-close">Đóng</button>
+        </div>
+        <p class="story-modal-note">Ảnh 1080 × 1920, vừa khung story Facebook, Instagram và TikTok. Nếu nút tải không chạy trên điện thoại, hãy nhấn giữ vào ảnh để lưu về máy.</p>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ---------- Biểu tượng vẽ tay (SVG nét) ---------- */
+      function svgIcon(inner) {
+        return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+      }
+      var ICONS = {
+        feather: '<path d="M46 8C32 12 18 26 14 46l-2 8 8-2C40 48 52 34 54 16l1-9-9 1z"/><path d="M16 48C24 36 36 24 48 16"/>',
+        wand: '<path d="M14 50L42 22"/><path d="M48 6l2.2 5.8L56 14l-5.8 2.2L48 22l-2.2-5.8L40 14l5.8-2.2L48 6z"/><circle cx="20" cy="14" r="1.6" fill="currentColor"/><circle cx="54" cy="34" r="1.6" fill="currentColor"/>',
+        crescent: '<path d="M44 8a24 24 0 1 0 12 34A19 19 0 0 1 44 8z"/><path d="M48 12l1.4 3.6L53 17l-3.6 1.4L48 22l-1.4-3.6L43 17l3.6-1.4L48 12z"/>',
+        flower: '<circle cx="32" cy="32" r="5"/><path d="M32 10a7 9 0 0 1 0 17 7 9 0 0 1 0-17z"/><path d="M32 54a7 9 0 0 1 0-17 7 9 0 0 1 0 17z"/><path d="M10 32a9 7 0 0 1 17 0 9 7 0 0 1-17 0z"/><path d="M54 32a9 7 0 0 1-17 0 9 7 0 0 1 17 0z"/>',
+        crown: '<path d="M10 44l-3-24 15 11L32 14l10 17 15-11-3 24H10z"/><path d="M12 52h40"/>',
+        key: '<circle cx="22" cy="22" r="11"/><path d="M30 30l24 24"/><path d="M44 44l8-2M50 50l7-2"/>',
+        heart: '<path d="M32 54S10 40 10 24a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 16-22 30-22 30z"/>',
+        shield: '<path d="M32 6l20 7v16c0 14-8 23-20 29C20 52 12 43 12 29V13l20-7z"/><path d="M32 16v30M22 26h20"/>',
+        wheel: '<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="6"/><path d="M32 10v16M32 38v16M10 32h16M38 32h16M16 16l11 11M37 37l11 11M48 16L37 27M27 37L16 48"/>',
+        infinity: '<path d="M20 22c-7 0-12 4.5-12 10s5 10 12 10c11 0 13-20 24-20 7 0 12 4.5 12 10s-5 10-12 10c-11 0-13-20-24-20z"/>',
+        lantern: '<path d="M26 8h12M32 8v6"/><rect x="20" y="14" width="24" height="34" rx="4"/><path d="M32 24c4 5 5 8 0 13-5-5-4-8 0-13z"/><path d="M24 56h16"/>',
+        scales: '<path d="M32 8v38M18 56h28M32 46v10"/><path d="M12 16h40"/><path d="M12 16l-7 14h14l-7-14zM52 16l-7 14h14l-7-14z"/><path d="M3 30a9 6 0 0 0 18 0M43 30a9 6 0 0 0 18 0"/>',
+        triangle: '<path d="M32 54L12 16h40L32 54z"/><path d="M32 16v18"/><circle cx="32" cy="40" r="3"/>',
+        skull: '<path d="M18 30a14 15 0 0 1 28 0c0 7-3 10-6 13v7H24v-7c-3-3-6-6-6-13z"/><circle cx="26" cy="31" r="3.2"/><circle cx="38" cy="31" r="3.2"/><path d="M32 38v5"/>',
+        cups: '<path d="M14 14h20c0 9-4 14-10 14S14 23 14 14z"/><path d="M24 28v10M16 44h16"/><path d="M38 40c6-2 12 1 12 1-1 7-5 11-11 11"/><path d="M34 20c4 4 6 8 6 13"/>',
+        horns: '<path d="M14 10c2 12 8 18 18 18s16-6 18-18"/><path d="M14 10l-3-4M50 10l3-4"/><circle cx="32" cy="42" r="11"/><path d="M27 40h.1M37 40h.1" stroke-width="3.4"/>',
+        tower: '<path d="M24 58V22l8-8 8 8v36"/><path d="M18 58h28"/><path d="M46 8l-7 12h6l-6 11"/><rect x="29" y="34" width="6" height="9" rx="3"/>',
+        star: '<path d="M32 6l6.5 17.5L57 25l-14.5 12L47 55 32 44 17 55l4.5-18L7 25l18.5-1.5L32 6z"/>',
+        sun: '<circle cx="32" cy="32" r="11"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>',
+        bell: '<path d="M32 8a4 4 0 0 1 4 4c8 3 12 10 12 20l3 10H13l3-10c0-10 4-17 12-20a4 4 0 0 1 4-4z"/><path d="M26 50a6 6 0 0 0 12 0"/>',
+        wreath: '<circle cx="32" cy="32" r="20" stroke-dasharray="3.5 5"/><path d="M32 22l2.6 6.4L41 29l-5 4.4 1.6 6.6L32 36.4 26.4 40 28 33.4 23 29l6.4-.6L32 22z"/>',
+        gậy: '<path d="M20 56C24 40 30 26 40 12"/><path d="M40 12c4-3 9-3 12 0-2 4-6 6-10 5"/><path d="M30 34c-5 0-9-3-11-7 5-1 9 1 11 5"/>',
+        cốc: '<path d="M16 12h32c0 13-7 21-16 21S16 25 16 12z"/><path d="M32 33v13M22 54h20M32 46c-4 3-7 5-10 8M32 46c4 3 7 5 10 8"/>',
+        kiếm: '<path d="M32 6v34"/><path d="M24 14l8-8 8 8"/><path d="M18 40h28"/><path d="M32 40v10"/><circle cx="32" cy="56" r="3.4"/>',
+        xu: '<circle cx="32" cy="32" r="22"/><path d="M32 19l3.8 8.6L45 29l-7 6 2.2 9L32 39l-8.2 5L26 35l-7-6 9.2-1.4L32 19z"/>'
+      };
+      var MOON_BACK = svgIcon('<path d="M42 10a21 21 0 1 0 10 30A17 17 0 0 1 42 10z"/><path d="M47 14l1.6 4.2L53 20l-4.4 1.8L47 26l-1.6-4.2L41 20l4.4-1.8L47 14z"/><circle cx="20" cy="50" r="1.4" fill="currentColor"/>');
+
+      /* ---------- 22 lá Ẩn Chính ---------- */
+      var MAJORS = [
+        { num:"0", vn:"Kẻ Khờ", en:"The Fool", icon:"feather", accent:"#7a5c1e",
+          kw:["khởi đầu","tự do","tin tưởng"], rkw:["liều lĩnh","thiếu chuẩn bị","do dự"],
+          msg:"Một cánh cửa mới đang mở, và bạn không cần biết hết mọi thứ mới được bước qua. Lá bài này nhắc bạn giữ cái tâm nhẹ như người mới bắt đầu: tò mò, dám thử, và tin rằng mình sẽ học được trên đường đi.",
+          rmsg:"Sự háo hức đang chạy nhanh hơn sự chuẩn bị. Trước khi nhảy, hãy nhìn xuống chân mình một chút — không phải để sợ, mà để biết mình đang đứng ở đâu và cần mang theo điều gì.",
+          tip:"Làm một việc nhỏ mà bạn đã trì hoãn vì sợ chưa đủ giỏi.", rtip:"Kiểm tra lại kế hoạch và túi tiền trước khi quyết định lớn." },
+        { num:"I", vn:"Nhà Ảo Thuật", en:"The Magician", icon:"wand", accent:"#8c3a2b",
+          kw:["ý chí","kỹ năng","hành động"], rkw:["phân tán","tự nghi ngờ","lãng phí tài năng"],
+          msg:"Bạn đã có đủ công cụ trong tay rồi, thứ còn thiếu chỉ là một quyết định rõ ràng. Hãy gọi tên điều mình muốn và bắt đầu bằng hành động cụ thể đầu tiên — năng lượng của bạn đang ở thời điểm tập trung nhất.",
+          rmsg:"Năng lực thì có, nhưng đang bị chia năm xẻ bảy vào quá nhiều hướng. Cũng có thể bạn đang tự hạ thấp mình, hoặc có ai đó đang nói không thật lòng. Hãy thu về một việc quan trọng nhất.",
+          tip:"Viết ra một mục tiêu và bước đầu tiên làm được trong hôm nay.", rtip:"Tắt bớt những việc phụ, giữ lại một ưu tiên duy nhất." },
+        { num:"II", vn:"Nữ Tu Tế", en:"The High Priestess", icon:"crescent", accent:"#3d4a8a",
+          kw:["trực giác","lặng yên","bí mật"], rkw:["bỏ qua trực giác","nhiễu thông tin","giấu kín"],
+          msg:"Câu trả lời chưa nằm ở lời khuyên của người khác, nó nằm trong cảm giác đầu tiên của bạn khi nghĩ về chuyện này. Hãy cho mình một khoảng lặng — điều chưa nói ra đôi khi mới là điều quan trọng nhất.",
+          rmsg:"Bạn đang nghe quá nhiều tiếng ồn bên ngoài nên không còn nghe thấy mình. Hoặc có một thông tin đang bị giấu đi. Đừng vội quyết khi lòng còn rối; hãy đợi đến khi mọi thứ rõ hơn.",
+          tip:"Dành 10 phút không điện thoại, chỉ ngồi yên với câu hỏi của mình.", rtip:"Kiểm chứng lại thông tin trước khi tin hoặc chia sẻ." },
+        { num:"III", vn:"Nữ Hoàng", en:"The Empress", icon:"flower", accent:"#5d7a35",
+          kw:["nuôi dưỡng","sung túc","sáng tạo"], rkw:["bỏ bê bản thân","phụ thuộc","tắc nghẽn sáng tạo"],
+          msg:"Đây là thời gian để nuôi dưỡng: một ý tưởng, một mối quan hệ, hay chính cơ thể của bạn. Mọi thứ đang lớn lên theo nhịp tự nhiên — việc của bạn là chăm sóc đều đặn, không phải thúc ép.",
+          rmsg:"Bạn đang cho đi nhiều hơn nhận lại, hoặc bỏ quên chính mình trong lúc chăm lo cho mọi người. Sự sung túc bắt đầu từ việc bạn cũng được nuôi dưỡng, chứ không chỉ là người nuôi dưỡng.",
+          tip:"Ăn một bữa tử tế, ra ngoài chạm vào cây xanh và nắng.", rtip:"Đặt một giới hạn nhỏ để giữ lại thời gian cho riêng mình." },
+        { num:"IV", vn:"Hoàng Đế", en:"The Emperor", icon:"crown", accent:"#8c3a2b",
+          kw:["cấu trúc","kỷ luật","làm chủ"], rkw:["cứng nhắc","kiểm soát quá mức","thiếu nền tảng"],
+          msg:"Đã đến lúc dựng nền móng: quy tắc rõ ràng, kế hoạch cụ thể và kỷ luật với chính mình. Sự ổn định bạn xây hôm nay sẽ là chỗ dựa cho những bước đi xa hơn sau này.",
+          rmsg:"Hoặc bạn đang siết quá chặt khiến mọi thứ ngột ngạt, hoặc nền tảng đang lỏng lẻo vì thiếu kỷ luật. Quyền lực thật sự là làm chủ được mình trước, không phải kiểm soát người khác.",
+          tip:"Sắp xếp lại một góc làm việc và chốt lịch cho tuần này.", rtip:"Nới lỏng một quy tắc không còn cần thiết nữa." },
+        { num:"V", vn:"Giáo Hoàng", en:"The Hierophant", icon:"key", accent:"#6b4a8a",
+          kw:["truyền thống","học hỏi","niềm tin"], rkw:["phá lệ","tự tìm đường","giáo điều"],
+          msg:"Có một người thầy, một cộng đồng hoặc một cách làm đã được kiểm chứng đang chờ bạn tìm đến. Đừng ngại học theo khuôn mẫu trước — hiểu luật rồi mới phá luật được.",
+          rmsg:"Khuôn mẫu cũ không còn vừa với bạn nữa. Lá bài này cho phép bạn đặt câu hỏi với những điều “ai cũng làm vậy” và tự tìm con đường hợp với mình hơn.",
+          tip:"Hỏi ý kiến một người có kinh nghiệm mà bạn tin tưởng.", rtip:"Thử một cách làm khác hẳn thói quen thường ngày." },
+        { num:"VI", vn:"Đôi Tình Nhân", en:"The Lovers", icon:"heart", accent:"#a03a5c",
+          kw:["lựa chọn","kết nối","giá trị"], rkw:["lệch nhịp","do dự","mâu thuẫn giá trị"],
+          msg:"Đây là lá của một lựa chọn từ trái tim. Điều đúng với giá trị của bạn sẽ khiến bạn thấy nhẹ nhõm, dù nó không phải lựa chọn dễ nhất. Sự kết nối thật bắt đầu từ việc thành thật với chính mình.",
+          rmsg:"Có một sự lệch nhịp: giữa điều bạn muốn và điều bạn đang làm, hoặc giữa hai người. Đừng né tránh cuộc trò chuyện khó — sự im lặng đang làm khoảng cách lớn dần.",
+          tip:"Nói rõ điều mình thật sự muốn, bằng một câu đơn giản.", rtip:"Ngồi lại với nhau và gọi tên điểm đang lệch nhịp." },
+        { num:"VII", vn:"Cỗ Xe", en:"The Chariot", icon:"shield", accent:"#3d4a8a",
+          kw:["quyết tâm","tiến lên","kiểm soát hướng"], rkw:["mất hướng","vội vàng","thiếu kiểm soát"],
+          msg:"Hai lực đang kéo bạn về hai phía, nhưng tay lái vẫn nằm trong tay bạn. Chọn một hướng và đi với tất cả quyết tâm — sự chần chừ mới là thứ làm bạn mệt, không phải con đường.",
+          rmsg:"Bạn đang lao đi mà chưa chắc đã đúng hướng, hoặc để cảm xúc cầm lái thay mình. Chậm lại một nhịp để kiểm tra bản đồ, rồi mới tăng tốc tiếp.",
+          tip:"Chốt một việc quan trọng và làm đến cùng trong hôm nay.", rtip:"Dừng lại, xem lại mục tiêu trước khi đi tiếp." },
+        { num:"VIII", vn:"Sức Mạnh", en:"Strength", icon:"infinity", accent:"#b06a1e",
+          kw:["kiên nhẫn","dịu dàng","bản lĩnh"], rkw:["tự nghi ngờ","nóng nảy","kiệt sức"],
+          msg:"Sức mạnh của bạn lúc này không nằm ở việc gồng lên, mà ở sự kiên nhẫn và dịu dàng — với người khác và với chính mình. Con thú hoang trong lòng sẽ thuần phục khi được lắng nghe, không phải khi bị đánh.",
+          rmsg:"Bạn đang mệt và dễ cáu hơn bình thường, hoặc đang nghi ngờ chính khả năng của mình. Đừng quyết định gì lớn khi đang kiệt sức; nghỉ ngơi cũng là một phần của bản lĩnh.",
+          tip:"Đối xử với mình như với một người bạn đang gặp khó.", rtip:"Ngủ đủ một giấc trước khi xử lý chuyện căng thẳng." },
+        { num:"IX", vn:"Ẩn Sĩ", en:"The Hermit", icon:"lantern", accent:"#4a5568",
+          kw:["suy ngẫm","tìm kiếm","ánh sáng riêng"], rkw:["cô lập","trốn tránh","lạc lối"],
+          msg:"Bạn cần một khoảng lặng để nghe rõ tiếng lòng mình, tránh xa ồn ào một thời gian. Ánh đèn bạn cầm không soi hết con đường, nhưng đủ cho bước tiếp theo — và thế là đủ.",
+          rmsg:"Sự ở một mình đang chuyển thành cô lập, hoặc bạn đang trốn tránh một điều cần đối diện. Hãy phân biệt: nghỉ ngơi để nạp lại khác với rút lui vì sợ hãi.",
+          tip:"Tắt thông báo một buổi tối và viết ra điều mình đang nghĩ.", rtip:"Nhắn tin cho một người bạn lâu rồi chưa nói chuyện." },
+        { num:"X", vn:"Bánh Xe Số Phận", en:"Wheel of Fortune", icon:"wheel", accent:"#7a5c1e",
+          kw:["bước ngoặt","chu kỳ","cơ hội"], rkw:["trì trệ","chống lại thay đổi","vận rủi tạm thời"],
+          msg:"Bánh xe đang quay và một bước ngoặt đang đến gần. Điều bạn gieo từ trước đang bắt đầu cho quả. Hãy linh hoạt đón nhận — cơ hội thường đến trong hình dạng không ngờ tới.",
+          rmsg:"Mọi thứ đang chậm lại và bạn cảm thấy như bị kẹt trong một vòng lặp. Đây là đoạn thấp của bánh xe, không phải điểm cuối. Đừng cố bẻ lái khi chưa đến lúc; hãy chuẩn bị cho vòng quay tiếp theo.",
+          tip:"Nói “có” với một cơ hội nhỏ bất ngờ xuất hiện.", rtip:"Rà soát lại thói quen nào đang kéo bạn quay vòng." },
+        { num:"XI", vn:"Công Lý", en:"Justice", icon:"scales", accent:"#3d6b6b",
+          kw:["công bằng","sự thật","trách nhiệm"], rkw:["thiên lệch","né tránh hậu quả","thiếu minh bạch"],
+          msg:"Mọi việc cần được nhìn thẳng và cân đo công bằng. Nếu bạn đã sống đúng với lương tâm, kết quả sẽ đứng về phía bạn. Đây cũng là lúc ký kết, làm rõ giấy tờ và trách nhiệm của mỗi bên.",
+          rmsg:"Có điều gì đó chưa công bằng, hoặc bạn đang né tránh hậu quả của một lựa chọn cũ. Sự thật dù khó nghe vẫn là đường ngắn nhất để mọi thứ nhẹ đi.",
+          tip:"Làm rõ một thỏa thuận đang mập mờ, bằng văn bản nếu cần.", rtip:"Thừa nhận phần trách nhiệm của mình trong chuyện này." },
+        { num:"XII", vn:"Người Treo Ngược", en:"The Hanged Man", icon:"triangle", accent:"#3d4a8a",
+          kw:["góc nhìn mới","buông bỏ","chờ đợi"], rkw:["bế tắc","hy sinh vô ích","cố chấp"],
+          msg:"Đôi khi dừng lại và nhìn mọi việc từ góc ngược lại mới thấy đường ra. Sự chờ đợi này không vô ích — nó đang dạy bạn buông bỏ nhu cầu kiểm soát mọi thứ.",
+          rmsg:"Bạn đang treo mình trong một tình huống đã hết giá trị, hoặc hy sinh quá nhiều mà không ai ghi nhận. Hãy tự hỏi: mình đang chờ điều gì, và nó có đáng không?",
+          tip:"Nhìn vấn đề từ phía của người đối diện trong 5 phút.", rtip:"Đặt một hạn chót cho việc chờ đợi của mình." },
+        { num:"XIII", vn:"Cái Chết", en:"Death", icon:"skull", accent:"#3a3a4a",
+          kw:["kết thúc","chuyển hóa","buông bỏ"], rkw:["bám víu","sợ thay đổi","trì hoãn kết thúc"],
+          msg:"Một chương đang khép lại để chương mới có chỗ bắt đầu. Lá bài này hiếm khi nói về cái chết thật — nó nói về sự chuyển hóa. Điều bạn buông xuống hôm nay sẽ thành đất cho mầm mới.",
+          rmsg:"Bạn biết điều gì đã kết thúc nhưng vẫn bám víu vì sợ khoảng trống phía sau. Càng giữ lâu, càng nặng. Buông tay không phải là thua — đó là cách để đi tiếp.",
+          tip:"Dọn dẹp và bỏ đi một thứ thuộc về giai đoạn đã qua.", rtip:"Viết một lá thư tạm biệt (không cần gửi) cho điều cũ." },
+        { num:"XIV", vn:"Tiết Độ", en:"Temperance", icon:"cups", accent:"#3d6b6b",
+          kw:["cân bằng","điều độ","hòa hợp"], rkw:["quá đà","mất cân bằng","nóng vội"],
+          msg:"Chìa khóa lúc này là pha trộn đúng liều: giữa làm và nghỉ, giữa lý trí và cảm xúc, giữa cho và nhận. Mọi thứ đang hồi phục theo nhịp chậm mà chắc — đừng phá nhịp đó bằng sự nóng vội.",
+          rmsg:"Một khía cạnh trong đời bạn đang chiếm hết chỗ của những khía cạnh còn lại. Hãy nhìn lại lịch trình, chi tiêu và cảm xúc của mình — chỗ nào đang quá đà thì giảm xuống.",
+          tip:"Đi ngủ sớm hơn thường lệ một tiếng.", rtip:"Cắt giảm một thứ đang tiêu tốn quá nhiều của bạn." },
+        { num:"XV", vn:"Ác Quỷ", en:"The Devil", icon:"horns", accent:"#6e2434",
+          kw:["ràng buộc","ham muốn","bóng tối"], rkw:["giải thoát","nhận ra xiềng xích","buông thói quen xấu"],
+          msg:"Có một sợi xích đang giữ bạn: một thói quen, một mối quan hệ độc hại, hay một nỗi sợ mang tên tiền bạc và hình ảnh. Tin tốt là sợi xích ấy lỏng hơn bạn nghĩ — bạn ở lại vì quen, không phải vì không thể đi.",
+          rmsg:"Bạn đang bắt đầu nhìn thấy sợi xích của mình và muốn tháo nó ra. Đây là dấu hiệu tốt: sự nhận ra là bước đầu của giải thoát. Hãy đi từng bước nhỏ mà chắc.",
+          tip:"Gọi tên thói quen đang điều khiển mình, viết nó ra giấy.", rtip:"Cắt giảm một lần lặp lại của thói quen xấu trong hôm nay." },
+        { num:"XVI", vn:"Tòa Tháp", en:"The Tower", icon:"tower", accent:"#8c3a2b",
+          kw:["đổ vỡ","sự thật bất ngờ","giải phóng"], rkw:["né tránh đổ vỡ","thay đổi âm ỉ","sợ sụp đổ"],
+          msg:"Một cấu trúc xây trên nền không thật đang lung lay, và sự thật sẽ lộ ra dù bạn muốn hay không. Cú sốc này đau, nhưng nó dọn sạch chỗ cho thứ vững chãi hơn. Đừng cố chống đỡ điều đã đến lúc sụp.",
+          rmsg:"Bạn cảm nhận được vết nứt nhưng đang cố lờ đi, hoặc một biến động đang diễn ra âm ỉ bên trong. Chủ động thay đổi trước khi bị buộc phải thay đổi sẽ nhẹ nhàng hơn nhiều.",
+          tip:"Kiểm tra lại một “nền móng” quan trọng: tài chính, sức khỏe, cam kết.", rtip:"Chủ động sửa một điều bạn biết là không ổn từ lâu." },
+        { num:"XVII", vn:"Ngôi Sao", en:"The Star", icon:"star", accent:"#3d6b8a",
+          kw:["hy vọng","chữa lành","cảm hứng"], rkw:["mất niềm tin","mệt mỏi","thiếu cảm hứng"],
+          msg:"Sau những ngày giông gió, bầu trời đang quang dần. Lá bài này là lời hứa của sự chữa lành và hy vọng — hãy để mình tin lại, mơ lại, và bước những bước nhỏ về phía ánh sáng đó.",
+          rmsg:"Niềm tin của bạn đang cạn, và mọi thứ trông mờ mịt. Đừng ép mình phải lạc quan; chỉ cần giữ một đốm sáng nhỏ: một việc tốt, một người tốt, một lý do để đi tiếp ngày mai.",
+          tip:"Viết ra ba điều bạn vẫn còn hy vọng ở tương lai.", rtip:"Làm một việc nhỏ tử tế cho chính mình hôm nay." },
+        { num:"XVIII", vn:"Mặt Trăng", en:"The Moon", icon:"crescent", accent:"#4a3d7a",
+          kw:["ảo ảnh","tiềm thức","bất an"], rkw:["sự thật lộ diện","hết mơ hồ","đối diện nỗi sợ"],
+          msg:"Không phải mọi thứ bạn thấy lúc này đều là thật — nỗi sợ và trí tưởng tượng đang phóng đại mọi chuyện trong bóng tối. Đừng quyết định lớn khi trăng còn mờ; hãy đợi ánh sáng rõ hơn, và lắng nghe giấc mơ của mình.",
+          rmsg:"Sương mù đang tan dần và sự thật bắt đầu lộ diện. Nỗi bất an bấy lâu hóa ra không đáng sợ như bạn tưởng. Hãy tin vào điều bạn vừa nhận ra.",
+          tip:"Ghi lại giấc mơ đêm qua, dù chỉ vài dòng.", rtip:"Hỏi thẳng điều bạn đang đoán già đoán non bấy lâu." },
+        { num:"XIX", vn:"Mặt Trời", en:"The Sun", icon:"sun", accent:"#b06a1e",
+          kw:["niềm vui","rõ ràng","thành công"], rkw:["niềm vui bị che","tự mãn","thiếu năng lượng"],
+          msg:"Một trong những lá sáng nhất của bộ bài: niềm vui, sự rõ ràng và cảm giác mọi thứ đang đúng chỗ. Hãy để mình được vui một cách đơn giản, và chia sẻ ánh nắng đó với người xung quanh.",
+          rmsg:"Niềm vui vẫn ở đó nhưng đang bị một đám mây che — có thể là sự mệt mỏi hoặc kỳ vọng quá cao. Hạ thấp tiêu chuẩn “phải hoàn hảo” xuống, bạn sẽ thấy ngày vẫn đẹp.",
+          tip:"Ra ngoài nắng, vận động, và cười với một ai đó.", rtip:"Cho phép mình vui với một điều nhỏ chưa hoàn hảo." },
+        { num:"XX", vn:"Phán Xét", en:"Judgement", icon:"bell", accent:"#6b4a8a",
+          kw:["thức tỉnh","lời gọi","tha thứ"], rkw:["tự phán xét","bỏ lỡ lời gọi","dằn vặt quá khứ"],
+          msg:"Một lời gọi đang vang lên: đã đến lúc sống đúng với con người bạn đang trở thành, thay vì con người bạn từng là. Hãy tha thứ cho quá khứ — của mình và của người — để bước sang trang mới nhẹ nhàng.",
+          rmsg:"Bạn đang tự phán xét mình quá khắt khe, hoặc nghe thấy lời gọi thay đổi nhưng cứ giả vờ không nghe. Quá khứ là bài học, không phải bản án.",
+          tip:"Viết ra điều bạn muốn tha thứ cho chính mình.", rtip:"Ngừng nhắc lại một lỗi cũ trong hôm nay." },
+        { num:"XXI", vn:"Thế Giới", en:"The World", icon:"wreath", accent:"#3d6b4a",
+          kw:["hoàn thành","trọn vẹn","mở rộng"], rkw:["chưa trọn vẹn","thiếu một bước cuối","khép kín"],
+          msg:"Một vòng tròn đang khép lại trọn vẹn. Bạn đã đi một chặng đường dài và xứng đáng được ghi nhận. Hãy ăn mừng thành quả này trước khi mở ra vòng tròn tiếp theo — thế giới đang rộng mở hơn bạn nghĩ.",
+          rmsg:"Mọi thứ gần xong nhưng còn thiếu một bước cuối, hoặc bạn chưa cho phép mình cảm thấy trọn vẹn. Hãy tìm mảnh ghép còn thiếu và hoàn thành nó, thay vì bỏ dở ở phút chót.",
+          tip:"Nhìn lại chặng đường đã qua và tự ghi nhận một thành quả.", rtip:"Hoàn thành nốt việc dang dở nhỏ nhất trong danh sách." }
+      ];
+
+      /* ---------- Bộ Ẩn Phụ: cấp bậc × chất ---------- */
+      var RANKS = [
+        { vn:"Át", en:"Ace", kw:"khởi đầu mới",
+          s:"Một hạt giống mới vừa được trao vào tay bạn — một cơ hội, một cảm hứng, một khởi đầu còn nguyên sơ.",
+          rs:"Cơ hội đang đến nhưng bạn chưa sẵn sàng nắm lấy, hoặc hạt giống bị gieo vào đất chưa chuẩn bị.",
+          tip:"Nhận lấy cơ hội nhỏ đang ở ngay trước mặt." },
+        { vn:"Hai", en:"Two", kw:"lựa chọn",
+          s:"Bạn đang đứng giữa hai lựa chọn hoặc hai phía cần cân bằng. Sự lưỡng lự này cần một quyết định, không cần thêm thông tin.",
+          rs:"Sự cân bằng đang nghiêng lệch và bạn né tránh việc chọn. Trì hoãn cũng là một lựa chọn — nhưng là lựa chọn tốn kém nhất.",
+          tip:"Viết hai lựa chọn ra giấy và chọn một trước cuối ngày." },
+        { vn:"Ba", en:"Three", kw:"mở rộng",
+          s:"Mọi thứ bắt đầu lớn lên nhờ sự hợp tác và chia sẻ. Đừng làm một mình khi có thể làm cùng người khác.",
+          rs:"Sự hợp tác đang trục trặc vì thiếu lắng nghe hoặc lệch kỳ vọng. Hãy nói rõ vai trò của mỗi người.",
+          tip:"Chia sẻ kế hoạch của mình với một người có thể giúp." },
+        { vn:"Bốn", en:"Four", kw:"ổn định",
+          s:"Đây là lúc giữ gìn và củng cố những gì đã có. Sự ổn định không nhàm chán — nó là nền để bạn thở và hồi phục.",
+          rs:"Bạn đang bám giữ quá chặt vì sợ mất, khiến mọi thứ đình trệ. Nắm tay quá chặt thì không nhận thêm được gì.",
+          tip:"Củng cố một thói quen tốt đang có." },
+        { vn:"Năm", en:"Five", kw:"thử thách",
+          s:"Một va chạm hoặc thiếu hụt đang thử thách bạn. Khó khăn này có thật, nhưng nó cũng chỉ ra điều gì thật sự quan trọng.",
+          rs:"Cơn bão đang qua dần, hoặc bạn đang tránh né xung đột đến mức nó âm ỉ lớn hơn. Hòa giải bắt đầu từ một câu nói thật.",
+          tip:"Đối diện thẳng với vấn đề thay vì vòng tránh." },
+        { vn:"Sáu", en:"Six", kw:"hài hòa",
+          s:"Sự cho và nhận đang cân bằng trở lại. Có thể một sự giúp đỡ đang đến, hoặc đã đến lúc bạn là người chìa tay ra.",
+          rs:"Cán cân cho–nhận đang lệch: hoặc bạn cho quá nhiều, hoặc đang mang ơn mà chưa trả. Hãy điều chỉnh lại cho công bằng.",
+          tip:"Cảm ơn một người đã giúp mình, bằng hành động cụ thể." },
+        { vn:"Bảy", en:"Seven", kw:"đánh giá lại",
+          s:"Đã đến lúc dừng lại đánh giá: điều gì đang hiệu quả, điều gì chỉ tốn sức. Kiên trì là tốt, nhưng phải kiên trì đúng chỗ.",
+          rs:"Bạn đang phân vân giữa quá nhiều lựa chọn hoặc nghi ngờ chính mình. Thu hẹp lại còn hai phương án và thử một.",
+          tip:"Rà soát lại tiến độ và bỏ một việc không hiệu quả." },
+        { vn:"Tám", en:"Eight", kw:"chuyển động",
+          s:"Mọi thứ đang tăng tốc. Đây là lúc tập trung cao độ và để đà tiến đưa bạn đi — đừng tự phanh lại vì sợ.",
+          rs:"Năng lượng đang bị tắc hoặc phân tán, khiến bạn bận rộn mà không tiến. Hãy tìm điểm nghẽn thật sự.",
+          tip:"Dồn sức cho một việc duy nhất trong vài giờ tới." },
+        { vn:"Chín", en:"Nine", kw:"gần trọn vẹn",
+          s:"Bạn đã đi gần hết chặng đường. Sự tự chủ và kinh nghiệm tích lũy đang là tài sản lớn nhất của bạn lúc này.",
+          rs:"Bạn mệt và muốn bỏ cuộc ngay trước vạch đích, hoặc đang tự cô lập mình. Nghỉ một nhịp, đừng bỏ cả chặng.",
+          tip:"Nhìn lại xem mình đã đi được bao xa rồi." },
+        { vn:"Mười", en:"Ten", kw:"hoàn tất chu kỳ",
+          s:"Một chu kỳ đang đi đến hồi kết trọn vẹn — thành quả, trách nhiệm và cả gánh nặng đều ở mức đầy. Đã đến lúc khép lại để mở chu kỳ mới.",
+          rs:"Gánh nặng đang quá sức và bạn ôm đồm mọi thứ một mình. Chia sẻ bớt việc không làm bạn yếu đi.",
+          tip:"Buông xuống một trách nhiệm không còn là của mình." },
+        { vn:"Tiểu Đồng", en:"Page", kw:"tin tức & học hỏi",
+          s:"Một tin tức, một lời mời hoặc một điều mới mẻ đang đến với tinh thần tò mò của người học việc. Hãy đón nhận bằng đôi mắt sáng.",
+          rs:"Tin tức bị chậm trễ hoặc bạn đang thiếu tập trung, học mà không vào. Hãy quay lại với điều cơ bản nhất.",
+          tip:"Học một điều mới trong 15 phút hôm nay." },
+        { vn:"Kỵ Sĩ", en:"Knight", kw:"hành động",
+          s:"Đã đến lúc lên đường. Năng lượng hành động đang mạnh — hãy theo đuổi mục tiêu với quyết tâm, nhưng đừng quên nhìn đường.",
+          rs:"Sự vội vàng đang làm hỏng việc, hoặc ngược lại bạn đang chần chừ không dám xuất phát. Kiểm tra lại tốc độ của mình.",
+          tip:"Bắt đầu ngay việc bạn đã lên kế hoạch từ lâu." },
+        { vn:"Hoàng Hậu", en:"Queen", kw:"nuôi dưỡng & thấu hiểu",
+          s:"Sức mạnh của bạn nằm ở sự thấu hiểu và nuôi dưỡng — biết lắng nghe, biết chăm sóc, và tin vào trực giác của mình.",
+          rs:"Bạn đang bỏ bê nhu cầu của chính mình hoặc để cảm xúc lấn át lý trí. Chăm sóc mình trước đã.",
+          tip:"Lắng nghe một người thân mà không phán xét." },
+        { vn:"Quốc Vương", en:"King", kw:"làm chủ",
+          s:"Bạn đang ở vị thế làm chủ: kinh nghiệm, tầm nhìn và sự điềm tĩnh là vốn quý. Hãy dẫn dắt bằng sự công bằng.",
+          rs:"Quyền lực đang bị dùng sai cách — cứng nhắc, áp đặt, hoặc ngược lại là thiếu quyết đoán. Làm chủ mình trước khi dẫn dắt người khác.",
+          tip:"Ra một quyết định rõ ràng mà bạn đã trì hoãn." }
+      ];
+      var SUITS = [
+        { vn:"Gậy", en:"Wands", element:"Lửa", accent:"#a5502a", kw:"đam mê & hành động",
+          s:"Chất Gậy thuộc nguyên tố Lửa: chuyện này xoay quanh đam mê, công việc và khát vọng được thể hiện mình.",
+          rs:"Ngọn lửa đang yếu hoặc cháy sai chỗ — bạn thiếu động lực, hoặc đang đốt sức vào việc không đáng.",
+          tip:"Vận động cơ thể để khơi lại năng lượng." },
+        { vn:"Cốc", en:"Cups", element:"Nước", accent:"#2e6b8a", kw:"cảm xúc & kết nối",
+          s:"Chất Cốc thuộc nguyên tố Nước: chuyện này nằm ở cảm xúc, tình cảm và những mối quan hệ quanh bạn.",
+          rs:"Cảm xúc đang bị dồn nén hoặc tràn bờ. Điều bạn chưa nói ra đang tìm đường thoát khác.",
+          tip:"Nói ra cảm xúc thật của mình với một người tin cậy." },
+        { vn:"Kiếm", en:"Swords", element:"Khí", accent:"#4a5a7a", kw:"tư duy & sự thật",
+          s:"Chất Kiếm thuộc nguyên tố Khí: chuyện này cần cái đầu lạnh, sự thật rõ ràng và lời nói thẳng thắn.",
+          rs:"Tâm trí đang rối như tơ vò, hoặc lời nói đang làm tổn thương nhau. Hãy chậm lại trước khi nói và quyết.",
+          tip:"Viết ra mọi suy nghĩ đang quay trong đầu." },
+        { vn:"Xu", en:"Pentacles", element:"Đất", accent:"#5d7a35", kw:"vật chất & thực tế",
+          s:"Chất Xu thuộc nguyên tố Đất: chuyện này gắn với tiền bạc, công việc, cơ thể và những điều thực tế sờ nắm được.",
+          rs:"Có sự bất ổn về tài chính hoặc sức khỏe cần được chăm sóc thực tế, không chỉ bằng ý nghĩ tích cực.",
+          tip:"Kiểm tra lại chi tiêu và chăm sóc cơ thể hôm nay." }
+      ];
+
+      /* Ý nghĩa riêng cho những lá Ẩn Phụ có sắc thái đặc biệt */
+      var OVERRIDES = {
+        "Ba Kiếm": { kw:["đau lòng","sự thật phũ phàng","chữa lành"], rkw:["tha thứ","buông nỗi đau","hồi phục"],
+          msg:"Một sự thật đau lòng vừa lộ ra, hoặc một vết thương cũ đang nhói lại. Đừng vội gạt nó đi — nỗi đau được gọi tên mới bắt đầu lành. Trái tim bạn mạnh hơn vết xước này.",
+          rmsg:"Vết thương đang khép miệng. Bạn bắt đầu tha thứ — cho người, hoặc cho chính mình — và thôi để chuyện cũ định nghĩa hiện tại.",
+          tip:"Cho phép mình buồn một lúc, rồi viết ra điều cần buông.", rtip:"Nhắn một lời cảm ơn hoặc xin lỗi đã để lâu." },
+        "Mười Kiếm": { kw:["kết thúc đau đớn","chạm đáy","bình minh mới"], rkw:["hồi phục","đứng dậy","không tệ như tưởng"],
+          msg:"Một điều gì đó đã kết thúc theo cách đau nhất, và bạn cảm thấy như chạm đáy. Nhưng lá bài này cũng mang theo bình minh ở phía xa: tệ nhất đã qua, từ đây chỉ có đi lên.",
+          rmsg:"Bạn đang đứng dậy sau một cú ngã tưởng không gượng nổi. Mọi chuyện hóa ra không tệ như nỗi sợ đã vẽ ra.",
+          tip:"Nghỉ ngơi thật sự, đừng cố gồng thêm hôm nay.", rtip:"Ghi nhận một dấu hiệu nhỏ cho thấy mình đang khá lên." },
+        "Chín Kiếm": { kw:["lo âu","mất ngủ","suy nghĩ quá nhiều"], rkw:["giải tỏa lo âu","xin giúp đỡ","nhẹ lòng"],
+          msg:"Những suy nghĩ lúc 3 giờ sáng đang phóng đại mọi thứ. Phần lớn nỗi lo này nằm trong đầu bạn nhiều hơn ngoài đời thật. Hãy mang nó ra ánh sáng bằng cách nói với ai đó.",
+          rmsg:"Cơn lo âu đang dịu xuống. Bạn nhận ra mình không phải gánh mọi thứ một mình, và giấc ngủ bắt đầu quay lại.",
+          tip:"Viết hết nỗi lo ra giấy trước khi đi ngủ.", rtip:"Chia sẻ điều đang lo với một người tin cậy." },
+        "Hai Kiếm": { kw:["bế tắc","né tránh quyết định","cân bằng mong manh"], rkw:["tháo bịt mắt","quyết định","sự thật lộ ra"],
+          msg:"Bạn đang bịt mắt trước một lựa chọn khó, giữ cân bằng mong manh để khỏi phải quyết. Nhưng thông tin bạn cần đã đủ rồi — điều thiếu là sự can đảm nhìn thẳng.",
+          rmsg:"Tấm bịt mắt đang được tháo xuống. Sự thật rõ hơn và bạn sẵn sàng quyết định, dù lựa chọn nào cũng có cái giá của nó.",
+          tip:"Liệt kê điều tệ nhất có thể xảy ra với mỗi lựa chọn.", rtip:"Chốt quyết định đã trì hoãn quá lâu." },
+        "Bảy Kiếm": { kw:["chiến lược","lén lút","đi đường vòng"], rkw:["bị lộ","thành thật lại","trả lại điều không thuộc về mình"],
+          msg:"Có điều gì đó đang diễn ra không minh bạch — từ phía người khác, hoặc chính bạn đang chọn đường vòng thay vì đối diện. Hãy kiểm tra lại xem ai đang giữ thông tin gì.",
+          rmsg:"Sự thật đang lộ ra và những tính toán vụng trộm không còn đất sống. Đây là lúc quay về cách làm thẳng thắn, sạch sẽ.",
+          tip:"Kiểm tra lại giấy tờ, cam kết và lời hứa quanh mình.", rtip:"Nói thẳng điều mình đã vòng vo bấy lâu." },
+        "Năm Kiếm": { kw:["xung đột","thắng mà thua","cái tôi"], rkw:["hòa giải","buông tranh cãi","học từ thất bại"],
+          msg:"Một cuộc tranh cãi mà thắng cũng không vui. Hãy tự hỏi: mình muốn đúng, hay muốn giữ mối quan hệ này? Đôi khi bước đi mới là chiến thắng thật.",
+          rmsg:"Bạn sẵn sàng hạ vũ khí và hòa giải. Bài học từ lần va chạm này đáng giá hơn việc phân thắng bại.",
+          tip:"Đừng gửi tin nhắn khi đang nóng giận.", rtip:"Chủ động làm hòa bằng một câu đơn giản." },
+        "Năm Cốc": { kw:["tiếc nuối","mất mát","nhìn về quá khứ"], rkw:["chấp nhận","nhìn thấy điều còn lại","đi tiếp"],
+          msg:"Bạn đang nhìn vào những chiếc cốc đã đổ mà quên mất vẫn còn cốc đứng sau lưng. Mất mát là thật, nhưng không phải là tất cả những gì bạn có.",
+          rmsg:"Bạn bắt đầu quay người lại và thấy những gì vẫn còn nguyên vẹn. Sự chấp nhận đang mở đường cho bước tiếp theo.",
+          tip:"Liệt kê ba điều mình vẫn còn có trong tay.", rtip:"Làm một việc nhỏ hướng về tương lai, không phải quá khứ." },
+        "Tám Cốc": { kw:["rời đi","tìm ý nghĩa sâu hơn","buông bỏ"], rkw:["do dự ra đi","quay lại","sợ khoảng trống"],
+          msg:"Bạn đã có gần đủ mọi thứ, nhưng lòng vẫn trống một chỗ. Lá bài này nói về việc can đảm rời khỏi điều không còn nuôi dưỡng mình để tìm ý nghĩa sâu hơn.",
+          rmsg:"Bạn biết mình nên đi nhưng chân vẫn chần chừ, hoặc đang cân nhắc quay lại. Hãy thành thật: ở lại vì yêu, hay vì sợ?",
+          tip:"Viết ra điều mình thật sự tìm kiếm trong giai đoạn này.", rtip:"Đặt một mốc thời gian để quyết định dứt khoát." },
+        "Bảy Cốc": { kw:["nhiều lựa chọn","ảo tưởng","mơ mộng"], rkw:["tỉnh táo","chọn một","thực tế"],
+          msg:"Quá nhiều lựa chọn lấp lánh khiến bạn hoa mắt — nhưng không phải chiếc cốc nào cũng có thật. Hãy phân biệt điều mình mơ với điều mình thật sự muốn làm.",
+          rmsg:"Sương mù ảo tưởng tan dần, bạn nhìn rõ đâu là lựa chọn khả thi. Đã đến lúc chọn một và bắt tay vào làm.",
+          tip:"Thu hẹp còn hai lựa chọn và kiểm chứng bằng thực tế.", rtip:"Biến một giấc mơ thành bước hành động đầu tiên." },
+        "Ba Cốc": { kw:["ăn mừng","bạn bè","kết nối"], rkw:["lệch nhịp nhóm","thị phi","cô đơn giữa đám đông"],
+          msg:"Thời gian của niềm vui và tình bạn. Hãy tụ họp, ăn mừng một thành quả nhỏ, và để mình được nâng đỡ bởi những người thương mình.",
+          rmsg:"Có sự lệch nhịp trong nhóm bạn, hoặc bạn thấy cô đơn ngay giữa đám đông. Hãy chọn chất lượng kết nối thay vì số lượng.",
+          tip:"Hẹn một người bạn lâu rồi chưa gặp.", rtip:"Rời khỏi một cuộc trò chuyện thị phi không cần thiết." },
+        "Mười Cốc": { kw:["hạnh phúc","gia đình","trọn vẹn cảm xúc"], rkw:["rạn nứt gia đình","kỳ vọng quá cao","hạnh phúc bề mặt"],
+          msg:"Một trong những lá hạnh phúc nhất: sự ấm êm, gắn kết và cảm giác thuộc về. Hãy trân trọng mái nhà và những người đang ở bên bạn.",
+          rmsg:"Bức tranh hạnh phúc đang có vết rạn, hoặc kỳ vọng hoàn hảo đang làm bạn mệt. Hạnh phúc thật thường giản dị hơn bạn nghĩ.",
+          tip:"Dành thời gian trọn vẹn cho người thân, không điện thoại.", rtip:"Nói một lời yêu thương đã để trong lòng quá lâu." },
+        "Hai Cốc": { kw:["kết nối đôi","thấu hiểu","hợp tác"], rkw:["lệch nhịp","hiểu lầm","mất cân bằng cho nhận"],
+          msg:"Một kết nối hai chiều đang hình thành: tình cảm, tình bạn hoặc đối tác làm ăn. Sự tôn trọng và lắng nghe lẫn nhau là nền của mối duyên này.",
+          rmsg:"Hai người đang lệch nhịp hoặc hiểu lầm nhau vì thiếu nói rõ. Đừng đoán ý nhau nữa — hãy hỏi thẳng.",
+          tip:"Lắng nghe trọn vẹn một người mà không ngắt lời.", rtip:"Làm rõ một hiểu lầm nhỏ trước khi nó lớn lên." },
+        "Tám Gậy": { kw:["tin tức nhanh","tăng tốc","mọi việc thông suốt"], rkw:["chậm trễ","rối loạn kế hoạch","vội vàng sai hướng"],
+          msg:"Mọi thứ đang lao đi rất nhanh: tin tức đến, kế hoạch chạy, cơ hội mở. Hãy nắm đà này và hành động quyết đoán, đừng để nó trôi qua.",
+          rmsg:"Kế hoạch bị chậm hoặc rối vì quá nhiều việc cùng lúc. Sắp xếp lại thứ tự ưu tiên trước khi tăng tốc tiếp.",
+          tip:"Trả lời ngay tin nhắn hoặc email quan trọng đang chờ.", rtip:"Dừng một việc để gỡ điểm tắc chính." },
+        "Bốn Gậy": { kw:["ăn mừng","ổn định","mái nhà"], rkw:["bất ổn trong nhà","trì hoãn ăn mừng","thiếu nền tảng"],
+          msg:"Một cột mốc đáng ăn mừng: nhà cửa, công việc hay mối quan hệ đang vào nền ổn định. Hãy cho phép mình vui và ghi nhận chặng đường đã qua.",
+          rmsg:"Nền tảng trong nhà hoặc trong lòng đang chưa vững. Trước khi ăn mừng, hãy chăm lại gốc rễ: không gian sống và những người thân nhất.",
+          tip:"Tạo một góc nhỏ ấm cúng cho riêng mình.", rtip:"Sửa một điều nhỏ trong nhà đã hỏng từ lâu." },
+        "Mười Gậy": { kw:["gánh nặng","ôm đồm","kiệt sức"], rkw:["buông bớt","chia sẻ gánh nặng","học cách nói không"],
+          msg:"Bạn đang vác quá nhiều trên vai — trách nhiệm của mình lẫn của người khác. Gánh nặng này không chứng minh giá trị của bạn; nó chỉ làm bạn kiệt sức.",
+          rmsg:"Bạn bắt đầu đặt bớt gánh xuống và học cách nói không. Nhẹ vai hơn, bạn sẽ đi xa hơn.",
+          tip:"Giao bớt hoặc hoãn một việc không khẩn cấp.", rtip:"Nói không với một yêu cầu quá sức hôm nay." },
+        "Năm Xu": { kw:["thiếu thốn","khó khăn tài chính","cảm giác bị bỏ rơi"], rkw:["hồi phục tài chính","tìm thấy sự giúp đỡ","qua cơn khó"],
+          msg:"Một giai đoạn chật vật về tiền bạc hoặc cảm giác bị đứng ngoài lề. Nhưng cánh cửa nhà thờ trong lá bài vẫn sáng đèn — sự giúp đỡ ở gần hơn bạn nghĩ, chỉ cần bạn gõ cửa.",
+          rmsg:"Cơn khó đang qua dần. Tài chính hoặc tinh thần bắt đầu hồi phục, và bạn nhận ra mình không hề đơn độc như đã tưởng.",
+          tip:"Rà soát chi tiêu và cắt một khoản không cần thiết.", rtip:"Nhận sự giúp đỡ được đề nghị, đừng ngại." },
+        "Bốn Xu": { kw:["giữ chặt","an toàn","sợ mất"], rkw:["buông lỏng","chia sẻ","dám đầu tư"],
+          msg:"Bạn đang giữ chặt tiền bạc, thời gian hoặc cảm xúc vì sợ mất mát. An toàn là tốt, nhưng nắm quá chặt sẽ chặn dòng chảy của những điều mới.",
+          rmsg:"Bạn học cách nới lỏng tay: chia sẻ, đầu tư, hoặc cho phép mình tận hưởng thành quả lao động.",
+          tip:"Chi một khoản nhỏ cho niềm vui của chính mình.", rtip:"Cho đi một thứ mình đang giữ thừa." },
+        "Chín Xu": { kw:["tự chủ","sung túc","thành quả lao động"], rkw:["phụ thuộc","làm việc quá sức","chưa tận hưởng"],
+          msg:"Thành quả của sự kiên trì đang hiện rõ: bạn tự chủ, đủ đầy và xứng đáng tận hưởng khu vườn mình đã chăm. Hãy cho phép mình hưởng thụ mà không áy náy.",
+          rmsg:"Bạn làm việc rất nhiều nhưng chưa cho mình hưởng, hoặc đang phụ thuộc vào người khác hơn mức thoải mái. Cân bằng lại cán cân.",
+          tip:"Tự thưởng cho mình một điều xứng đáng.", rtip:"Đặt ranh giới với công việc ngoài giờ." },
+        "Mười Xu": { kw:["gia sản","bền vững dài hạn","gia đình thịnh vượng"], rkw:["tranh chấp tài sản","bất ổn gia đình","tư duy ngắn hạn"],
+          msg:"Sự bền vững dài hạn: tài sản, gia đình và những giá trị truyền qua nhiều thế hệ. Đây là lúc nghĩ xa — xây thứ gì đó còn lại lâu hơn một mùa vụ.",
+          rmsg:"Có bất ổn quanh chuyện gia đình hoặc tài sản chung. Hãy minh bạch giấy tờ và nói rõ kỳ vọng của mỗi người.",
+          tip:"Nghĩ về một khoản đầu tư cho 5 năm tới.", rtip:"Làm rõ một thỏa thuận tiền bạc trong gia đình." },
+        "Át Kiếm": { kw:["sự thật rõ ràng","đột phá tư duy","quyết đoán"], rkw:["rối trí","sự thật bị che","lời nói gây thương tích"],
+          msg:"Một khoảnh khắc sáng rõ: sự thật hiện ra và bạn biết mình phải làm gì. Hãy dùng thanh kiếm của lý trí một cách công bằng và dứt khoát.",
+          rmsg:"Đầu óc đang rối và sự thật bị che phủ, hoặc lời nói thẳng đang biến thành vũ khí. Chậm lại, kiểm chứng trước khi kết luận.",
+          tip:"Viết ra sự thật cốt lõi của vấn đề trong một câu.", rtip:"Đọc lại tin nhắn trước khi gửi đi." }
+      };
+
+      function buildDeck() {
+        var deck = MAJORS.map(function (m) {
+          return { name: m.vn, en: m.en, num: m.num, icon: m.icon, accent: m.accent,
+                   kw: m.kw, rkw: m.rkw, msg: m.msg, rmsg: m.rmsg, tip: m.tip, rtip: m.rtip, major: true };
+        });
+        SUITS.forEach(function (suit) {
+          RANKS.forEach(function (rank) {
+            var name = rank.vn + " " + suit.vn;
+            var ov = OVERRIDES[name];
+            deck.push({
+              name: name,
+              en: rank.en + " of " + suit.en,
+              num: suit.element,
+              icon: suit.vn.toLowerCase(),
+              accent: suit.accent,
+              kw: ov ? ov.kw : [rank.kw, suit.kw],
+              rkw: ov ? ov.rkw : [rank.kw + " (bị tắc)", suit.kw],
+              msg: ov ? ov.msg : rank.s + " " + suit.s,
+              rmsg: ov ? ov.rmsg : rank.rs + " " + suit.rs,
+              tip: ov ? ov.tip : rank.tip,
+              rtip: ov ? ov.rtip : suit.tip,
+              major: false
+            });
+          });
+        });
+        return deck;
+      }
+      var DECK = buildDeck();
+
+      /* ---------- Khía cạnh & lời nhắn theo chủ đề ---------- */
+      var TOPICS = [
+        { id: "general", label: "Tổng quan" },
+        { id: "love", label: "Tình cảm" },
+        { id: "work", label: "Công việc" },
+        { id: "money", label: "Tài chính" },
+        { id: "self", label: "Bản thân" }
+      ];
+      var TOPIC_LENS = {
+        general: [
+          "Nhìn tổng thể, lá bài này là chiếc la bàn cho giai đoạn hiện tại của bạn — không cần vội, chỉ cần đi đúng hướng.",
+          "Ở bức tranh lớn, điều quan trọng nhất lúc này là thành thật với chính mình về nơi bạn đang đứng."
+        ],
+        love: [
+          "Trong chuyện tình cảm, năng lượng này nhắc bạn: kết nối thật bắt đầu từ việc dám mở lòng và nói rõ nhu cầu của mình.",
+          "Về tình cảm, hãy nhìn vào cách hai người đối xử với nhau mỗi ngày, hơn là những lời hứa lớn."
+        ],
+        work: [
+          "Trong công việc, đây là lúc làm rõ ưu tiên và thể hiện giá trị của mình bằng kết quả cụ thể.",
+          "Về sự nghiệp, lá bài gợi ý bạn đầu tư vào kỹ năng và mối quan hệ nghề nghiệp dài hạn, thay vì chạy theo thắng lợi ngắn hạn."
+        ],
+        money: [
+          "Về tài chính, thông điệp là sự tỉnh táo: biết rõ tiền đang đi đâu, và để dành một phần cho tương lai của chính bạn.",
+          "Trong chuyện tiền bạc, hãy phân biệt điều mình thật sự cần với điều mình muốn để chứng tỏ với người khác."
+        ],
+        self: [
+          "Với chính bản thân, lá bài này là lời nhắc chăm sóc cả cơ thể lẫn tâm trí — bạn không thể rót nước từ một chiếc cốc rỗng.",
+          "Ở khía cạnh nội tâm, điều bạn cần lúc này là sự kiên nhẫn với chính quá trình trưởng thành của mình."
+        ]
+      };
+
+      /* ---------- Trạng thái & phần tử ---------- */
+      var state = { topic: "general", mode: "one", drawing: false, last: null, allowReversed: true };
+      var topicsEl = document.getElementById("topics");
+      var modesEl = document.getElementById("modes");
+      var drawBtn = document.getElementById("draw-btn");
+      var hintEl = document.getElementById("mode-hint");
+      var fanEl = document.getElementById("deck-fan");
+      var rowEl = document.getElementById("cards-row");
+      var promptEl = document.getElementById("stage-prompt");
+      var resultEl = document.getElementById("result");
+      var questionEl = document.getElementById("question");
+      var reversedEl = document.getElementById("allow-reversed");
+      var historyEl = document.getElementById("history");
+      var historyList = document.getElementById("history-list");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var MODE_HINTS = {
+        one: "Bốc một lá ngẫu nhiên trong bộ 78 lá để nhận thông điệp lúc này.",
+        three: "Trải ba lá: quá khứ đang ảnh hưởng, hiện tại bạn đang đứng, và hướng tương lai đang mở ra.",
+        daily: "Một lá cố định cho cả ngày hôm nay — mai quay lại sẽ là lá khác."
+      };
+      var POSITIONS = ["Quá khứ", "Hiện tại", "Tương lai"];
+
+      function backHTML() {
+        return '<div class="card-face card-back">' + MOON_BACK + "</div>";
+      }
+      fanEl.innerHTML = [1, 2, 3].map(function () {
+        return '<div class="fan-card"><div class="card-face card-back">' + MOON_BACK + "</div></div>";
+      }).join("");
+
+      TOPICS.forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = t.label;
+        b.setAttribute("aria-pressed", t.id === state.topic ? "true" : "false");
+        b.addEventListener("click", function () {
+          state.topic = t.id;
+          topicsEl.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+        });
+        topicsEl.appendChild(b);
+      });
+
+      modesEl.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.mode = b.getAttribute("data-mode");
+          modesEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          hintEl.textContent = MODE_HINTS[state.mode];
+          drawBtn.innerHTML = state.mode === "daily" ? "☾ &nbsp;Xem lá bài hôm nay" : "✦ &nbsp;Xáo bài &amp; bốc";
+        });
+      });
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      reversedEl.addEventListener("click", function () {
+        state.allowReversed = !state.allowReversed;
+        reversedEl.setAttribute("aria-checked", state.allowReversed ? "true" : "false");
+      });
+      function pickOrientation() {
+        return state.allowReversed && Math.random() < 0.35;
+      }
+      function dailyDraw() {
+        var now = new Date();
+        var seedStr = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+        var h = 2166136261;
+        for (var i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        var idx = Math.abs(h) % DECK.length;
+        var rev = state.allowReversed && (Math.abs(h >> 8) % 100) < 35;
+        return [{ card: DECK[idx], reversed: rev }];
+      }
+
+      function cardHTML(draw, position) {
+        var c = draw.card;
+        var kw = draw.reversed ? c.rkw : c.kw;
+        return '<div class="card-slot">' +
+          (position ? '<div class="pos-label">' + position + "</div>" : "") +
+          '<div class="tarot-card"><div class="card-inner">' + backHTML() +
+          '<div class="card-face card-front"><div class="front-inner' + (draw.reversed ? " reversed" : "") +
+          '" style="--accent:' + c.accent + '">' +
+          '<div class="card-numeral">' + c.num + "</div>" +
+          '<div class="card-emblem">' + svgIcon(ICONS[c.icon]) + "</div>" +
+          '<div class="card-name">' + c.name + "</div>" +
+          '<div class="card-en">' + c.en + "</div>" +
+          '<div class="card-rule"></div>' +
+          '<div class="card-kw">' + kw.join(" · ") + "</div>" +
+          "</div></div></div></div></div>";
+      }
+
+      function escapeHTML(s) {
+        return s.replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function renderResult(draws) {
+        var now = new Date();
+        var dateStr = now.toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        var topicLabel = TOPICS.filter(function (t) { return t.id === state.topic; })[0].label;
+        var q = questionEl.value.trim();
+        var lensArr = TOPIC_LENS[state.topic];
+        var lens = lensArr[Math.floor(Math.random() * lensArr.length)];
+
+        var html = '<div class="result-head"><div class="r-date">' + dateStr + " · " + topicLabel + "</div>";
+        if (q) html += '<div class="r-question">“' + escapeHTML(q) + '”</div>';
+        if (state.mode === "daily") html += '<div class="r-question">Lá bài của ngày hôm nay</div>';
+        html += "</div>";
+
+        html += '<div class="reading-grid">';
+        draws.forEach(function (d, i) {
+          var c = d.card;
+          var kw = d.reversed ? c.rkw : c.kw;
+          html += '<article class="reading">' +
+            (draws.length === 3 ? '<div class="r-pos">' + POSITIONS[i] + "</div>" : "") +
+            "<h3>" + c.name + "</h3>" +
+            '<div class="r-en">' + c.en + (c.major ? " · Ẩn Chính" : " · Ẩn Phụ") + "</div>" +
+            '<span class="badge' + (d.reversed ? " rev" : "") + '">' + (d.reversed ? "Bài ngược" : "Bài xuôi") + "</span>" +
+            '<div class="kw-row">' + kw.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</div>" +
+            "<p>" + (d.reversed ? c.rmsg : c.msg) + "</p>" +
+            (draws.length === 1 ? "<p>" + lens + "</p>" : "") +
+            '<p class="tip"><strong>Việc nhỏ hôm nay:</strong> ' + (d.reversed ? c.rtip : c.tip) + "</p>" +
+            "</article>";
+        });
+        html += "</div>";
+
+        if (draws.length === 3) {
+          var kws = draws.map(function (d) { return (d.reversed ? d.card.rkw : d.card.kw)[0]; });
+          html += '<div class="synthesis"><h3>Sợi chỉ chung</h3><p>' +
+            "Quá khứ mang màu <strong>" + kws[0] + "</strong>, hiện tại bạn đang ở vùng <strong>" + kws[1] +
+            "</strong>, và hướng mở ra phía trước là <strong>" + kws[2] + "</strong>. " + lens +
+            " Hãy nhớ: lá tương lai chỉ là hướng gió, người cầm lái vẫn là bạn.</p></div>";
+        }
+
+        html += '<div class="result-actions">' +
+          '<button type="button" class="story-btn" id="story-btn">✦ &nbsp;Tải ảnh story 9:16</button>' +
+          '<button type="button" class="ghost-btn" id="copy-btn">Sao chép thông điệp</button>' +
+          '<button type="button" class="ghost-btn" id="again-btn">' +
+          (state.mode === "daily" ? "Bốc thêm một lá ngẫu nhiên" : "Bốc lại") + "</button></div>" +
+          '<p class="story-note">Ảnh dọc 1080 × 1920 để đăng story Facebook, Instagram, TikTok.</p>';
+
+        resultEl.innerHTML = html;
+        resultEl.classList.add("show");
+
+        state.last = { draws: draws, dateStr: dateStr, topicLabel: topicLabel, question: q, lens: lens, mode: state.mode };
+
+        document.getElementById("story-btn").addEventListener("click", openStoryImage);
+        document.getElementById("copy-btn").addEventListener("click", copyResult);
+        document.getElementById("again-btn").addEventListener("click", function () {
+          if (state.mode === "daily") {
+            modesEl.querySelector('[data-mode="one"]').click();
+          }
+          doDraw();
+        });
+
+        var li = document.createElement("li");
+        li.textContent = draws.map(function (d) { return d.card.name + (d.reversed ? " (ngược)" : ""); }).join(" · ");
+        historyList.insertBefore(li, historyList.firstChild);
+        while (historyList.children.length > 6) historyList.removeChild(historyList.lastChild);
+        historyEl.classList.add("show");
+      }
+
+      /* ---------- Ảnh story 9:16 (1080 × 1920) ---------- */
+      var storyModal = document.getElementById("story-modal");
+      var storyImg = document.getElementById("story-img");
+      var storyDownload = document.getElementById("story-download");
+      var storyShareBtn = document.getElementById("story-share");
+      var storyFile = null;
+      var storyUrl = null;
+
+      function wrapLines(ctx, text, maxWidth) {
+        var words = String(text).split(/\s+/).filter(Boolean);
+        var lines = [];
+        var line = "";
+        words.forEach(function (word) {
+          var trial = line ? line + " " + word : word;
+          if (ctx.measureText(trial).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = trial;
+          }
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+      function capLines(lines, max) {
+        if (lines.length <= max) return lines;
+        var kept = lines.slice(0, max);
+        kept[max - 1] = kept[max - 1].replace(/[\s,;:]+$/, "") + "…";
+        return kept;
+      }
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function setSpacing(ctx, px) {
+        try { ctx.letterSpacing = px + "px"; } catch (e) { /* trình duyệt cũ bỏ qua */ }
+      }
+      function sparkle(ctx, x, y, r, color) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.quadraticCurveTo(x, y, x, y + r);
+        ctx.quadraticCurveTo(x, y, x - r, y);
+        ctx.quadraticCurveTo(x, y, x, y - r);
+        ctx.fill();
+        ctx.restore();
+      }
+      function loadIconImage(card) {
+        var inner = (ICONS[card.icon] || "").split("currentColor").join(card.accent);
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="480" height="480" fill="none" stroke="' +
+          card.accent + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' + inner + "</svg>";
+        var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () { resolve({ img: img, url: url }); };
+          img.onerror = function () { resolve({ img: null, url: url }); };
+          img.src = url;
+        });
+      }
+
+      function drawStoryBackground(ctx) {
+        var W = 1080, H = 1920;
+        var grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "#211759");
+        grad.addColorStop(0.45, "#141033");
+        grad.addColorStop(1, "#0c0e24");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        var glow = ctx.createRadialGradient(540, 760, 60, 540, 760, 640);
+        glow.addColorStop(0, "rgba(224,188,98,0.20)");
+        glow.addColorStop(1, "rgba(224,188,98,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        var seed = 20261220;
+        function rnd() {
+          seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+        for (var i = 0; i < 170; i++) {
+          var sx = rnd() * W, sy = rnd() * H, sr = 0.8 + rnd() * 1.9;
+          ctx.globalAlpha = 0.25 + rnd() * 0.65;
+          ctx.fillStyle = "#f0e2b4";
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        sparkle(ctx, 128, 300, 15, "rgba(240,226,180,0.9)");
+        sparkle(ctx, 952, 470, 12, "rgba(240,226,180,0.75)");
+        sparkle(ctx, 150, 1420, 12, "rgba(240,226,180,0.7)");
+        sparkle(ctx, 938, 1560, 16, "rgba(240,226,180,0.85)");
+        sparkle(ctx, 880, 210, 10, "rgba(240,226,180,0.65)");
+
+        ctx.strokeStyle = "rgba(224,188,98,0.55)";
+        ctx.lineWidth = 2;
+        roundRectPath(ctx, 36, 36, W - 72, H - 72, 34);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(224,188,98,0.25)";
+        roundRectPath(ctx, 54, 54, W - 108, H - 108, 26);
+        ctx.stroke();
+      }
+
+      function drawStoryHeader(ctx, L, questionMaxLines) {
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#e0bc62";
+        ctx.font = '400 30px "Be Vietnam Pro", sans-serif';
+        setSpacing(ctx, 16);
+        ctx.fillText("☾ ✦ ☽", 548, 286);
+        setSpacing(ctx, 0);
+
+        var title = L.mode === "daily" ? "Lá bài hôm nay" :
+          (L.draws.length === 3 ? "Trải bài ba lá" : "Thông điệp Tarot");
+        ctx.fillStyle = "#f6efdb";
+        ctx.font = '600 66px "Playfair Display", Georgia, serif';
+        ctx.fillText(title, 540, 358);
+
+        var dateLine = (L.dateStr + " · " + L.topicLabel).toUpperCase();
+        var dateSize = 24;
+        ctx.font = '600 ' + dateSize + 'px "Be Vietnam Pro", sans-serif';
+        setSpacing(ctx, 3);
+        while (ctx.measureText(dateLine).width > 900 && dateSize > 17) {
+          dateSize -= 1;
+          ctx.font = '600 ' + dateSize + 'px "Be Vietnam Pro", sans-serif';
+        }
+        ctx.fillStyle = "#c9c2e0";
+        ctx.fillText(dateLine, 540, 404);
+        setSpacing(ctx, 0);
+
+        var cursor = 404;
+        if (L.question) {
+          ctx.font = 'italic 500 37px "Playfair Display", Georgia, serif';
+          ctx.fillStyle = "#e9dcb8";
+          var qLines = capLines(wrapLines(ctx, "“" + L.question + "”", 860), questionMaxLines);
+          qLines.forEach(function (line, i) { ctx.fillText(line, 540, 460 + i * 48); });
+          cursor = 460 + (qLines.length - 1) * 48;
+        }
+        return cursor;
+      }
+
+      function drawStoryFooter(ctx) {
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#e0bc62";
+        ctx.font = 'italic 600 37px "Playfair Display", Georgia, serif';
+        ctx.fillText("— Góc nhỏ của NTK —", 540, 1652);
+        ctx.fillStyle = "#a79fd0";
+        ctx.font = '600 21px "Be Vietnam Pro", sans-serif';
+        setSpacing(ctx, 4);
+        ctx.fillText("TAROT RIDER–WAITE · 78 LÁ", 542, 1694);
+        setSpacing(ctx, 0);
+        /* Trăng mờ trang trí vùng dưới — nơi giao diện story phủ lên */
+        ctx.save();
+        ctx.strokeStyle = "rgba(224,188,98,0.4)";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(540, 1796, 52, Math.PI * 0.32, Math.PI * 1.68);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(566, 1796, 42, Math.PI * 1.62, Math.PI * 0.38, true);
+        ctx.stroke();
+        ctx.restore();
+        sparkle(ctx, 624, 1752, 11, "rgba(240,226,180,0.7)");
+        sparkle(ctx, 452, 1846, 9, "rgba(240,226,180,0.55)");
+      }
+
+      function drawStoryCard(ctx, x, y, w, draw, iconImg) {
+        var c = draw.card;
+        var h = w * 12 / 7;
+        var cx = x + w / 2;
+
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.55)";
+        ctx.shadowBlur = 44;
+        ctx.shadowOffsetY = 24;
+        var grad = ctx.createLinearGradient(x, y, x, y + h);
+        grad.addColorStop(0, "#fdf8ea");
+        grad.addColorStop(0.58, "#f6ecd2");
+        grad.addColorStop(1, "#efe0ba");
+        ctx.fillStyle = grad;
+        roundRectPath(ctx, x, y, w, h, w * 0.065);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = "#b08d3e";
+        ctx.lineWidth = 2;
+        roundRectPath(ctx, x, y, w, h, w * 0.065);
+        ctx.stroke();
+        ctx.strokeStyle = c.accent;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 2.4;
+        roundRectPath(ctx, x + w * 0.045, y + w * 0.045, w * 0.91, h - w * 0.09, w * 0.05);
+        ctx.stroke();
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.4;
+        roundRectPath(ctx, x + w * 0.07, y + w * 0.07, w * 0.86, h - w * 0.14, w * 0.04);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = c.accent;
+        ctx.font = '700 ' + Math.round(w * 0.088) + 'px "Playfair Display", Georgia, serif';
+        setSpacing(ctx, w * 0.02);
+        ctx.fillText(c.num, cx + w * 0.01, y + h * 0.108);
+        setSpacing(ctx, 0);
+
+        var ew = w * 0.54, eTop = y + h * 0.138, eBottom = eTop + ew;
+        ctx.beginPath();
+        ctx.moveTo(cx - ew / 2, eBottom);
+        ctx.lineTo(cx - ew / 2, eTop + ew / 2);
+        ctx.arc(cx, eTop + ew / 2, ew / 2, Math.PI, 0);
+        ctx.lineTo(cx + ew / 2, eBottom);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        ctx.fill();
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        if (iconImg) {
+          var iw = ew * 0.68;
+          ctx.drawImage(iconImg, cx - iw / 2, eTop + (ew - iw) / 2 + ew * 0.04, iw, iw);
+        }
+
+        var nameSize = w * 0.128;
+        ctx.fillStyle = "#2e2447";
+        ctx.font = '700 ' + Math.round(nameSize) + 'px "Playfair Display", Georgia, serif';
+        while (ctx.measureText(c.name).width > w * 0.84 && nameSize > 18) {
+          nameSize -= 2;
+          ctx.font = '700 ' + Math.round(nameSize) + 'px "Playfair Display", Georgia, serif';
+        }
+        ctx.fillText(c.name, cx, eBottom + w * 0.165);
+
+        ctx.fillStyle = "#7a6a45";
+        ctx.font = '600 ' + Math.round(w * 0.054) + 'px "Be Vietnam Pro", sans-serif';
+        setSpacing(ctx, w * 0.014);
+        ctx.fillText(c.en.toUpperCase(), cx + w * 0.007, eBottom + w * 0.245);
+        setSpacing(ctx, 0);
+
+        var ruleY = y + h * 0.848;
+        ctx.strokeStyle = c.accent;
+        ctx.globalAlpha = 0.7;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.21, ruleY);
+        ctx.lineTo(cx + w * 0.21, ruleY);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#f6ecd2";
+        ctx.fillRect(cx - w * 0.045, ruleY - w * 0.035, w * 0.09, w * 0.07);
+        ctx.fillStyle = c.accent;
+        ctx.font = '400 ' + Math.round(w * 0.062) + 'px "Be Vietnam Pro", sans-serif';
+        ctx.fillText("✦", cx, ruleY + w * 0.023);
+
+        var kw = (draw.reversed ? c.rkw : c.kw).join(" · ");
+        ctx.fillStyle = "#5a4a2e";
+        ctx.font = 'italic 500 ' + Math.round(w * 0.07) + 'px "Be Vietnam Pro", sans-serif';
+        var kwLines = capLines(wrapLines(ctx, kw, w * 0.78), 2);
+        kwLines.forEach(function (line, i) {
+          ctx.fillText(line, cx, ruleY + w * 0.115 + i * w * 0.092);
+        });
+
+        if (draw.reversed) {
+          ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
+          setSpacing(ctx, 2);
+          var badgeText = "BÀI NGƯỢC";
+          var badgeW = ctx.measureText(badgeText).width + 48;
+          ctx.fillStyle = "#3b2a63";
+          roundRectPath(ctx, cx - badgeW / 2, y - 24, badgeW, 48, 24);
+          ctx.fill();
+          ctx.strokeStyle = "#e0bc62";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.fillStyle = "#e9dcb8";
+          ctx.fillText(badgeText, cx + 1, y + 8);
+          setSpacing(ctx, 0);
+        }
+        return h;
+      }
+
+      function excerptOf(text) {
+        var m = String(text).match(/^[^.!?]+[.!?]/);
+        var s = m ? m[0] : String(text);
+        if (s.length > 150) {
+          s = s.slice(0, 147).replace(/\s+\S*$/, "") + "…";
+        }
+        return s;
+      }
+
+      function buildStoryCanvas() {
+        var L = state.last;
+        var fontLoads = [
+          '600 66px "Playfair Display"', '700 48px "Playfair Display"',
+          'italic 600 37px "Playfair Display"', 'italic 500 37px "Playfair Display"',
+          '400 37px "Be Vietnam Pro"', '600 24px "Be Vietnam Pro"',
+          '700 24px "Be Vietnam Pro"', 'italic 500 26px "Be Vietnam Pro"'
+        ].map(function (f) { return document.fonts.load(f); });
+        return Promise.all(fontLoads).catch(function () { return null; }).then(function () {
+          return Promise.all(L.draws.map(function (d) { return loadIconImage(d.card); }));
+        }).then(function (icons) {
+          var canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1920;
+          var ctx = canvas.getContext("2d");
+          drawStoryBackground(ctx);
+
+          if (L.draws.length === 1) {
+            var d = L.draws[0];
+            var cursor = drawStoryHeader(ctx, L, 2);
+            var cardY = cursor + 42;
+            var msg = d.reversed ? d.card.rmsg : d.card.msg;
+            var tip = d.reversed ? d.card.rtip : d.card.tip;
+
+            ctx.font = '400 32px "Be Vietnam Pro", sans-serif';
+            var tipLines = wrapLines(ctx, tip, 748);
+            var tipBoxH = 122 + (tipLines.length - 1) * 45;
+
+            var chosen = null;
+            [37, 35, 33, 31].forEach(function (size) {
+              if (chosen) return;
+              var lh = Math.round(size * 1.42);
+              ctx.font = '400 ' + size + 'px "Be Vietnam Pro", sans-serif';
+              var msgLines = wrapLines(ctx, msg, 864);
+              var afterCard = 58 + (msgLines.length - 1) * lh + 36 + tipBoxH;
+              var cardW = Math.min(430, (1592 - cardY - afterCard) * 7 / 12);
+              if (cardW >= 332 || size === 31) {
+                chosen = { size: size, lh: lh, msgLines: msgLines, cardW: Math.max(268, cardW) };
+              }
+            });
+
+            var cardH = drawStoryCard(ctx, 540 - chosen.cardW / 2, cardY, chosen.cardW, d, icons[0].img);
+            var msgY = cardY + cardH + 58;
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#f3ead2";
+            ctx.font = '400 ' + chosen.size + 'px "Be Vietnam Pro", sans-serif';
+            chosen.msgLines.forEach(function (line, i) {
+              ctx.fillText(line, 540, msgY + i * chosen.lh);
+            });
+
+            var tipY = msgY + (chosen.msgLines.length - 1) * chosen.lh + 36;
+            ctx.fillStyle = "rgba(255,253,248,0.07)";
+            roundRectPath(ctx, 110, tipY, 860, tipBoxH, 24);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(224,188,98,0.45)";
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.fillStyle = "#e0bc62";
+            ctx.font = '700 23px "Be Vietnam Pro", sans-serif';
+            setSpacing(ctx, 3);
+            ctx.fillText("✦ VIỆC NHỎ HÔM NAY", 542, tipY + 46);
+            setSpacing(ctx, 0);
+            ctx.fillStyle = "#efe9d8";
+            ctx.font = '400 32px "Be Vietnam Pro", sans-serif';
+            tipLines.forEach(function (line, i) {
+              ctx.fillText(line, 540, tipY + 94 + i * 45);
+            });
+          } else {
+            var cursor3 = drawStoryHeader(ctx, L, 1);
+            var labelY = cursor3 + 48;
+            var cardY3 = labelY + 42;
+            var cardW3 = 252, gap3 = 52;
+            var startX = 540 - (cardW3 * 3 + gap3 * 2) / 2;
+            var cardH3 = cardW3 * 12 / 7;
+            L.draws.forEach(function (draw, i) {
+              var x = startX + i * (cardW3 + gap3);
+              ctx.textAlign = "center";
+              ctx.fillStyle = "#e0bc62";
+              ctx.font = '700 25px "Be Vietnam Pro", sans-serif';
+              setSpacing(ctx, 4);
+              ctx.fillText(POSITIONS[i].toUpperCase(), x + cardW3 / 2 + 2, labelY);
+              setSpacing(ctx, 0);
+              drawStoryCard(ctx, x, cardY3, cardW3, draw, icons[i].img);
+            });
+
+            var blockY = cardY3 + cardH3 + 64;
+            var maxExcerptLines = L.question ? 2 : 3;
+            L.draws.forEach(function (draw, i) {
+              ctx.textAlign = "left";
+              ctx.font = '700 40px "Playfair Display", Georgia, serif';
+              var posText = POSITIONS[i] + " — ";
+              ctx.fillStyle = "#e0bc62";
+              ctx.fillText(posText, 110, blockY);
+              var posW = ctx.measureText(posText).width;
+              ctx.fillStyle = "#f6efdb";
+              ctx.fillText(draw.card.name, 110 + posW, blockY);
+              if (draw.reversed) {
+                var nameW = ctx.measureText(draw.card.name).width;
+                ctx.fillStyle = "#c9c2e0";
+                ctx.font = '600 26px "Be Vietnam Pro", sans-serif';
+                ctx.fillText("· bài ngược", 110 + posW + nameW + 14, blockY);
+              }
+              ctx.font = '400 33px "Be Vietnam Pro", sans-serif';
+              ctx.fillStyle = "#ddd6f2";
+              var lines = capLines(wrapLines(ctx, excerptOf(draw.reversed ? draw.card.rmsg : draw.card.msg), 860), maxExcerptLines);
+              lines.forEach(function (line, j) {
+                ctx.fillText(line, 110, blockY + 50 + j * 46);
+              });
+              blockY += 50 + lines.length * 46 + 30;
+            });
+          }
+
+          drawStoryFooter(ctx);
+          icons.forEach(function (icon) { URL.revokeObjectURL(icon.url); });
+          return canvas;
+        });
+      }
+
+      function openStoryImage() {
+        if (!state.last) return;
+        var btn = document.getElementById("story-btn");
+        var original = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = "Đang vẽ ảnh…";
+        buildStoryCanvas().then(function (canvas) {
+          return new Promise(function (resolve, reject) {
+            canvas.toBlob(function (blob) {
+              if (blob) resolve(blob); else reject(new Error("toBlob failed"));
+            }, "image/png");
+          });
+        }).then(function (blob) {
+          var now = new Date();
+          var stamp = now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, "0") + "-" +
+            String(now.getDate()).padStart(2, "0");
+          var filename = "thong-diep-tarot-" + stamp +
+            (state.last.draws.length === 3 ? "-3-la" : "") + ".png";
+          if (storyUrl) URL.revokeObjectURL(storyUrl);
+          storyUrl = URL.createObjectURL(blob);
+          storyFile = new File([blob], filename, { type: "image/png" });
+          storyImg.src = storyUrl;
+          storyDownload.href = storyUrl;
+          storyDownload.setAttribute("download", filename);
+          var canShare = !!(navigator.canShare && navigator.canShare({ files: [storyFile] }));
+          storyShareBtn.hidden = !canShare;
+          storyModal.hidden = false;
+          storyModal.classList.add("open");
+          document.getElementById("story-close").focus();
+        }).catch(function () {
+          btn.textContent = "Không vẽ được ảnh, thử lại nhé";
+          setTimeout(function () { btn.innerHTML = original; }, 2400);
+        }).then(function () {
+          btn.disabled = false;
+          if (btn.textContent === "Đang vẽ ảnh…") btn.innerHTML = original;
+        });
+      }
+      function closeStoryImage() {
+        storyModal.classList.remove("open");
+        storyModal.hidden = true;
+      }
+      document.getElementById("story-close").addEventListener("click", closeStoryImage);
+      storyModal.addEventListener("click", function (e) {
+        if (e.target === storyModal) closeStoryImage();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && storyModal.classList.contains("open")) closeStoryImage();
+      });
+      storyShareBtn.addEventListener("click", function () {
+        if (!storyFile || !navigator.share) return;
+        navigator.share({ files: [storyFile], title: "Thông điệp Tarot" }).catch(function () { /* người dùng huỷ chia sẻ */ });
+      });
+
+      function copyResult() {
+        if (!state.last) return;
+        var L = state.last;
+        var lines = ["✦ Thông điệp Tarot — " + L.dateStr + " (" + L.topicLabel + ")"];
+        if (L.question) lines.push("Câu hỏi: " + L.question);
+        L.draws.forEach(function (d, i) {
+          lines.push("");
+          if (L.draws.length === 3) lines.push(POSITIONS[i] + ":");
+          lines.push(d.card.name + " (" + d.card.en + ") — " + (d.reversed ? "bài ngược" : "bài xuôi"));
+          lines.push(d.reversed ? d.card.rmsg : d.card.msg);
+          lines.push("Việc nhỏ hôm nay: " + (d.reversed ? d.card.rtip : d.card.tip));
+        });
+        lines.push("", "— Góc nhỏ của NTK —");
+        var text = lines.join("\n");
+        var btn = document.getElementById("copy-btn");
+        function done() {
+          btn.textContent = "Đã sao chép ✓";
+          setTimeout(function () { btn.textContent = "Sao chép thông điệp"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* bỏ qua */ }
+        document.body.removeChild(ta);
+        done();
+      }
+
+      function doDraw() {
+        if (state.drawing) return;
+        state.drawing = true;
+        drawBtn.disabled = true;
+        drawBtn.textContent = "Đang xáo bài…";
+        resultEl.classList.remove("show");
+        rowEl.classList.remove("show");
+        fanEl.style.display = "";
+        promptEl.style.display = "";
+        promptEl.innerHTML = "<strong>Đang xáo bài…</strong>Hít thở chậm và giữ câu hỏi trong đầu.";
+        fanEl.classList.remove("shuffling");
+        void fanEl.offsetWidth;
+        fanEl.classList.add("shuffling");
+
+        var wait = reducedMotion ? 60 : 820;
+        setTimeout(function () {
+          fanEl.classList.remove("shuffling");
+          var draws;
+          if (state.mode === "daily") {
+            draws = dailyDraw();
+          } else {
+            var count = state.mode === "three" ? 3 : 1;
+            draws = shuffle(DECK).slice(0, count).map(function (card) {
+              return { card: card, reversed: pickOrientation() };
+            });
+          }
+
+          fanEl.style.display = "none";
+          promptEl.style.display = "none";
+          rowEl.className = "cards-row show" + (draws.length === 3 ? " three" : "");
+          rowEl.innerHTML = draws.map(function (d, i) {
+            return cardHTML(d, draws.length === 3 ? POSITIONS[i] : null);
+          }).join("");
+
+          var cards = rowEl.querySelectorAll(".tarot-card");
+          cards.forEach(function (el, i) {
+            setTimeout(function () { el.classList.add("flipped"); }, reducedMotion ? 0 : 180 + i * 380);
+          });
+
+          var revealAt = reducedMotion ? 80 : 180 + draws.length * 380 + 450;
+          setTimeout(function () {
+            renderResult(draws);
+            drawBtn.disabled = false;
+            drawBtn.innerHTML = state.mode === "daily" ? "☾ &nbsp;Xem lá bài hôm nay" : "✦ &nbsp;Xáo bài &amp; bốc";
+            state.drawing = false;
+            if (window.innerWidth <= 900) {
+              resultEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            }
+          }, revealAt);
+        }, wait);
+      }
+
+      drawBtn.addEventListener("click", doDraw);
+      questionEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) doDraw();
+      });
+    </script>
+  </body>
+</html>

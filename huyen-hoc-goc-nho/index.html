@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Huyền học Góc nhỏ — Thần số học, Tarot, Tử vi, Chiêm tinh</title>
+<meta name="description" content="Web huyền học tổng hợp của Góc nhỏ của NTK: thần số học, Tarot, tử vi, chỉ tay, chiêm tinh. Miễn phí, không tài khoản, tính toán ngay trên trình duyệt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8f4f2; --ink:#12312e; --card:#ffffff; --mint:#c9efe2; --teal:#7fc8c8;
+  --teal-d:#2f7f7f; --teal-x:#0e4f4f; --yellow:#ffd23f; --pink:#ffc7d6; --blue:#bfe3ff;
+  --peach:#ffd9b3; --lilac:#ddd0ff; --muted:#47635b; --line:#12312e;
+  --shadow:5px 5px 0 var(--line); --shadow-s:3px 3px 0 var(--line); --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+img,svg{max-width:100%}
+h1,h2,h3,h4,p,li{overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 56px}
+/* ---------- hero ---------- */
+.hero{border:3px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;position:relative;
+  background:linear-gradient(150deg,#0e4f4f 0%,#176b66 52%,#2f7f7f 100%);color:#eafff3;padding:26px 22px 22px}
+.hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:0}
+.hero>*:not(.stars){position:relative;z-index:1}
+.hero h1{position:relative;font-size:clamp(1.9rem,6.5vw,3.4rem);line-height:1.05;margin:12px 0 10px;font-weight:900;letter-spacing:-.02em;max-width:16ch}
+.hero h1 .hl{color:var(--yellow)}
+.hero p{position:relative;margin:0;max-width:62ch;color:#d7f3e8;font-size:1rem}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#12312e;font-weight:800;
+  font-size:.8rem;padding:7px 14px;border:2.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow-s);position:relative}
+.hero-tags{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-tags span{border:2px solid #bfe8dc;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;color:#eafff3;background:rgba(11,53,51,.72)}
+/* ---------- profile ---------- */
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.profile{margin-top:18px}
+.profile h2{margin:0 0 4px;font-size:1.3rem;font-weight:900}
+.profile .sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:700px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid .full{grid-column:1/-1}}
+label.f{display:block;font-weight:700;font-size:.88rem}
+label.f>span{display:block;margin-bottom:6px}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
+  width:100%;min-height:48px;border:2.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-weight:600}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:1px}
+.checkline{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem;min-height:48px;cursor:pointer}
+.checkline input{width:24px;height:24px;accent-color:var(--teal-d);flex:none}
+.btn{border:2.5px solid var(--line);background:var(--yellow);color:#12312e;font-weight:800;border-radius:999px;
+  padding:10px 20px;box-shadow:var(--shadow-s);display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.teal{background:var(--teal-d);color:#fff}
+.btn.ghost{background:#fff}
+.btn.pink{background:var(--pink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{font-size:.85rem;color:var(--muted)}
+.saved-tag{display:none;background:var(--mint);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.8rem}
+.saved-tag.on{display:inline-block}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);padding:14px 0 10px;margin-top:8px}
+.nav-in{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{border:2.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:var(--shadow-s)}
+.nav button[aria-selected=true]{background:var(--yellow);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+/* ---------- sections ---------- */
+section.panel{display:none;margin-top:10px}
+section.panel.on{display:block}
+.sec-head h2{font-size:clamp(1.55rem,5vw,2.3rem);margin:8px 0 6px;font-weight:900;letter-spacing:-.01em}
+.sec-head p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:700px){.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mt{margin-top:16px}
+h3.block{font-size:1.12rem;font-weight:900;margin:0 0 10px}
+.summary-band{background:linear-gradient(135deg,var(--mint),#eafff3 60%,#fff3c4);border:2.5px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.summary-band h3{margin:0 0 8px;font-size:1.15rem;font-weight:900}
+.summary-band p{margin:0 0 8px}
+.summary-band p:last-child{margin-bottom:0}
+.conclusion{background:var(--teal-x);color:#eafff3;border:2.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.conclusion h3{margin:0 0 8px;color:var(--yellow);font-weight:900}
+.conclusion p{margin:0 0 8px}.conclusion p:last-child{margin:0}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.85rem;background:#fff}
+.chip.y{background:var(--yellow)} .chip.m{background:var(--mint)} .chip.p{background:var(--pink)} .chip.b{background:var(--blue)}
+.empty{border:2.5px dashed var(--teal-d);border-radius:var(--r);padding:22px;text-align:center;background:#fff;color:var(--muted);font-weight:600}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+table.tbl th,table.tbl td{border:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--mint);font-weight:800}
+.tbl-wrap{overflow-x:auto;border-radius:12px}
+details.acc{border:2.5px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-s);margin-bottom:10px;overflow:hidden}
+details.acc summary{cursor:pointer;font-weight:800;padding:14px 16px;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-size:1.3rem;font-weight:900;color:var(--teal-d)}
+details.acc[open] summary::after{content:"–"}
+details.acc .acc-body{padding:0 16px 16px;color:#2b4540}
+details.acc .acc-body p{margin:0 0 8px}
+/* numerology */
+.num-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.big-num{flex:none;width:112px;height:112px;border:3px solid var(--line);border-radius:24px;background:var(--yellow);
+  box-shadow:var(--shadow);display:grid;place-items:center;font-size:3.2rem;font-weight:900}
+.num-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.num-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.num-card{border:2.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;box-shadow:var(--shadow-s);text-align:left;width:100%}
+.num-card .n{font-size:2rem;font-weight:900;line-height:1}
+.num-card .t{font-weight:800;margin:6px 0 2px}
+.num-card .d{font-size:.86rem;color:var(--muted)}
+.num-card.sel{background:var(--mint)}
+.birth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto}
+.birth-grid .cell{aspect-ratio:1;border:2.5px solid var(--line);border-radius:14px;display:grid;place-items:center;
+  font-weight:900;font-size:1.15rem;background:#fff;position:relative}
+.birth-grid .cell.empty-c{background:var(--bg);color:#9db8b0}
+.birth-grid .cell.hot{background:var(--yellow)}
+.birth-grid .cell small{position:absolute;bottom:4px;right:8px;font-size:.65rem;color:var(--muted);font-weight:700}
+.letter-map{display:flex;flex-wrap:wrap;gap:6px}
+.letter-map span{border:2px solid var(--line);border-radius:10px;padding:4px 9px;font-weight:800;background:var(--bg);font-size:.9rem}
+.letter-map span b{color:var(--teal-d)}
+.peak{display:flex;gap:12px;align-items:flex-start;border:2.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;box-shadow:var(--shadow-s)}
+.peak .pn{flex:none;width:52px;height:52px;border-radius:14px;border:2.5px solid var(--line);background:var(--teal);display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#fff}
+/* tarot */
+.spread-row{display:flex;flex-wrap:wrap;gap:8px}
+.spread-row button{border:2.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:var(--shadow-s)}
+.spread-row button[aria-pressed=true]{background:var(--teal);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.fan{position:relative;height:236px;margin:6px 0 2px;overflow:hidden;border-radius:16px}
+.fan-card{position:absolute;bottom:-14px;width:72px;height:126px;border:2.5px solid var(--line);border-radius:12px;
+  background:linear-gradient(160deg,#0e4f4f,#2f7f7f);box-shadow:2px 2px 0 rgba(18,49,46,.55);padding:0;
+  transform-origin:50% 118%;transition:transform .18s ease, bottom .18s ease}
+.fan-card::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--yellow);font-size:1.5rem}
+.fan-card:hover,.fan-card:focus-visible{bottom:2px;z-index:5}
+.fan-card.picked{opacity:.25;pointer-events:none}
+.drawn{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.tcard{width:clamp(98px,29vw,148px);text-align:center}
+.tcard .face{aspect-ratio:148/238;border:3px solid var(--line);border-radius:16px;box-shadow:var(--shadow-s);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px;position:relative;overflow:hidden}
+.tcard .face.rev{transform:rotate(180deg)}
+.tcard .glyph{font-size:3.4rem;line-height:1.15}
+.tcard .cname{font-weight:900;font-size:.95rem;line-height:1.25}
+.tcard .pos{font-weight:800;font-size:.85rem;margin-top:10px;color:var(--teal-x)}
+.tcard .rev-tag{font-size:.75rem;font-weight:800;background:var(--pink);border:2px solid var(--line);border-radius:999px;padding:2px 10px;display:inline-block;margin-top:4px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.lib-card{border:2.5px solid var(--line);border-radius:14px;padding:10px 6px;background:#fff;box-shadow:var(--shadow-s);text-align:center;min-height:104px}
+.lib-card .g{font-size:1.9rem;line-height:1.2}
+.lib-card .nm{font-weight:800;font-size:.8rem;line-height:1.3}
+.lib-card.sel{background:var(--yellow)}
+/* tu vi */
+.tuvi-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(118px,auto));gap:6px}
+.palace{border:2.5px solid var(--line);border-radius:12px;background:#fff;padding:7px 8px;font-size:.78rem;line-height:1.45;min-width:0;cursor:pointer;text-align:left;width:100%}
+.palace.sel{background:#fff3c4;box-shadow:var(--shadow-s)}
+.palace .p-head{display:flex;justify-content:space-between;gap:4px;font-weight:900;font-size:.8rem;border-bottom:2px solid var(--mint);padding-bottom:3px;margin-bottom:4px}
+.palace .p-head .branch{color:var(--teal-d)}
+.palace .main-star{font-weight:900;font-size:.86rem}
+.palace .sub-star{color:#41564f}
+.palace .hoa{font-weight:900;color:#c2410c}
+.palace .flags{margin-top:4px;display:flex;flex-wrap:wrap;gap:3px}
+.palace .flags span{font-size:.66rem;font-weight:800;border:1.5px solid var(--line);border-radius:999px;padding:0 6px;background:var(--pink)}
+.palace .flags span.dv{background:var(--yellow)}
+.tuvi-center{grid-column:2/4;grid-row:2/4;border:3px solid var(--line);border-radius:16px;background:linear-gradient(150deg,var(--mint),#fff3c4);
+  padding:14px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:.9rem}
+.tuvi-center h3{margin:0;font-size:1.15rem;font-weight:900}
+.tuvi-center p{margin:0}
+@media(max-width:560px){.palace{font-size:.68rem;padding:5px 6px}.palace .main-star{font-size:.74rem}.palace .p-head{font-size:.7rem}
+  .tuvi-board{grid-template-rows:repeat(4,minmax(104px,auto));gap:4px}.tuvi-center{font-size:.78rem;padding:10px}}
+/* palm */
+.palm-stage{position:relative;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:#fdf6ec;box-shadow:var(--shadow);touch-action:manipulation}
+.palm-stage img{display:block;width:100%;height:auto}
+.palm-stage svg.overlay{position:absolute;inset:0;width:100%;height:100%}
+.step-dots{display:flex;flex-wrap:wrap;gap:8px}
+.step-dots button{border:2.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:var(--shadow-s)}
+.step-dots button[aria-pressed=true]{background:var(--yellow)}
+.step-dots button.done{background:var(--mint)}
+/* astro */
+.wheel-wrap{display:grid;gap:16px}
+@media(min-width:860px){.wheel-wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}}
+.wheel-box{border:3px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 42%,#14524e,#0b3533 72%);box-shadow:var(--shadow);padding:10px}
+.wheel-box svg{display:block;width:100%;height:auto}
+.planet-btn{cursor:pointer}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big3 .b3{border:2.5px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow-s);background:#fff}
+.big3 .b3 .g{font-size:2rem;line-height:1.2}
+.big3 .b3 .t{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.big3 .b3 .v{font-weight:900}
+/* tools */
+.tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:700px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tool-btn{border:2.5px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow-s);padding:16px;text-align:left;width:100%}
+.tool-btn .g{font-size:1.8rem;line-height:1.2}
+.tool-btn .t{font-weight:900;margin:6px 0 2px}
+.tool-btn .d{font-size:.86rem;color:var(--muted)}
+.tool-btn[aria-pressed=true]{background:var(--mint)}
+.quiz-q{border:2.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow-s)}
+.quiz-q p{margin:0 0 10px;font-weight:800}
+.quiz-opts{display:grid;gap:8px}
+@media(min-width:700px){.quiz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quiz-opts button{border:2.5px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 14px;font-weight:700;text-align:left}
+.quiz-opts button[aria-pressed=true]{background:var(--yellow)}
+footer{margin-top:44px;border-top:3px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+footer .sign{font-weight:900;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:#eafff3;font-weight:800;border:2.5px solid var(--line);border-radius:999px;padding:9px 18px;font-size:.92rem;
+  box-shadow:var(--shadow-s);z-index:60;transition:transform .25s ease,opacity .25s ease;max-width:92vw;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .nav,.hero-tags,.btnrow,.fan,.toast,footer .noprint{display:none!important}
+  body{background:#fff}.wrap{max-width:none}
+  section.panel{display:none!important}section.panel.on{display:block!important}
+  .card,.summary-band,.conclusion{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <svg class="stars" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 40">
+    <g fill="#ffd23f"><path d="M96 30l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/><path d="M88 4l.6 1.5 1.5.6-1.5.6L88 8.2l-.6-1.5-1.5-.6 1.5-.6z"/><path d="M70 16l.5 1.2 1.2.5-1.2.5L70 19.4l-.5-1.2-1.2-.5 1.2-.5z"/><path d="M52 34l.5 1.2 1.2.5-1.2.5L52 37.4l-.5-1.2-1.2-.5 1.2-.5z"/></g>
+    <g fill="#eafff3" opacity=".75"><circle cx="16" cy="14" r=".45"/><circle cx="40" cy="6" r=".4"/><circle cx="58" cy="11" r=".5"/><circle cx="79" cy="27" r=".45"/><circle cx="94" cy="18" r=".4"/><circle cx="33" cy="33" r=".4"/><circle cx="64" cy="34" r=".45"/><circle cx="5" cy="32" r=".4"/></g>
+  </svg>
+  <span class="pill">✦ Góc nhỏ của NTK</span>
+  <h1>Bảy góc nhìn huyền học, <span class="hl">một hồ sơ</span> của bạn</h1>
+  <p>Thần số học, Tarot, Tử vi, Chỉ tay và Chiêm tinh trong một chỗ. Nhập hồ sơ một lần, dùng chung cho mọi công cụ — miễn phí, không cần tài khoản, tính toán ngay trên trình duyệt của bạn.</p>
+  <div class="hero-tags"><span>Con số</span><span>Tarot</span><span>Tử vi</span><span>Chỉ tay</span><span>Chiêm tinh</span><span>Công cụ</span><span>Cho con</span></div>
+</header>
+
+<section class="card profile" aria-labelledby="profile-h">
+  <h2 id="profile-h">Hồ sơ của bạn <span class="saved-tag" id="savedTag">Đã lưu trên máy này</span></h2>
+  <p class="sub">Nhập một lần, cả bảy mục bên dưới tự dùng hồ sơ này. Dữ liệu chỉ lưu trên trình duyệt của bạn, không gửi đi đâu cả.</p>
+  <form id="profileForm">
+    <div class="form-grid">
+      <label class="f full"><span>Họ tên khai sinh (đầy đủ dấu)</span>
+        <input type="text" id="pfName" autocomplete="name" placeholder="Ví dụ: Nguyễn Trọng Kiên"></label>
+      <label class="f"><span>Ngày sinh dương lịch</span>
+        <input type="date" id="pfDob"></label>
+      <label class="f"><span>Giờ sinh (nếu biết — để trống nếu không rõ)</span>
+        <input type="time" id="pfTob"></label>
+      <label class="checkline"><input type="checkbox" id="pfNoTime"> Không rõ giờ sinh (dùng 12:00 trưa để ước tính)</label>
+      <label class="f"><span>Giới tính (cho lá số tử vi)</span>
+        <select id="pfGender"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label>
+      <label class="f"><span>Nơi sinh (cho bản đồ sao)</span>
+        <select id="pfPlace"></select></label>
+      <label class="f"><span>Hoặc nhập tọa độ riêng (vĩ độ, kinh độ)</span>
+        <input type="text" id="pfCoords" inputmode="decimal" placeholder="Ví dụ: 12.24507, 109.19432"></label>
+    </div>
+    <div class="btnrow">
+      <button type="submit" class="btn">Lưu hồ sơ &amp; xem luận giải</button>
+      <button type="button" class="btn ghost" id="pfClear">Xóa hồ sơ đã lưu</button>
+    </div>
+    <p class="note" id="pfStatus" role="status"></p>
+  </form>
+</section>
+
+<nav class="nav" aria-label="Bảy mục huyền học">
+  <div class="nav-in" id="mainNav" role="tablist"></div>
+</nav>
+
+<main id="panels"></main>
+
+<footer>
+  <p><span class="sign">Góc nhỏ của NTK</span> — nội dung để tham khảo và chiêm nghiệm. Luận giải ở đây là góc nhìn biểu tượng, không thay thế tư vấn y tế, pháp lý hay tài chính, và không quyết định thay bạn.</p>
+  <p class="noprint">Mọi tính toán chạy 100% trên trình duyệt: không tài khoản, không quảng cáo, ảnh bàn tay không rời khỏi thiết bị.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mod=(a,n)=>((a%n)+n)%n;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600);}
+function copyText(txt,label){
+  const done=()=>toast(label||"Đã sao chép kết quả");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Trình duyệt không cho sao chép tự động");}ta.remove();}
+const pad2=n=>String(n).padStart(2,"0");
+function fmtDateVN(d){return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear();}
+
+/* ================= places (Việt Nam) ================= */
+const PLACES=[
+ ["Nha Trang, Khánh Hòa",12.24507,109.19432],["Hà Nội",21.0285,105.8542],["TP. Hồ Chí Minh",10.8231,106.6297],
+ ["Đà Nẵng",16.0544,108.2022],["Hải Phòng",20.8449,106.6881],["Cần Thơ",10.0452,105.7469],
+ ["Huế",16.4637,107.5909],["Đà Lạt, Lâm Đồng",11.9404,108.4583],["Buôn Ma Thuột, Đắk Lắk",12.6667,108.05],
+ ["Quy Nhơn, Bình Định",13.7765,109.2237],["Phan Thiết, Bình Thuận",10.9333,108.1],["Vũng Tàu",10.346,107.0843],
+ ["Biên Hòa, Đồng Nai",10.9574,106.8427],["Thủ Dầu Một, Bình Dương",10.9804,106.6519],["Long Xuyên, An Giang",10.386,105.435],
+ ["Rạch Giá, Kiên Giang",10.0125,105.0809],["Cà Mau",9.1769,105.1524],["Mỹ Tho, Tiền Giang",10.36,106.36],
+ ["Vinh, Nghệ An",18.6796,105.6813],["Thanh Hóa",19.8067,105.7852],["Nam Định",20.4388,106.1621],
+ ["Hạ Long, Quảng Ninh",20.9712,107.0448],["Việt Trì, Phú Thọ",21.3227,105.4023],["Thái Nguyên",21.5942,105.8482],
+ ["Bắc Ninh",21.1861,106.0763],["Hải Dương",20.9373,106.3146],["Pleiku, Gia Lai",13.9833,108.0],
+ ["Kon Tum",14.3545,108.0125],["Tuy Hòa, Phú Yên",13.0955,109.3028],["Quảng Ngãi",15.1205,108.7923],
+ ["Đồng Hới, Quảng Bình",17.4833,106.6],["Lào Cai",22.4856,103.9707],["Sơn La",21.325,103.9188],
+ ["Điện Biên Phủ",21.386,103.023],["Lạng Sơn",21.8537,106.7615],["Cao Bằng",22.6667,106.25],
+ ["Hà Giang",22.8333,104.9833],["Yên Bái",21.7167,104.9],["Hòa Bình",20.8133,105.3383],
+ ["Ninh Bình",20.25,105.975],["Hà Tĩnh",18.3333,105.9],["Đông Hà, Quảng Trị",16.8167,107.1],
+ ["Tam Kỳ, Quảng Nam",15.5736,108.4747],["Phan Rang, Ninh Thuận",11.5667,108.9833],["Tây Ninh",11.3333,106.1],
+ ["Bến Tre",10.2415,106.3759],["Trà Vinh",9.9347,106.3453],["Vĩnh Long",10.2537,105.9722],
+ ["Sóc Trăng",9.6037,105.9723],["Bạc Liêu",9.2941,105.7278],["Gia Nghĩa, Đắk Nông",12.0,107.6833],
+ ["Bình Phước (Đồng Xoài)",11.5333,106.8833],["Long An (Tân An)",10.5333,106.4167],["Hưng Yên",20.65,106.05],
+ ["Vĩnh Phúc (Vĩnh Yên)",21.3089,105.6049],["Bắc Giang",21.2731,106.1946],["Thái Bình",20.45,106.3333],
+ ["Hà Nam (Phủ Lý)",20.5411,105.9135],["Phú Quốc, Kiên Giang",10.2899,103.984],["Côn Đảo",8.6833,106.6],
+ ["Ngoài Việt Nam — nhập tọa độ riêng",null,null]
+];
+
+/* ================= numerology data ================= */
+const NUM_MEANING={
+ 1:{name:"Người tiên phong",kw:"độc lập · khởi đầu · quyết đoán",color:"#ffd23f",
+    sum:"Số 1 là mũi tên mở đường: thích tự quyết, ghét bị cầm tay chỉ việc, càng khó càng muốn chứng minh mình làm được.",
+    strong:"Ý chí mạnh, dám chịu trách nhiệm, có tố chất dẫn dắt và khởi xướng. Khi đã chốt mục tiêu thì đi thẳng, ít bị lung lay bởi đám đông.",
+    weak:"Dễ cứng đầu, thiếu kiên nhẫn với nhịp chậm của người khác, đôi khi ôm hết việc vì không tin ai làm tốt bằng mình.",
+    job:"Khởi nghiệp, quản lý dự án, sáng tạo độc lập, kinh doanh riêng, vị trí cần quyết định nhanh.",
+    love:"Yêu rõ ràng, thích chinh phục nhưng cần bạn đồng hành tôn trọng không gian riêng và không kiểm soát.",
+    tip:"Học cách ủy quyền và lắng nghe trước khi chốt. Sức mạnh thật của số 1 nằm ở việc kéo người khác đi cùng, không phải đi một mình."},
+ 2:{name:"Người kết nối",kw:"nhạy cảm · hòa hợp · trực giác",color:"#bfe3ff",
+    sum:"Số 2 là nhịp cầu giữa người với người: tinh tế, giỏi cảm nhận bầu không khí và luôn muốn mọi thứ êm thấm.",
+    strong:"Trực giác tốt, khéo ngoại giao, kiên nhẫn, giỏi làm việc nhóm và chữa lành những rạn nứt nhỏ trước khi chúng lớn.",
+    weak:"Dễ do dự, sợ làm mất lòng, hay giữ trong lòng rồi tủi thân một mình; quyết định lớn thường cần người đẩy sau lưng.",
+    job:"Tư vấn, chăm sóc khách hàng, nhân sự, trị liệu, ngoại giao, công việc cần lắng nghe và hòa giải.",
+    love:"Chung thủy, lãng mạn, cần cảm giác an toàn và được thấu hiểu hơn là những màn phô trương.",
+    tip:"Tập nói thẳng nhu cầu của mình sớm. Hòa hợp không có nghĩa là luôn nhường phần thiệt về mình."},
+ 3:{name:"Người biểu đạt",kw:"sáng tạo · lan tỏa · lạc quan",color:"#ffc7d6",
+    sum:"Số 3 là ngọn lửa biểu đạt: nhiều ý tưởng, nói chuyện cuốn hút, ở đâu cũng dễ thành trung tâm của tiếng cười.",
+    strong:"Sáng tạo, giàu cảm xúc, truyền cảm hứng tốt, học nhanh qua trải nghiệm và rất có duyên với chữ nghĩa, hình ảnh, sân khấu.",
+    weak:"Dễ phân tán, hứng lên thì làm quên ăn quên ngủ, hết hứng thì bỏ dở; cảm xúc lên xuống theo phản hồi của người khác.",
+    job:"Truyền thông, nội dung, thiết kế, giảng dạy, biểu diễn, marketing, viết lách.",
+    love:"Yêu vui, thích chia sẻ mọi thứ; cần người bạn đời biết lắng nghe và không dập tắt sự hồn nhiên của mình.",
+    tip:"Kỷ luật là bạn đồng hành còn thiếu: chọn ít dự án hơn nhưng đi đến cùng, số 3 sẽ bùng nổ thật sự."},
+ 4:{name:"Người xây nền",kw:"kỷ luật · bền bỉ · thực tế",color:"#c9efe2",
+    sum:"Số 4 là viên đá nền: coi trọng trật tự, làm gì cũng muốn chắc chắn, bền bỉ đi đường dài hơn là chạy nước rút.",
+    strong:"Đáng tin cậy, tỉ mỉ, chịu khó, giỏi biến ý tưởng mơ hồ thành quy trình và kết quả đo đếm được.",
+    weak:"Dễ bảo thủ, ngại thay đổi, tự tạo áp lực phải hoàn hảo; đôi khi quên mất niềm vui vì mải lo xa.",
+    job:"Kỹ thuật, kế toán, vận hành, xây dựng, quản trị hệ thống, nghề cần độ chính xác và kiên trì.",
+    love:"Yêu bằng hành động: chăm lo, giữ lời, xây tương lai chung. Ít nói lời hoa mỹ nhưng rất bền.",
+    tip:"Cho phép mình linh hoạt và nghỉ ngơi. Không phải mọi thứ đều phải kiểm soát được mới là an toàn."},
+ 5:{name:"Người tự do",kw:"linh hoạt · trải nghiệm · đổi mới",color:"#ffd9b3",
+    sum:"Số 5 là cơn gió không chịu đứng yên: yêu tự do, thích cái mới, học qua va chạm và rất khó bị đóng khung.",
+    strong:"Thích ứng nhanh, giao tiếp giỏi, nhiều năng lượng, dám thử và thường là người mang luồng khí mới vào tập thể.",
+    weak:"Dễ chán, thiếu kiên định, ham vui quá đà; cam kết dài hạn là bài kiểm tra lớn nhất của số 5.",
+    job:"Kinh doanh, du lịch, truyền thông, bán hàng, công việc di chuyển nhiều và thay đổi liên tục.",
+    love:"Cần sự mới mẻ và không gian thở; yêu sâu nhưng sợ bị ràng buộc bởi những quy tắc cứng nhắc.",
+    tip:"Tự do bền vững đến từ vài nguyên tắc tự đặt ra. Chọn một hướng chính và cho nó đủ thời gian để ra quả."},
+ 6:{name:"Người chăm sóc",kw:"trách nhiệm · yêu thương · thẩm mỹ",color:"#ddd0ff",
+    sum:"Số 6 là mái nhà: giàu tình cảm, có trách nhiệm với gia đình và cộng đồng, mắt thẩm mỹ tinh và lòng trắc ẩn lớn.",
+    strong:"Ấm áp, đáng tin, giỏi chăm sóc và tạo cảm giác thuộc về; thường là chỗ dựa tinh thần của cả nhóm.",
+    weak:"Hay lo thay phần người khác, cầu toàn trong nhà cửa và tình cảm, dễ thất vọng khi người thân không như kỳ vọng.",
+    job:"Giáo dục, y tế, thiết kế nội thất, ẩm thực, tư vấn gia đình, công việc phục vụ cộng đồng.",
+    love:"Yêu sâu và hướng về mái ấm; cần học cách yêu mà không kiểm soát, chăm mà không hy sinh quá mức.",
+    tip:"Chăm mình trước khi chăm người. Số 6 khỏe mạnh là người cho đi từ sự đủ đầy, không phải từ kiệt sức."},
+ 7:{name:"Người chiêm nghiệm",kw:"phân tích · tâm linh · chiều sâu",color:"#bfe3ff",
+    sum:"Số 7 là nhà quan sát thầm lặng: thích đào sâu bản chất, cần không gian riêng để nghĩ và rất nhạy với những điều vô hình.",
+    strong:"Tư duy phân tích sắc, trực giác tâm linh tốt, học thuật vững, thường hiểu chuyện trước khi người khác kịp nói.",
+    weak:"Dễ khép kín, đa nghi, xa cách trong giao tiếp; khi tổn thương thì rút vào vỏ và khó mở lời.",
+    job:"Nghiên cứu, công nghệ, phân tích dữ liệu, triết học, huyền học, viết chuyên sâu, giảng dạy.",
+    love:"Yêu chọn lọc, cần kết nối trí tuệ và sự tôn trọng khoảng lặng; một khi đã tin thì rất sâu sắc.",
+    tip:"Chia sẻ suy nghĩ ra ngoài nhiều hơn. Kiến thức của số 7 chỉ thật sự sáng khi được truyền đi."},
+ 8:{name:"Người kiến tạo thịnh vượng",kw:"quyền lực · tài chính · thành tựu",color:"#ffd23f",
+    sum:"Số 8 là vòng tuần hoàn của cho và nhận: tham vọng lớn, đầu óc tổ chức tốt và duyên với tiền bạc, vị thế.",
+    strong:"Quyết đoán, giỏi quản trị nguồn lực, chịu áp lực tốt, nhìn xa và không ngại những ván bài lớn.",
+    weak:"Dễ bị cuốn vào thành tích, cứng rắn quá mức, hoặc ngược lại sợ hãi tiền bạc vì từng vấp ngã.",
+    job:"Kinh doanh, tài chính, bất động sản, quản lý cấp cao, đầu tư, điều hành tổ chức lớn.",
+    love:"Yêu nghiêm túc và muốn xây nền tảng vững cho hai người; cần mềm mỏng hơn trong cách thể hiện.",
+    tip:"Cân bằng giữa kiếm tiền và sống. Số 8 thịnh vượng nhất khi dùng sức mạnh để nâng người khác lên cùng."},
+ 9:{name:"Người nhân ái",kw:"bao dung · lý tưởng · hoàn thiện",color:"#ffc7d6",
+    sum:"Số 9 là vòng tròn khép lại: giàu lòng trắc ẩn, tầm nhìn rộng, sống vì điều gì đó lớn hơn bản thân.",
+    strong:"Bao dung, truyền cảm hứng, sáng tạo và có sức hút tự nhiên; thường được người khác tìm đến khi cần lời khuyên.",
+    weak:"Lý tưởng hóa mọi thứ rồi thất vọng, khó buông bỏ quá khứ, đôi khi cho đi quá nhiều mà quên giới hạn.",
+    job:"Nhân đạo, nghệ thuật, giáo dục, truyền thông xã hội, chữa lành, lãnh đạo cộng đồng.",
+    love:"Yêu lãng mạn và vị tha; cần học cách đặt ranh giới để tình yêu không biến thành gánh nặng.",
+    tip:"Buông những gì đã hết duyên. Số 9 càng nhẹ lòng càng đi xa."},
+ 11:{name:"Số bậc thầy 11 — Người soi sáng",kw:"trực giác cao · truyền cảm hứng",color:"#ddd0ff",
+    sum:"11 là số bậc thầy của trực giác: nhạy cảm gấp đôi số 2, mang sứ mệnh truyền cảm hứng và soi đường cho người khác.",
+    strong:"Cảm nhận tinh tế, lý tưởng cao, khả năng chạm tới cảm xúc người khác chỉ bằng sự hiện diện.",
+    weak:"Dễ lo âu, quá tải cảm xúc, tự nghi ngờ chính mình dù trực giác thường đúng.",
+    job:"Tư vấn, giảng dạy, nghệ thuật, tâm linh, truyền thông truyền cảm hứng.",
+    love:"Cần người bạn đời hiểu sự nhạy cảm của mình và không coi đó là yếu đuối.",
+    tip:"Neo mình bằng thói quen sinh hoạt đều đặn; trực giác sáng nhất khi cơ thể được nghỉ ngơi đủ."},
+ 22:{name:"Số bậc thầy 22 — Người kiến tạo lớn",kw:"tầm nhìn lớn · hiện thực hóa",color:"#ffd23f",
+    sum:"22 là số bậc thầy kiến tạo: kết hợp tầm nhìn của 11 với kỷ luật của 4 để xây những thứ để lại dấu ấn lâu dài.",
+    strong:"Tư duy hệ thống, tham vọng lớn nhưng thực tế, khả năng biến giấc mơ thành công trình thật.",
+    weak:"Áp lực tự đặt rất cao, dễ kiệt sức hoặc sợ thất bại nên trì hoãn những bước lớn.",
+    job:"Kiến trúc, quy hoạch, điều hành tổ chức, khởi nghiệp quy mô lớn, chính sách công.",
+    love:"Cần người đồng hành cùng chí hướng, tôn trọng những dự án dài hơi của mình.",
+    tip:"Chia giấc mơ lớn thành cột mốc nhỏ. 22 thành công nhờ bền bỉ, không nhờ một cú nhảy."},
+ 33:{name:"Số bậc thầy 33 — Người chữa lành",kw:"yêu thương vô điều kiện · phụng sự",color:"#ffc7d6",
+    sum:"33 là số bậc thầy của tình thương: biểu đạt của 3 cộng trách nhiệm của 6, hướng tới chữa lành và nâng đỡ cộng đồng.",
+    strong:"Ấm áp, vị tha, khả năng xoa dịu và truyền niềm tin cho người đang tổn thương.",
+    weak:"Dễ gánh cảm xúc của cả thế giới, quên mất nhu cầu của chính mình.",
+    job:"Y tế, giáo dục đặc biệt, tư vấn, nghệ thuật chữa lành, hoạt động cộng đồng.",
+    love:"Yêu bao dung và sâu; cần người bạn đời biết chăm lại mình.",
+    tip:"Đặt ranh giới yêu thương rõ ràng: giúp người khác không đồng nghĩa ôm hết nỗi đau của họ."}
+};
+const ARROWS=[
+ {cells:[1,2,3],name:"Mũi tên Kế hoạch",on:"Có đủ 1-2-3: đầu óc tổ chức tốt, làm gì cũng có kế hoạch và trình tự rõ ràng.",off:"Thiếu hẳn 1-2-3: dễ làm theo cảm hứng, cần tập thói quen lên kế hoạch trước khi bắt tay."},
+ {cells:[4,5,6],name:"Mũi tên Ý chí",on:"Có đủ 4-5-6: ý chí bền, đã quyết là theo đến cùng, ít bị hoàn cảnh bẻ cong.",off:"Thiếu hẳn 4-5-6: dễ nản giữa đường, cần môi trường và người đồng hành giữ nhịp."},
+ {cells:[7,8,9],name:"Mũi tên Hoạt động",on:"Có đủ 7-8-9: nhiều năng lượng hành động, thích bắt tay làm hơn ngồi bàn.",off:"Thiếu hẳn 7-8-9: thiên về nghĩ và cảm, cần đẩy mình vào trải nghiệm thực tế nhiều hơn."},
+ {cells:[1,4,7],name:"Mũi tên Thực tế",on:"Có đủ 1-4-7: chân chạm đất, giỏi biến ý tưởng thành việc cụ thể, đáng tin trong tiền bạc.",off:"Thiếu hẳn 1-4-7: dễ mơ mộng xa rời thực tế, cần neo mình bằng số liệu và cam kết nhỏ."},
+ {cells:[2,5,8],name:"Mũi tên Cân bằng cảm xúc",on:"Có đủ 2-5-8: cảm xúc ổn định, biết tự điều tiết khi sóng gió.",off:"Thiếu hẳn 2-5-8: cảm xúc dễ trồi sụt, cần thói quen nghỉ ngơi và chia sẻ thay vì dồn nén."},
+ {cells:[3,6,9],name:"Mũi tên Trí tuệ",on:"Có đủ 3-6-9: trí nhớ tốt, học nhanh, tư duy logic và khả năng tổng hợp cao.",off:"Thiếu hẳn 3-6-9: học qua trải nghiệm hiệu quả hơn sách vở, đừng tự ép mình theo khuôn mẫu."},
+ {cells:[3,5,7],name:"Mũi tên Tâm linh",on:"Có đủ 3-5-7: trực giác và đời sống nội tâm phong phú, duyên với huyền học, nghệ thuật.",off:"Thiếu hẳn 3-5-7: tin vào điều mắt thấy tai nghe; thế giới vô hình cần thời gian để mở ra."},
+ {cells:[1,5,9],name:"Mũi tên Quyết tâm",on:"Có đủ 1-5-9: quyết tâm sắt đá, càng bị cản càng muốn chứng minh.",off:"Thiếu hẳn 1-5-9: dễ bỏ cuộc khi gặp trở ngại, cần mục tiêu đủ ý nghĩa để giữ lửa."}
+];
+const PERSONAL_YEAR={
+ 1:"Năm khởi đầu: gieo hạt mới, đổi hướng, dám bắt đầu điều đã ấp ủ. Đừng chờ đủ mọi điều kiện mới đi.",
+ 2:"Năm kết nối: kiên nhẫn, hợp tác, chăm quan hệ. Mọi thứ chín chậm nhưng chắc; tránh quyết định bốc đồng.",
+ 3:"Năm biểu đạt: sáng tạo, giao tiếp, mở rộng vòng tròn xã hội. Nói ra điều mình nghĩ, cơ hội đến từ con người.",
+ 4:"Năm xây nền: kỷ luật, sức khỏe, tài chính, hệ thống. Làm việc nhàm chán hôm nay để nhẹ gánh ngày mai.",
+ 5:"Năm thay đổi: di chuyển, thử cái mới, linh hoạt ứng biến. Đừng bám chặt kế hoạch cũ khi gió đã đổi chiều.",
+ 6:"Năm gia đình: trách nhiệm, mái ấm, chữa lành quan hệ. Đầu tư vào người thân và không gian sống.",
+ 7:"Năm chiêm nghiệm: học sâu, nghỉ ngơi, nhìn lại. Ít phô trương, nhiều nội lực; hợp học thêm một môn khó.",
+ 8:"Năm gặt hái: tiền bạc, vị thế, thành tựu. Dám nhận trách nhiệm lớn và đàm phán cho xứng giá trị của mình.",
+ 9:"Năm hoàn thiện: buông bỏ, tổng kết, tha thứ. Dọn dẹp những gì đã hết duyên để chu kỳ mới bắt đầu nhẹ nhàng."
+};
+
+/* ================= tarot data (nội dung nguyên bản) ================= */
+const MAJORS=[
+ ["The Fool","Kẻ Khờ","☀","khởi hành, hồn nhiên, bước nhảy niềm tin","Lá bài của điểm bắt đầu: bạn đang đứng trước một hành trình mới với hành trang nhẹ tênh. Vũ trụ nhắc hãy tin vào bước chân đầu tiên, đừng để nỗi sợ hoàn hảo giữ chân.","Thận trọng với sự bốc đồng: hào hứng là tốt nhưng hãy nhìn xuống chân trước khi nhảy. Một quyết định thiếu thông tin có thể làm bạn trả giá.","#ffe9a8"],
+ ["The Magician","Nhà Ảo Thuật","✦","ý chí, kỹ năng, biến ý tưởng thành thật","Mọi công cụ đã nằm trên bàn trước mặt bạn: kỹ năng, quan hệ, thời điểm. Đây là lúc hành động có chủ đích thay vì chờ đợi.","Năng lượng đang bị phân tán hoặc dùng sai chỗ. Hãy kiểm tra xem mình đang thật sự làm, hay chỉ đang biểu diễn cho người khác xem.","#ffd9b3"],
+ ["The High Priestess","Nữ Tư Tế","☾","trực giác, bí mật, lắng nghe bên trong","Câu trả lời chưa nằm ở lời khuyên bên ngoài mà ở tiếng nói nhỏ bên trong bạn. Hãy chậm lại, quan sát giấc mơ và những dấu hiệu lặp lại.","Bạn đang phớt lờ trực giác hoặc giữ một bí mật khiến lòng nặng trĩu. Điều chưa nói ra đang cần được nhìn thẳng.","#ddd0ff"],
+ ["The Empress","Nữ Hoàng","❀","sinh sôi, nuôi dưỡng, sung túc","Mùa của sự sinh sôi: ý tưởng, dự án hay tình cảm đều có đất tốt để lớn lên. Hãy chăm sóc bản thân như chăm một khu vườn.","Bạn đang cho đi quá nhiều mà quên nhận lại, hoặc kìm nén sự sáng tạo của chính mình. Hãy quay về nuôi dưỡng bản thân trước.","#ffc7d6"],
+ ["The Emperor","Hoàng Đế","♜","cấu trúc, kỷ luật, quyền uy","Đã đến lúc dựng khung: quy tắc rõ ràng, kế hoạch chắc chắn và sự quyết đoán sẽ đưa bạn qua giai đoạn này.","Sự kiểm soát quá mức đang làm nghẹt thở chính bạn hoặc người xung quanh. Kỷ luật tốt khác với cứng nhắc.","#bfe3ff"],
+ ["The Hierophant","Giáo Hoàng","⚜","truyền thống, học hỏi, niềm tin","Con đường đã có người đi trước: hãy học từ thầy, từ truyền thống, từ những nguyên tắc đã được kiểm chứng.","Bạn đang bị trói bởi kỳ vọng và khuôn mẫu của người khác. Đã đến lúc tự hỏi niềm tin nào thật sự là của mình.","#e8e3ff"],
+ ["The Lovers","Đôi Tình Nhân","♥","lựa chọn, kết nối, hòa hợp giá trị","Một lựa chọn quan trọng về tình cảm hoặc giá trị sống đang chờ bạn. Hãy chọn bằng cả trái tim lẫn sự tỉnh táo, và chọn điều đồng điệu với con người thật của mình.","Sự lệch pha trong quan hệ hoặc một lựa chọn bị né tránh đang gây căng thẳng. Đừng chọn chỉ để làm vừa lòng người khác.","#ffc7d6"],
+ ["The Chariot","Cỗ Xe","➤","ý chí, tiến lên, kiểm soát hướng đi","Bạn đang cầm cương và cỗ xe đang lăn bánh: tập trung, quyết tâm và kỷ luật sẽ đưa bạn tới đích. Đừng để hai con ngựa kéo hai hướng.","Mất phương hướng hoặc cố kiểm soát thứ ngoài tầm tay. Hãy dừng lại, chỉnh lại hướng trước khi tăng tốc.","#bfe3ff"],
+ ["Strength","Sức Mạnh","∞","kiên nhẫn, mềm mỏng, nội lực","Sức mạnh thật ở đây là sự dịu dàng: kiên nhẫn với chính mình và người khác sẽ thuần hóa được điều mà vũ lực không làm nổi.","Bạn đang tự trách mình quá nhiều hoặc để cơn nóng giận dẫn đường. Hít thở, chậm lại, sức mạnh sẽ quay về.","#ffe9a8"],
+ ["The Hermit","Ẩn Sĩ","✧","chiêm nghiệm, tìm kiếm, ánh sáng riêng","Thời gian một mình không phải cô đơn mà là nạp sáng. Hãy rút lui khỏi ồn ào để nghe rõ mình thật sự muốn gì.","Bạn đang tự cô lập quá lâu hoặc sợ đối diện sự thật bên trong. Ánh đèn của ẩn sĩ là để soi đường, không phải để trốn.","#ddd0ff"],
+ ["Wheel of Fortune","Bánh Xe Số Phận","◐","chu kỳ, bước ngoặt, vận may đổi chiều","Bánh xe đang quay và gió đang đổi chiều theo hướng có lợi. Hãy nắm lấy thời điểm, vì chu kỳ tốt không chờ ai.","Một giai đoạn trì trệ hoặc xui rủi tạm thời: bánh xe rồi sẽ quay tiếp. Đừng cố chống lại chu kỳ, hãy học bài học của nó.","#c9efe2"],
+ ["Justice","Công Lý","⚖","cân bằng, sự thật, nhân quả","Mọi thứ đang được đặt lên bàn cân: quyết định công bằng, giấy tờ rõ ràng và sự thật sẽ thắng thế. Gieo gì gặt nấy, rất rõ ràng lúc này.","Một sự bất công hoặc quyết định thiên lệch đang cần được nhìn lại. Hãy kiểm tra kỹ hợp đồng và lời hứa.","#e8e3ff"],
+ ["The Hanged Man","Người Treo Ngược","◍","tạm dừng, góc nhìn mới, buông bỏ","Đôi khi tiến lên nghĩa là đứng yên và nhìn ngược lại. Sự tạm dừng này đang mở cho bạn một góc nhìn mà vội vàng không thấy được.","Bạn đang mắc kẹt vì cố chấp giữ một cách nghĩ cũ. Buông ra không phải thua, mà là đổi thế cờ.","#bfe3ff"],
+ ["Death","Tử Thần","☠","kết thúc, tái sinh, chuyển hóa","Một cánh cửa đang khép lại để cánh cửa khác mở ra. Đừng níu điều đã hết duyên; sự kết thúc này là điều kiện của tái sinh.","Bạn đang kháng cự một thay đổi không thể tránh, và chính sự kháng cự làm bạn đau. Hãy để nó qua đi.","#d9d9e3"],
+ ["Temperance","Tiết Độ","♒","cân bằng, điều hòa, kiên nhẫn","Nghệ thuật pha trộn: không cực đoan, không vội vàng. Sự điều hòa giữa các mặt đối lập sẽ đưa bạn tới trạng thái khỏe mạnh nhất.","Mất cân bằng trong sinh hoạt, cảm xúc hoặc chi tiêu. Hãy rà lại nhịp sống và chỉnh từng chút một.","#c9efe2"],
+ ["The Devil","Ác Quỷ","♠","ràng buộc, cám dỗ, thói quen xấu","Một sợi xích đang giữ bạn: thói quen, mối quan hệ độc hại hay nỗi sợ. Tin tốt là sợi xích lỏng hơn bạn tưởng, bạn có thể tự tháo.","Bạn đang bắt đầu nhận ra và nới lỏng những ràng buộc cũ. Cứ tiếp tục, tự do đang gần hơn.","#ffd0d0"],
+ ["The Tower","Ngọn Tháp","⚡","sụp đổ, sự thật vỡ òa, giải phóng","Một cấu trúc tưởng vững đang nứt vỡ vì nền móng của nó không thật. Đau nhưng cần thiết: sau cơn sụp đổ là mặt đất sạch để xây lại.","Bạn đang cố giữ một điều đã rạn nứt từ lâu. Thay đổi chủ động sẽ nhẹ nhàng hơn chờ nó tự đổ.","#ffd9b3"],
+ ["The Star","Ngôi Sao","★","hy vọng, chữa lành, cảm hứng","Sau giông bão là bầu trời trong: hy vọng quay lại, vết thương bắt đầu lành và cảm hứng chảy trở lại. Hãy tin vào tương lai của mình.","Bạn đang mất niềm tin tạm thời. Ngôi sao vẫn ở đó, chỉ là mây đang che; hãy chăm sóc bản thân và chờ trời quang.","#bfe3ff"],
+ ["The Moon","Mặt Trăng","☽","mơ hồ, tiềm thức, ảo ảnh","Mọi thứ chưa rõ ràng như sương đêm: đừng vội kết luận, hãy để trực giác và thời gian làm sáng tỏ. Giấc mơ lúc này đáng nghe.","Nỗi sợ và ảo tưởng đang phóng đại vấn đề. Khi sự thật lộ ra, bạn sẽ thấy nó nhỏ hơn tưởng tượng nhiều.","#ddd0ff"],
+ ["The Sun","Mặt Trời","☀","niềm vui, thành công, rõ ràng","Lá bài sáng nhất bộ bài: niềm vui, sức khỏe, thành công và sự rõ ràng. Hãy bước ra nắng và tận hưởng thành quả.","Niềm vui bị che một phần bởi lo âu không cần thiết. Mặt trời vẫn chiếu, chỉ cần bạn ngẩng đầu lên.","#ffe9a8"],
+ ["Judgement","Phán Xét","♫","thức tỉnh, tiếng gọi, tha thứ","Một tiếng gọi từ sâu bên trong đang mời bạn bước sang chương mới của đời mình. Hãy tha thứ cho quá khứ và trả lời tiếng gọi ấy.","Bạn đang tự phán xét mình quá nặng hoặc né tránh một quyết định lớn. Đã đến lúc đối diện và bước tiếp.","#e8e3ff"],
+ ["The World","Thế Giới","◎","hoàn thành, viên mãn, hội nhập","Một vòng tròn khép lại trọn vẹn: thành tựu, sự công nhận và cảm giác thuộc về. Hãy ăn mừng rồi chuẩn bị cho hành trình kế tiếp.","Mọi thứ gần xong nhưng còn một nút thắt cuối. Đừng bỏ dở ở bước cuối cùng, viên mãn đang ở rất gần.","#c9efe2"]
+];
+const SUITS=[
+ {key:"wands",vi:"Gậy",en:"Wands",glyph:"♣",theme:"hành động, đam mê, công việc và khát vọng",color:"#ffe3c2"},
+ {key:"cups",vi:"Cốc",en:"Cups",glyph:"♥",theme:"cảm xúc, tình yêu, quan hệ và trực giác",color:"#ffd6e0"},
+ {key:"swords",vi:"Kiếm",en:"Swords",glyph:"♠",theme:"tư duy, lời nói, sự thật và xung đột",color:"#d6e6ff"},
+ {key:"pentacles",vi:"Tiền",en:"Pentacles",glyph:"◆",theme:"tiền bạc, cơ thể, công việc bền vững và vật chất",color:"#d8f3dc"}
+];
+const RANKS=[
+ ["Ace","Át","một hạt giống mới đầy tiềm năng trong lĩnh vực","Nguồn năng lượng mới đang mở ra: một cơ hội, một cảm hứng, một khởi đầu đáng nắm lấy bằng cả hai tay.","Hạt giống chưa nảy mầm vì bạn còn do dự hoặc thời điểm chưa chín. Đừng ép, hãy chuẩn bị đất trước."],
+ ["Two","Hai","sự cân nhắc và lựa chọn giữa hai hướng","Bạn đang đứng giữa hai lựa chọn và cần cân bằng, đối thoại, nhìn cả hai mặt trước khi quyết.","Sự do dự kéo dài đang làm bạn kẹt lại. Thông tin đã đủ, đã đến lúc chọn một hướng."],
+ ["Three","Ba","sự mở rộng và kết quả bước đầu","Nỗ lực bắt đầu cho thấy kết quả: hợp tác tốt, tầm nhìn mở rộng, bước đầu của thành tựu.","Kế hoạch bị chậm vì thiếu phối hợp hoặc kỳ vọng chưa khớp nhau. Hãy ngồi lại thống nhất."],
+ ["Four","Bốn","sự ổn định và nền tảng đã dựng","Một nền tảng ổn định đã hình thành: hãy tận hưởng sự an toàn này nhưng đừng ngủ quên trên nó.","Sự ổn định biến thành trì trệ, hoặc nền tảng đang lung lay. Kiểm tra lại những gì bạn tưởng là chắc chắn."],
+ ["Five","Năm","thử thách, va chạm và mất mát cần vượt qua","Một thử thách đang buộc bạn trưởng thành: va chạm, cạnh tranh hoặc mất mát tạm thời. Cách bạn phản ứng quan trọng hơn chuyện xảy ra.","Cơn bão đang qua đi, bạn bắt đầu nhặt lại những gì còn giá trị và học bài học của nó."],
+ ["Six","Sáu","sự hài hòa trở lại và sự sẻ chia","Sau giai đoạn khó là sự cân bằng: cho và nhận hài hòa, ký ức đẹp hoặc sự giúp đỡ đúng lúc.","Sự cho nhận đang lệch: một bên cho quá nhiều hoặc nhận mà không biết ơn. Hãy cân lại."],
+ ["Seven","Bảy","sự đánh giá lại và kiên trì giữ lập trường","Bạn đang đánh giá lại con đường và cần kiên trì bảo vệ điều mình tin, dù chưa thấy kết quả ngay.","Bạn đang phân tán vào quá nhiều lựa chọn hoặc ảo tưởng. Hãy thu hẹp và chọn điều thật nhất."],
+ ["Eight","Tám","sự chuyển động nhanh và rèn luyện","Mọi thứ tăng tốc: tin tức đến nhanh, kỹ năng được rèn qua lặp lại, tiến bộ rõ rệt nếu bạn giữ nhịp.","Sự chậm trễ hoặc cảm giác bị trói tay. Kiểm tra xem rào cản nằm ở hoàn cảnh hay ở chính niềm tin của bạn."],
+ ["Nine","Chín","sự gần viên mãn và sức bền cuối chặng","Bạn đã đi gần hết chặng: thành quả gần trong tầm tay, chỉ cần bền bỉ thêm một đoạn nữa.","Lo âu và mệt mỏi cuối chặng đang phóng đại khó khăn. Nghỉ một nhịp rồi đi tiếp."],
+ ["Ten","Mười","sự hoàn thành trọn vẹn của một chu kỳ","Một chu kỳ khép lại với đầy đủ hệ quả của nó: thành tựu, trách nhiệm và cả gánh nặng đi kèm. Hãy tổng kết và chia sẻ.","Gánh nặng đang quá sức một người. Hãy buông bớt hoặc nhờ người khác gánh cùng."],
+ ["Page","Tiểu Đồng","tin tức, sự học hỏi và tò mò","Một tin tức hoặc cơ hội học hỏi mới đang đến với tinh thần tò mò của người mới bắt đầu. Hãy mở lòng đón nhận.","Tin tức chậm trễ hoặc sự thiếu tập trung. Đừng hứa điều mình chưa chắc làm được."],
+ ["Knight","Kỵ Sĩ","sự dấn thân và hành động quyết liệt","Năng lượng dấn thân mạnh mẽ: lao về phía trước, theo đuổi mục tiêu không do dự. Hãy giữ tay lái cho chắc.","Sự vội vàng hoặc bốc đồng có thể làm hỏng việc. Chậm lại một nhịp để nhìn đường."],
+ ["Queen","Nữ Hoàng","sự trưởng thành, nuôi dưỡng và làm chủ nội tâm","Bạn đang làm chủ lĩnh vực này bằng sự chín chắn và thấu cảm: biết chăm sóc người khác mà không đánh mất mình.","Cảm xúc hoặc cái tôi đang lấn át sự tỉnh táo. Hãy quay về chăm sóc chính mình trước."],
+ ["King","Vua","sự làm chủ, lãnh đạo và thành tựu chín muồi","Đỉnh cao của sự làm chủ: kinh nghiệm, uy tín và khả năng dẫn dắt người khác trong lĩnh vực này.","Quyền lực bị dùng cứng nhắc hoặc thiếu lắng nghe. Lãnh đạo tốt bắt đầu từ sự công bằng."]
+];
+function buildDeck(){
+  const deck=MAJORS.map((m,i)=>({id:"M"+i,major:true,num:i,en:m[0],vi:m[1],glyph:m[2],kw:m[3],up:m[4],rev:m[5],color:m[6]}));
+  SUITS.forEach(s=>RANKS.forEach((r,i)=>{
+    deck.push({id:s.key+i,major:false,suit:s,en:r[0]+" of "+s.en,vi:r[1]+" "+s.vi,glyph:s.glyph,
+      kw:r[2]+" — "+s.theme,
+      up:"Trong lĩnh vực "+s.theme+": "+r[3].charAt(0).toLowerCase()+r[3].slice(1),
+      rev:"Trong lĩnh vực "+s.theme+": "+r[4].charAt(0).toLowerCase()+r[4].slice(1),
+      color:s.color});
+  }));
+  return deck;
+}
+const DECK=buildDeck();
+const SPREADS={
+ 1:{label:"1 lá · Hôm nay",pos:["Thông điệp hôm nay"]},
+ 3:{label:"3 lá · Quá khứ – Hiện tại – Tương lai",pos:["Quá khứ","Hiện tại","Tương lai"]},
+ 5:{label:"5 lá · Vấn đề toàn cảnh",pos:["Tình hình hiện tại","Thử thách","Gốc rễ vấn đề","Lời khuyên","Kết quả hướng tới"]},
+ 7:{label:"7 lá · Tình cảm",pos:["Bạn trong mối quan hệ","Người ấy / đối phương","Nền tảng chung","Điều đang cản trở","Điều cần chữa lành","Bài học của mối quan hệ","Hướng đi sắp tới"]}
+};
+
+/* ================= tử vi data ================= */
+const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+const NAP_AM=["Hải Trung Kim","Hải Trung Kim","Lư Trung Hỏa","Lư Trung Hỏa","Đại Lâm Mộc","Đại Lâm Mộc","Lộ Bàng Thổ","Lộ Bàng Thổ","Kiếm Phong Kim","Kiếm Phong Kim","Sơn Đầu Hỏa","Sơn Đầu Hỏa","Giản Hạ Thủy","Giản Hạ Thủy","Thành Đầu Thổ","Thành Đầu Thổ","Bạch Lạp Kim","Bạch Lạp Kim","Dương Liễu Mộc","Dương Liễu Mộc","Tuyền Trung Thủy","Tuyền Trung Thủy","Ốc Thượng Thổ","Ốc Thượng Thổ","Tích Lịch Hỏa","Tích Lịch Hỏa","Tùng Bách Mộc","Tùng Bách Mộc","Trường Lưu Thủy","Trường Lưu Thủy","Sa Trung Kim","Sa Trung Kim","Sơn Hạ Hỏa","Sơn Hạ Hỏa","Bình Địa Mộc","Bình Địa Mộc","Bích Thượng Thổ","Bích Thượng Thổ","Kim Bạch Kim","Kim Bạch Kim","Phú Đăng Hỏa","Phú Đăng Hỏa","Thiên Hà Thủy","Thiên Hà Thủy","Đại Trạch Thổ","Đại Trạch Thổ","Thoa Xuyến Kim","Thoa Xuyến Kim","Tang Đố Mộc","Tang Đố Mộc","Đại Khê Thủy","Đại Khê Thủy","Sa Trung Thổ","Sa Trung Thổ","Thiên Thượng Hỏa","Thiên Thượng Hỏa","Thạch Lựu Mộc","Thạch Lựu Mộc","Đại Hải Thủy","Đại Hải Thủy"];
+const CUC_BY_ELEMENT={"Thủy":2,"Mộc":3,"Kim":4,"Thổ":5,"Hỏa":6};
+const PALACE_NAMES=["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc","Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
+const PALACE_THEME={
+ "Mệnh":"con người cốt lõi, tính cách, khí chất và hướng đi tổng thể của đời bạn",
+ "Phụ Mẫu":"cha mẹ, bề trên, giấy tờ và sự nâng đỡ từ người đi trước",
+ "Phúc Đức":"phúc phần tổ tiên, đời sống tinh thần và may mắn ngầm",
+ "Điền Trạch":"nhà cửa, đất đai, môi trường sống và tài sản cố định",
+ "Quan Lộc":"sự nghiệp, công danh và cách bạn khẳng định vị thế",
+ "Nô Bộc":"bạn bè, đồng nghiệp, cấp dưới và các mối quan hệ xã hội",
+ "Thiên Di":"vận khi ra ngoài, đi xa, môi trường bên ngoài và quý nhân phương xa",
+ "Tật Ách":"sức khỏe, điểm yếu cơ thể và những tai ách cần phòng tránh",
+ "Tài Bạch":"tiền bạc, cách kiếm tiền và giữ tiền",
+ "Tử Tức":"con cái, học trò và những gì bạn sinh ra, nuôi dưỡng",
+ "Phu Thê":"hôn nhân, người bạn đời và đời sống tình cảm lâu dài",
+ "Huynh Đệ":"anh chị em, bạn thân thiết và sự tương trợ trong nhà"
+};
+const STAR_MEANING={
+ "Tử Vi":"sao đế tinh: uy quyền, khả năng lãnh đạo, được người khác nể trọng; cần sao phụ tốt đi kèm mới phát huy hết",
+ "Thiên Cơ":"trí tuệ, mưu lược, biến động; hợp nghề dùng đầu óc, ghét sự trì trệ",
+ "Thái Dương":"ánh sáng, danh tiếng, sự cho đi; tốt cho công danh và quan hệ với phái nam, bề trên",
+ "Vũ Khúc":"tài tinh cứng rắn: quyết đoán về tiền bạc, giỏi quản trị tài chính, tính cách thẳng và hơi cô độc",
+ "Thiên Đồng":"phúc tinh hiền hòa: hưởng thụ, dễ chịu, được quý nhân giúp; cần tránh an phận quá sớm",
+ "Liêm Trinh":"đào hoa và nguyên tắc: cuốn hút, trọng danh dự, đời sống tình cảm nhiều sắc màu",
+ "Thiên Phủ":"kho lộc ổn định: biết giữ của, đáng tin, hợp tích lũy dài hạn và quản lý tài sản",
+ "Thái Âm":"ánh trăng dịu dàng: giàu cảm xúc, duyên với bất động sản và tài lộc tích lũy âm thầm",
+ "Tham Lang":"đào hoa đa tài: ham học, nhiều tài lẻ, duyên giao tiếp; cần tiết chế ham muốn",
+ "Cự Môn":"khẩu thiệt và biện luận: giỏi ăn nói, hợp nghề dùng lời, cần tránh thị phi không đáng",
+ "Thiên Tướng":"ấn tinh phò tá: trung thành, giỏi hỗ trợ lãnh đạo, trọng nghĩa khí",
+ "Thiên Lương":"sao che chở: nhân hậu, hợp nghề cứu người, dạy người; phúc thọ tốt",
+ "Thất Sát":"tướng tinh quyết liệt: dám nghĩ dám làm, đời nhiều biến động nhưng càng khó càng mạnh",
+ "Phá Quân":"sao phá cách: tiên phong đổi mới, không hợp khuôn cũ; hợp khởi nghiệp và cải tổ"
+};
+const TU_HOA={
+ 0:{"Lộc":"Liêm Trinh","Quyền":"Phá Quân","Khoa":"Vũ Khúc","Kỵ":"Thái Dương"},
+ 1:{"Lộc":"Thiên Cơ","Quyền":"Thiên Lương","Khoa":"Tử Vi","Kỵ":"Thái Âm"},
+ 2:{"Lộc":"Thiên Đồng","Quyền":"Thiên Cơ","Khoa":"Văn Xương","Kỵ":"Liêm Trinh"},
+ 3:{"Lộc":"Thái Âm","Quyền":"Thiên Đồng","Khoa":"Thiên Cơ","Kỵ":"Cự Môn"},
+ 4:{"Lộc":"Tham Lang","Quyền":"Thái Âm","Khoa":"Hữu Bật","Kỵ":"Thiên Cơ"},
+ 5:{"Lộc":"Vũ Khúc","Quyền":"Tham Lang","Khoa":"Thiên Lương","Kỵ":"Văn Khúc"},
+ 6:{"Lộc":"Thái Dương","Quyền":"Vũ Khúc","Khoa":"Thái Âm","Kỵ":"Thiên Đồng"},
+ 7:{"Lộc":"Cự Môn","Quyền":"Thái Dương","Khoa":"Văn Khúc","Kỵ":"Văn Xương"},
+ 8:{"Lộc":"Thiên Lương","Quyền":"Tử Vi","Khoa":"Tả Phù","Kỵ":"Vũ Khúc"},
+ 9:{"Lộc":"Phá Quân","Quyền":"Cự Môn","Khoa":"Thái Âm","Kỵ":"Tham Lang"}
+};
+const LOC_TON={0:2,1:3,2:5,3:6,4:5,5:6,6:8,7:9,8:11,9:0}; /* branch index */
+const KHOI_VIET={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],7:[6,2],8:[3,5],9:[3,5]};
+const TRIET={0:[8,9],5:[8,9],1:[6,7],6:[6,7],2:[4,5],7:[4,5],3:[2,3],8:[2,3],4:[0,1],9:[0,1]};
+
+/* ================= chiêm tinh data ================= */
+const SIGNS=[
+ {vi:"Bạch Dương",glyph:"♈",element:"Lửa",ruler:"Sao Hỏa",trait:"tiên phong, thẳng thắn, nhiều lửa khởi đầu"},
+ {vi:"Kim Ngưu",glyph:"♉",element:"Đất",ruler:"Sao Kim",trait:"bền bỉ, yêu sự ổn định và những niềm vui của giác quan"},
+ {vi:"Song Tử",glyph:"♊",element:"Khí",ruler:"Sao Thủy",trait:"tò mò, linh hoạt, sống bằng thông tin và trò chuyện"},
+ {vi:"Cự Giải",glyph:"♋",element:"Nước",ruler:"Mặt Trăng",trait:"ấm áp, bảo vệ, gắn bó sâu với nhà và ký ức"},
+ {vi:"Sư Tử",glyph:"♌",element:"Lửa",ruler:"Mặt Trời",trait:"rực rỡ, hào phóng, sinh ra để được nhìn thấy"},
+ {vi:"Xử Nữ",glyph:"♍",element:"Đất",ruler:"Sao Thủy",trait:"tỉ mỉ, phân tích, hướng tới sự hữu ích và hoàn thiện"},
+ {vi:"Thiên Bình",glyph:"♎",element:"Khí",ruler:"Sao Kim",trait:"duyên dáng, trọng cân bằng, sống vì quan hệ và thẩm mỹ"},
+ {vi:"Bọ Cạp",glyph:"♏",element:"Nước",ruler:"Sao Diêm Vương",trait:"sâu sắc, mãnh liệt, giỏi tái sinh sau đổ vỡ"},
+ {vi:"Nhân Mã",glyph:"♐",element:"Lửa",ruler:"Sao Mộc",trait:"phóng khoáng, yêu tự do và những chân trời xa"},
+ {vi:"Ma Kết",glyph:"♑",element:"Đất",ruler:"Sao Thổ",trait:"tham vọng, kỷ luật, leo núi bằng sự bền bỉ"},
+ {vi:"Bảo Bình",glyph:"♒",element:"Khí",ruler:"Sao Thiên Vương",trait:"độc lập, nhân văn, nghĩ khác đám đông"},
+ {vi:"Song Ngư",glyph:"♓",element:"Nước",ruler:"Sao Hải Vương",trait:"mộng mơ, trắc ẩn, hòa tan ranh giới bằng cảm xúc"}
+];
+const HOUSE_THEME=["bản thân, ngoại hình, cách bạn bước vào đời","tiền bạc, giá trị và tài sản của riêng bạn","giao tiếp, anh chị em, học hành gần","gia đình, cội rễ, đời sống riêng tư","tình yêu, sáng tạo, con cái và niềm vui","công việc hằng ngày, sức khỏe, thói quen","hôn nhân, đối tác và người đối diện","tài sản chung, chuyển hóa, điều ẩn sâu","triết lý, học cao, đi xa và niềm tin","sự nghiệp, danh tiếng, vị thế xã hội","bạn bè, cộng đồng và ước mơ dài hạn","tiềm thức, ẩn mình, chữa lành thầm lặng"];
+const PLANETS=[
+ {key:"sun",vi:"Mặt Trời",glyph:"☉",role:"bản ngã cốt lõi, sức sống và điều bạn muốn trở thành"},
+ {key:"moon",vi:"Mặt Trăng",glyph:"☽",role:"cảm xúc, nhu cầu an toàn và phản xạ tự nhiên"},
+ {key:"mercury",vi:"Sao Thủy",glyph:"☿",role:"tư duy, lời nói và cách bạn học hỏi"},
+ {key:"venus",vi:"Sao Kim",glyph:"♀",role:"tình yêu, thẩm mỹ và điều bạn trân quý"},
+ {key:"mars",vi:"Sao Hỏa",glyph:"♂",role:"năng lượng hành động, ham muốn và cách bạn tranh đấu"},
+ {key:"jupiter",vi:"Sao Mộc",glyph:"♃",role:"may mắn, mở rộng và niềm tin vào cuộc đời"},
+ {key:"saturn",vi:"Sao Thổ",glyph:"♄",role:"kỷ luật, bài học và nơi bạn phải trưởng thành"},
+ {key:"uranus",vi:"Sao Thiên Vương",glyph:"♅",role:"đột phá, tự do và những cú rẽ bất ngờ"},
+ {key:"neptune",vi:"Sao Hải Vương",glyph:"♆",role:"mộng tưởng, tâm linh và sự hòa tan"},
+ {key:"pluto",vi:"Sao Diêm Vương",glyph:"♇",role:"quyền lực ngầm, chuyển hóa và tái sinh"}
+];
+
+/* ================= numerology calc ================= */
+const LETTER_VAL={}; "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach((c,i)=>LETTER_VAL[c]=(i%9)+1);
+function stripVN(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");}
+function reduceNum(n,keepMaster){
+  n=Math.abs(Math.round(n));
+  while(n>9){ if(keepMaster&&(n===11||n===22||n===33)) break;
+    n=String(n).split("").reduce((a,c)=>a+ +c,0); }
+  return n;
+}
+function digitSumStr(s){return String(s).split("").reduce((a,c)=>a+(+c||0),0);}
+function nameNumbers(name){
+  const clean=stripVN(name||"").toUpperCase().replace(/[^A-Z]/g,"");
+  const vowels="AEIOU"; let soul=0,person=0,total=0; const letters=[];
+  clean.split("").forEach(c=>{const v=LETTER_VAL[c];letters.push({c,v,vowel:vowels.includes(c)});
+    total+=v; if(vowels.includes(c))soul+=v; else person+=v;});
+  return {clean,letters,
+    destiny:total?reduceNum(total,true):null, destinyRaw:total,
+    soul:soul?reduceNum(soul,true):null, soulRaw:soul,
+    personality:person?reduceNum(person,true):null, personalityRaw:person};
+}
+function numerology(name,dob){ /* dob: {y,m,d} */
+  const lpRaw=digitSumStr(""+dob.y+pad2(dob.m)+pad2(dob.d));
+  const lifePath=reduceNum(lpRaw,true);
+  const nn=nameNumbers(name);
+  const attitude=reduceNum(digitSumStr(pad2(dob.d))+digitSumStr(pad2(dob.m)),true);
+  const maturity=(nn.destiny!=null)?reduceNum(reduceNum(lifePath,false)+reduceNum(nn.destiny,false),true):null;
+  const birthDay=reduceNum(dob.d,true);
+  /* birth chart counts: digits of d/m/y (bỏ số 0) */
+  const counts={}; for(let i=1;i<=9;i++)counts[i]=0;
+  (""+dob.d+dob.m+dob.y).split("").forEach(ch=>{const n=+ch;if(n>=1&&n<=9)counts[n]++;});
+  /* pinnacles */
+  const p1=reduceNum(digitSumStr(pad2(dob.m))+digitSumStr(pad2(dob.d)),true);
+  const p2=reduceNum(digitSumStr(pad2(dob.d))+digitSumStr(""+dob.y),true);
+  const p3=reduceNum(reduceNum(p1,false)+reduceNum(p2,false),true);
+  const p4=reduceNum(digitSumStr(pad2(dob.m))+digitSumStr(""+dob.y),true);
+  const firstEnd=36-reduceNum(lifePath,false);
+  const peaks=[
+    {n:p1,from:0,to:firstEnd,label:"Đỉnh cao 1 · Gieo mầm"},
+    {n:p2,from:firstEnd+1,to:firstEnd+9,label:"Đỉnh cao 2 · Trưởng thành"},
+    {n:p3,from:firstEnd+10,to:firstEnd+18,label:"Đỉnh cao 3 · Bùng nổ"},
+    {n:p4,from:firstEnd+19,to:null,label:"Đỉnh cao 4 · Thu hoạch"}
+  ];
+  const challenges=[
+    Math.abs(reduceNum(digitSumStr(pad2(dob.m)),false)-reduceNum(digitSumStr(pad2(dob.d)),false)),
+    Math.abs(reduceNum(digitSumStr(pad2(dob.d)),false)-reduceNum(digitSumStr(""+dob.y),false)),
+    0,0];
+  challenges[2]=Math.abs(challenges[0]-challenges[1]);
+  challenges[3]=Math.abs(reduceNum(digitSumStr(pad2(dob.m)),false)-reduceNum(digitSumStr(""+dob.y),false));
+  const today=new Date();
+  const py=reduceNum(digitSumStr(pad2(dob.d))+digitSumStr(pad2(dob.m))+digitSumStr(""+today.getFullYear()),false);
+  const pm=reduceNum(py+digitSumStr(pad2(today.getMonth()+1)),false);
+  const pd=reduceNum(pm+digitSumStr(pad2(today.getDate())),false);
+  const missing=[]; for(let i=1;i<=9;i++)if(counts[i]===0)missing.push(i);
+  const karmic=[13,14,16,19].filter(k=>k===lpRaw||k===nn.destinyRaw||k===nn.soulRaw);
+  return {lifePath,lifePathRaw:lpRaw,attitude,maturity,birthDay,counts,peaks,challenges,
+    personalYear:py,personalMonth:pm,personalDay:pd,missing,karmic,...nn};
+}
+function personalDayFor(dob,date){
+  const py=reduceNum(digitSumStr(pad2(dob.d))+digitSumStr(pad2(dob.m))+digitSumStr(""+date.getFullYear()),false);
+  const pm=reduceNum(py+digitSumStr(pad2(date.getMonth()+1)),false);
+  return reduceNum(pm+digitSumStr(pad2(date.getDate())),false);
+}
+
+/* ================= âm lịch Việt Nam (UTC+7) ================= */
+const PI=Math.PI;
+function jdFromDate(dd,mm,yy){const a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;
+  return dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;}
+function jdToDate(jd){let a,b,c;
+  if(jd>2299160){a=jd+32044;b=Math.floor((4*a+3)/146097);c=a-Math.floor(b*146097/4);}
+  else{b=0;c=jd+32082;}
+  const d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);
+  return {d:e-Math.floor((153*m+2)/5)+1,m:m+3-12*Math.floor(m/10),y:b*100+d-4800+Math.floor(m/10)};}
+function newMoon(k){ /* k: lunation number, returns JD (UTC) */
+  const T=k/1236.85,T2=T*T,T3=T2*T,dr=PI/180;
+  let jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+  jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+  const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+  const Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+  const F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+  let c1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mpr*dr)
+    +0.0161*Math.sin(2*Mpr*dr)-0.0004*Math.sin(3*Mpr*dr)+0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mpr)*dr)
+    -0.0074*Math.sin((M-Mpr)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)
+    -0.0006*Math.sin((2*F+Mpr)*dr)+0.0010*Math.sin((2*F-Mpr)*dr)+0.0005*Math.sin((2*Mpr+M)*dr);
+  const deltat=(T<-11)?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3
+    :-0.000278+0.000265*T+0.000262*T2;
+  return jd1+c1-deltat;
+}
+function sunLongitude(jdn){ /* degrees */
+  const T=(jdn-2451545.5)/36525,T2=T*T,dr=PI/180;
+  const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+  const L0=280.46645+36000.76983*T+0.0003032*T2;
+  let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr)+(0.019993-0.000101*T)*Math.sin(2*M*dr)+0.000290*Math.sin(3*M*dr);
+  let L=L0+DL; L=L-360*Math.floor(L/360); return L;
+}
+function getNewMoonDay(k,tz){return Math.floor(newMoon(k)+0.5+tz/24);}
+function getSunLongitude(dayNumber,tz){return Math.floor(sunLongitude(dayNumber-0.5-tz/24)/30);}
+function getLunarMonth11(yy,tz){
+  const off=jdFromDate(31,12,yy)-2415021;
+  const k=Math.floor(off/29.530588853);
+  let nm=getNewMoonDay(k,tz);
+  if(getSunLongitude(nm,tz)>=9) nm=getNewMoonDay(k-1,tz);
+  return nm;
+}
+function getLeapMonthOffset(a11,tz){
+  const k=Math.floor((a11-2415021.076998695)/29.530588853+0.5);
+  let last=0,i=1,arc=getSunLongitude(getNewMoonDay(k+i,tz),tz);
+  do{last=arc;i++;arc=getSunLongitude(getNewMoonDay(k+i,tz),tz);}while(arc!==last&&i<14);
+  return i-1;
+}
+function solarToLunar(dd,mm,yy,tz){
+  tz=tz==null?7:tz;
+  const dayNumber=jdFromDate(dd,mm,yy);
+  const k=Math.floor((dayNumber-2415021.076998695)/29.530588853);
+  let monthStart=getNewMoonDay(k+1,tz);
+  if(monthStart>dayNumber) monthStart=getNewMoonDay(k,tz);
+  let a11=getLunarMonth11(yy,tz),b11=a11, lunarYear;
+  if(a11>=monthStart){lunarYear=yy;a11=getLunarMonth11(yy-1,tz);}
+  else{lunarYear=yy+1;b11=getLunarMonth11(yy+1,tz);}
+  const lunarDay=dayNumber-monthStart+1;
+  const diff=Math.floor((monthStart-a11)/29);
+  let leap=false,lunarMonth=diff+11;
+  if(b11-a11>365){
+    const leapOff=getLeapMonthOffset(a11,tz);
+    if(diff>=leapOff){lunarMonth=diff+10; if(diff===leapOff)leap=true;}
+  }
+  if(lunarMonth>12)lunarMonth-=12;
+  if(lunarMonth>=11&&diff<4)lunarYear-=1;
+  return {d:lunarDay,m:lunarMonth,y:lunarYear,leap,jd:dayNumber};
+}
+function canChiYear(y){return {can:mod(y+6,10),chi:mod(y+8,12)};} /* 2024 Giáp Thìn: can0 chi4 -> (2024+6)%10=0,(2024+8)%12=4 ✓ */
+function canChiDay(jd){ /* anchor 1949-10-01 Giáp Tý */
+  const anchor=jdFromDate(1,10,1949); const diff=jd-anchor;
+  return {can:mod(diff,10),chi:mod(diff,12)};
+}
+function hourBranch(hour){return Math.floor(((hour+1)%24)/2);} /* 23-1 Tý=0 */
+function napAm(can,chi){ /* index in 60 cycle */
+  for(let i=0;i<60;i++) if(i%10===can&&i%12===chi) return NAP_AM[i];
+  return "";
+}
+function elementOfNapAm(s){const m=s.match(/(Kim|Mộc|Thủy|Hỏa|Thổ)$/);return m?m[1]:"Thổ";}
+
+/* ================= tử vi an sao ================= */
+function tuviChart(profile){
+  const {dob,tob,gender}=profile;
+  const hour=tob?tob.h:12, minute=tob?tob.min:0;
+  /* giờ Tý muộn 23h: tính sang ngày hôm sau theo nhiều trường phái; ở đây giữ ngày dương lịch đã nhập */
+  const lunar=solarToLunar(dob.d,dob.m,dob.y,7);
+  const yc=canChiYear(lunar.y);
+  const hb=hourBranch(hour);
+  const menh=mod(2+(lunar.m-1)-hb,12);           /* Dần=2 */
+  const than=mod(2+(lunar.m-1)+hb,12);
+  /* can cung: ngũ hổ độn từ Dần */
+  const danCan=[2,4,6,8,0][yc.can%5];            /* Giáp/Kỷ->Bính(2), Ất/Canh->Mậu(4), Bính/Tân->Canh(6), Đinh/Nhâm->Nhâm(8), Mậu/Quý->Giáp(0) */
+  const palaceCan=b=>mod(danCan+mod(b-2,12),10);
+  const menhNap=napAm(palaceCan(menh),menh);
+  const cucElement=elementOfNapAm(menhNap);
+  const cuc=CUC_BY_ELEMENT[cucElement];
+  const cucName={2:"Thủy nhị cục",3:"Mộc tam cục",4:"Kim tứ cục",5:"Thổ ngũ cục",6:"Hỏa lục cục"}[cuc];
+  /* Tử Vi */
+  const q=Math.ceil(lunar.d/cuc), diff=q*cuc-lunar.d;
+  const base=mod(2+(q-1),12);
+  const tuVi=mod(base+(diff%2===0?diff:-diff),12);
+  const thienPhu=mod(4-tuVi,12);
+  const stars={}; for(let i=0;i<12;i++)stars[i]={main:[],sub:[],hoa:[]};
+  const put=(branch,name,isMain)=>{stars[mod(branch,12)][isMain?"main":"sub"].push(name);};
+  put(tuVi,"Tử Vi",1); put(tuVi-1,"Thiên Cơ",1); put(tuVi-3,"Thái Dương",1);
+  put(tuVi-4,"Vũ Khúc",1); put(tuVi-5,"Thiên Đồng",1); put(tuVi-8,"Liêm Trinh",1);
+  put(thienPhu,"Thiên Phủ",1); put(thienPhu+1,"Thái Âm",1); put(thienPhu+2,"Tham Lang",1);
+  put(thienPhu+3,"Cự Môn",1); put(thienPhu+4,"Thiên Tướng",1); put(thienPhu+5,"Thiên Lương",1);
+  put(thienPhu+6,"Thất Sát",1); put(thienPhu+10,"Phá Quân",1);
+  /* phụ tinh theo tháng/giờ/năm/ngày */
+  const taPhu=mod(4+(lunar.m-1),12), huuBat=mod(10-(lunar.m-1),12);
+  const vanXuong=mod(10-hb,12), vanKhuc=mod(4+hb,12);
+  put(taPhu,"Tả Phù"); put(huuBat,"Hữu Bật"); put(vanXuong,"Văn Xương"); put(vanKhuc,"Văn Khúc");
+  put(KHOI_VIET[yc.can][0],"Thiên Khôi"); put(KHOI_VIET[yc.can][1],"Thiên Việt");
+  const locTon=LOC_TON[yc.can];
+  put(locTon,"Lộc Tồn"); put(locTon+1,"Kình Dương"); put(locTon-1,"Đà La");
+  put(11-hb,"Địa Không"); put(11+hb,"Địa Kiếp");
+  /* Hỏa/Linh theo tam hợp năm sinh */
+  const fireStart={[2]:1,[6]:1,[10]:1,[8]:2,[0]:2,[4]:2,[5]:3,[9]:3,[1]:3,[11]:9,[3]:9,[7]:9}[yc.chi];
+  const bellStart={[2]:3,[6]:3,[10]:3,[8]:10,[0]:10,[4]:10,[5]:10,[9]:10,[1]:10,[11]:10,[3]:10,[7]:10}[yc.chi];
+  const yangMale=(yc.can%2===0)===(gender==="nam");
+  if(yangMale){put(fireStart+hb,"Hỏa Tinh");put(bellStart-hb,"Linh Tinh");}
+  else{put(fireStart-hb,"Hỏa Tinh");put(bellStart+hb,"Linh Tinh");}
+  /* Thiên Mã, Đào Hoa theo tam hợp */
+  const maBranch={[8]:2,[0]:2,[4]:2,[2]:8,[6]:8,[10]:8,[5]:11,[9]:11,[1]:11,[11]:5,[3]:5,[7]:5}[yc.chi];
+  put(maBranch,"Thiên Mã");
+  const daoBranch={[8]:9,[0]:9,[4]:9,[2]:3,[6]:3,[10]:3,[5]:6,[9]:6,[1]:6,[11]:0,[3]:0,[7]:0}[yc.chi];
+  put(daoBranch,"Đào Hoa");
+  const hongLoan=mod(3-yc.chi,12); put(hongLoan,"Hồng Loan"); put(hongLoan+6,"Thiên Hỷ");
+  put(9+(lunar.m-1),"Thiên Hình"); put(1+(lunar.m-1),"Thiên Diêu");
+  put(6-yc.chi,"Thiên Khốc"); put(6+yc.chi,"Thiên Hư");
+  put(4+yc.chi,"Long Trì"); put(10-yc.chi,"Phượng Các");
+  put(taPhu+(lunar.d-1),"Tam Thai"); put(huuBat-(lunar.d-1),"Bát Tọa");
+  put(vanXuong+(lunar.d-2),"Ân Quang"); put(vanKhuc+(lunar.d-2),"Thiên Quý");
+  put(vanKhuc+2,"Thai Phụ"); put(vanKhuc-2,"Phong Cáo");
+  const coQua={[11]:2,[0]:2,[1]:2,[2]:5,[3]:5,[4]:5,[5]:8,[6]:8,[7]:8,[8]:11,[9]:11,[10]:11}[yc.chi];
+  put(coQua,"Cô Thần"); put(coQua-4,"Quả Tú");
+  put(9+yc.chi,"Thiên Đức"); put(5+yc.chi,"Nguyệt Đức");
+  put(8+(lunar.m-1),"Giải Thần");
+  /* tứ hóa */
+  const hoaMap=TU_HOA[yc.can];
+  Object.keys(hoaMap).forEach(k=>{
+    const starName=hoaMap[k];
+    for(let b=0;b<12;b++){
+      if(stars[b].main.includes(starName)||stars[b].sub.includes(starName)){
+        stars[b].hoa.push({type:k,star:starName});
+      }
+    }
+  });
+  /* tuần / triệt */
+  const decadeStart=yc.can; /* vị trí trong thập niên: Giáp Tý... tuần ở 2 chi sau chi của Quý */
+  const tuanBranches=[mod(yc.chi-decadeStart+10,12),mod(yc.chi-decadeStart+11,12)];
+  const trietBranches=TRIET[yc.can];
+  /* cung chức năng: nghịch từ Mệnh */
+  const palaces=[];
+  for(let i=0;i<12;i++){
+    const branch=mod(menh-i,12);
+    palaces.push({name:PALACE_NAMES[i],branch,can:palaceCan(branch),
+      main:stars[branch].main,sub:stars[branch].sub,hoa:stars[branch].hoa,
+      isThan:branch===than,isMenh:i===0,
+      tuan:tuanBranches.includes(branch),triet:trietBranches.includes(branch)});
+  }
+  const byBranch={}; palaces.forEach(p=>byBranch[p.branch]=p);
+  /* đại vận */
+  const thuan=(yc.can%2===0)===(gender==="nam"); /* dương nam / âm nữ thuận */
+  const daiVan=palaces.map((p,i)=>{
+    const order=thuan?i:mod(-i,12);
+    const from=cuc+order*10;
+    return {palace:p.name,branch:p.branch,from,to:from+9};
+  }).sort((a,b)=>a.from-b.from);
+  /* lưu niên + tiểu vận năm hiện tại (âm lịch) */
+  const now=new Date();
+  const nowLunar=solarToLunar(now.getDate(),now.getMonth()+1,now.getFullYear(),7);
+  const age=nowLunar.y-lunar.y+1; /* tuổi mụ */
+  const luuNienBranch=canChiYear(nowLunar.y).chi;
+  const tieuHanStart={[2]:4,[6]:4,[10]:4,[8]:10,[0]:10,[4]:10,[5]:7,[9]:7,[1]:7,[11]:1,[3]:1,[7]:1}[yc.chi];
+  const tieuVanBranch=mod(tieuHanStart+(gender==="nam"?age-1:-(age-1)),12);
+  /* đẩu quân + lưu nguyệt 12 tháng */
+  const dauQuan=mod(luuNienBranch-(lunar.m-1)+hb,12);
+  const luuNguyet=[]; for(let m=1;m<=12;m++) luuNguyet.push({month:m,branch:mod(dauQuan+m-1,12)});
+  /* tứ trụ */
+  const dayCC=canChiDay(lunar.jd);
+  const hourCan=mod([0,2,4,6,8][dayCC.can%5]+hb,10);
+  const sunLon=sunLongitude(lunar.jd+ (hour-7)/24);
+  const monthBranch=mod(Math.floor(mod(sunLon-315,360)/30)+2,12); /* lập xuân 315° -> Dần */
+  const danMonthCan=[2,4,6,8,0][yc.can%5];
+  const monthCan=mod(danMonthCan+mod(monthBranch-2,12),10);
+  const yearForTru = sunLon>=315||sunLon<45&&nowLunar.y===lunar.y? lunar.y : lunar.y; /* giữ năm âm cho đơn giản, ghi chú tiết khí */
+  const tru={
+    year:{can:yc.can,chi:yc.chi},month:{can:monthCan,chi:monthBranch},
+    day:dayCC,hour:{can:hourCan,chi:hb}
+  };
+  const banMenh=napAm(yc.can,yc.chi);
+  const thanCu=palaces.find(p=>p.isThan).name;
+  return {lunar,yc,hb,menh,than,cuc,cucName,cucElement,menhNap,palaces,byBranch,daiVan,
+    age,luuNienBranch,luuNienYear:nowLunar.y,tieuVanBranch,luuNguyet,tru,banMenh,thanCu,
+    tuanBranches,trietBranches,yangMale,thuan};
+}
+
+/* ================= thiên văn / chiêm tinh ================= */
+const D2R=PI/180,R2D=180/PI;
+function norm360(x){return mod(x,360);}
+function julianDay(date){return date.getTime()/86400000+2440587.5;}
+/* Keplerian elements JPL (a,e,I,L,ϖ,Ω) + rates/century */
+const KEPLER={
+ mercury:[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593,0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081],
+ venus:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255,0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418],
+ earth:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0,0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0],
+ mars:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891,0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343],
+ jupiter:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],
+ saturn:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794],
+ uranus:[19.18916464,0.04725744,0.77263783,313.23810451,170.95427630,74.01692503,-0.00196176,-0.00004397,-0.00242939,428.48202785,0.40805281,0.04240589],
+ neptune:[30.06992276,0.00859048,1.77004347,-55.12002969,44.96476227,131.78422574,0.00026291,0.00005105,0.00035372,218.45945325,-0.32241464,-0.00508664],
+ pluto:[39.48211675,0.24882730,17.14001206,238.92903833,224.06891629,110.30393684,-0.00031596,0.00005170,0.00004818,145.20780515,-0.04062942,-0.01183482]
+};
+function helioXYZ(key,jd){
+  const T=(jd-2451545)/36525, el=KEPLER[key];
+  const a=el[0]+el[6]*T,e=el[1]+el[7]*T,I=(el[2]+el[8]*T)*D2R,
+        L=norm360(el[3]+el[9]*T),wbar=el[4]+el[10]*T,node=(el[5]+el[11]*T)*D2R;
+  const w=(wbar-(el[5]+el[11]*T))*D2R;
+  let M=norm360(L-wbar)*D2R;
+  let E=M+e*Math.sin(M);
+  for(let i=0;i<8;i++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const xp=a*(Math.cos(E)-e), yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(node),sO=Math.sin(node),ci=Math.cos(I),si=Math.sin(I);
+  return {
+    x:(cw*cO-sw*sO*ci)*xp+(-sw*cO-cw*sO*ci)*yp,
+    y:(cw*sO+sw*cO*ci)*xp+(-sw*sO+cw*cO*ci)*yp,
+    z:(sw*si)*xp+(cw*si)*yp
+  };
+}
+function moonLongitude(jd){
+  const T=(jd-2451545)/36525;
+  const Lp=norm360(218.3164477+481267.88123421*T);
+  const D=norm360(297.8501921+445267.1114034*T)*D2R;
+  const M=norm360(357.5291092+35999.0502909*T)*D2R;
+  const Mp=norm360(134.9633964+477198.8675055*T)*D2R;
+  const F=norm360(93.2720950+483202.0175233*T)*D2R;
+  let lon=Lp
+    +6.289*Math.sin(Mp)+1.274*Math.sin(2*D-Mp)+0.658*Math.sin(2*D)+0.214*Math.sin(2*Mp)
+    -0.186*Math.sin(M)-0.114*Math.sin(2*F)+0.059*Math.sin(2*D-2*Mp)+0.057*Math.sin(2*D-M-Mp)
+    +0.053*Math.sin(2*D+Mp)+0.046*Math.sin(2*D-M)+0.041*Math.sin(Mp-M)-0.035*Math.sin(D)
+    -0.031*Math.sin(Mp+M)-0.015*Math.sin(2*F-2*D)+0.011*Math.sin(Mp-4*D);
+  return norm360(lon);
+}
+function planetLongitudes(date){
+  const jd=julianDay(date);
+  const earth=helioXYZ("earth",jd);
+  const out={};
+  out.sun=norm360(Math.atan2(-earth.y,-earth.x)*R2D);
+  out.moon=moonLongitude(jd);
+  ["mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"].forEach(k=>{
+    const p=helioXYZ(k,jd);
+    out[k]=norm360(Math.atan2(p.y-earth.y,p.x-earth.x)*R2D);
+  });
+  return out;
+}
+function gmstDeg(date){
+  const jd=julianDay(date),T=(jd-2451545)/36525;
+  return norm360(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);
+}
+function ascMc(date,lat,lon){
+  const lst=norm360(gmstDeg(date)+lon)*D2R;
+  const eps=23.4393*D2R, phi=lat*D2R;
+  let mc=Math.atan2(Math.tan(lst),Math.cos(eps))*R2D;
+  mc=norm360(mc);
+  /* MC phải cùng bán cầu với LST */
+  if(Math.abs(norm360(mc-lst*R2D+180)-180)>90) mc=norm360(mc+180);
+  let asc=Math.atan2(Math.cos(lst),-(Math.sin(lst)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))*R2D;
+  asc=norm360(asc);
+  return {asc,mc,ramc:lst*R2D};
+}
+function placidusCusps(date,lat,lon){
+  const {asc,mc,ramc}=ascMc(date,lat,lon);
+  const eps=23.4393*D2R,phi=lat*D2R;
+  function cuspRA(raDeg,fraction,isAbove){
+    let ra=raDeg;
+    for(let i=0;i<12;i++){
+      const raR=ra*D2R;
+      const decl=Math.asin(Math.sin(eps)*Math.sin(raR));
+      let dsa=Math.acos(Math.max(-1,Math.min(1,-Math.tan(phi)*Math.tan(decl))))*R2D; /* semi-diurnal arc */
+      const nsa=180-dsa;
+      let target;
+      if(isAbove) target=ramc+ (fraction)*dsa;      /* fraction of DSA east of MC... dùng quy ước dưới */
+      else target=ramc+180-(1-fraction)*nsa;
+      ra=target;
+    }
+    /* RA -> ecliptic longitude */
+    const raR=ra*D2R;
+    let lonE=Math.atan2(Math.sin(raR)*Math.cos(eps)+Math.tan(Math.asin(Math.sin(eps)*Math.sin(raR)))*Math.sin(eps),Math.cos(raR))*R2D;
+    /* công thức chuẩn: tanλ = (sinRA cosε + tanδ sinε)/cosRA với δ của điểm hoàng đạo — lặp đơn giản: */
+    lonE=Math.atan2(Math.tan(raR),Math.cos(eps))*R2D;
+    lonE=norm360(lonE);
+    if(Math.abs(norm360(lonE-ra+180)-180)>90)lonE=norm360(lonE+180);
+    return lonE;
+  }
+  /* Placidus: nhà 11 = RAMC + DSA/3, 12 = RAMC + 2DSA/3, 2 = RAMC+180-2NSA/3... qua vòng lặp trên */
+  const c11=cuspRA(ramc+30,1/3,true), c12=cuspRA(ramc+60,2/3,true);
+  const c2=cuspRA(ramc+150,1/3,false), c3=cuspRA(ramc+120,2/3,false);
+  const cusps=[asc,c2,c3,norm360(mc+180),norm360(c11+180),norm360(c12+180),
+               norm360(asc+180),norm360(c2+180),norm360(c3+180),mc,c11,c12];
+  return {cusps,asc,mc};
+}
+function signOf(lon){return Math.floor(norm360(lon)/30);}
+function degInSign(lon){return norm360(lon)%30;}
+function houseOf(lon,cusps){
+  for(let i=0;i<12;i++){
+    const a=cusps[i],b=cusps[(i+1)%12];
+    const span=norm360(b-a),pos=norm360(lon-a);
+    if(pos<span)return i+1;
+  }
+  return 1;
+}
+const ASPECTS=[{name:"Hợp (0°)",angle:0,orb:8,tone:"hòa quyện, khuếch đại lẫn nhau"},
+ {name:"Lục hợp (60°)",angle:60,orb:4,tone:"cơ hội nhẹ nhàng, cần chủ động nắm lấy"},
+ {name:"Vuông góc (90°)",angle:90,orb:6,tone:"căng thẳng tạo động lực trưởng thành"},
+ {name:"Tam hợp (120°)",angle:120,orb:6,tone:"dòng chảy tự nhiên, tài năng bẩm sinh"},
+ {name:"Đối đỉnh (180°)",angle:180,orb:8,tone:"kéo co hai cực, học cách cân bằng qua người khác"}];
+function findAspects(points){ /* points: [{key,vi,glyph,lon}] */
+  const out=[];
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+    let d=Math.abs(norm360(points[i].lon-points[j].lon)); if(d>180)d=360-d;
+    for(const a of ASPECTS){ if(Math.abs(d-a.angle)<=a.orb){out.push({a:points[i],b:points[j],aspect:a,orb:Math.abs(d-a.angle)});break;} }
+  }
+  return out.sort((x,y)=>x.orb-y.orb);
+}
+function birthDateTime(profile){
+  const {dob,tob}=profile;
+  const h=tob?tob.h:12,min=tob?tob.min:0;
+  /* giờ Việt Nam UTC+7 -> UTC */
+  return new Date(Date.UTC(dob.y,dob.m-1,dob.d,h-7,min,0));
+}
+function astroChart(profile){
+  const date=birthDateTime(profile);
+  const lons=planetLongitudes(date);
+  const {cusps,asc,mc}=placidusCusps(date,profile.lat,profile.lon);
+  const points=PLANETS.map(p=>({...p,lon:lons[p.key],sign:signOf(lons[p.key]),deg:degInSign(lons[p.key]),house:houseOf(lons[p.key],cusps)}));
+  points.push({key:"asc",vi:"Cung Mọc (AC)",glyph:"AC",lon:asc,sign:signOf(asc),deg:degInSign(asc),house:1,role:"vẻ ngoài, phong thái và cách bạn bước vào đời"});
+  points.push({key:"mc",vi:"Thiên Đỉnh (MC)",glyph:"MC",lon:mc,sign:signOf(mc),deg:degInSign(mc),house:10,role:"sự nghiệp, danh tiếng và hình ảnh công chúng"});
+  const aspects=findAspects(points);
+  /* nghịch hành: so kinh độ hôm sau */
+  const next=planetLongitudes(new Date(date.getTime()+86400000));
+  points.forEach(p=>{ if(lons[p.key]!=null){let d=norm360(next[p.key]-lons[p.key]); if(d>180)d-=360; p.retro=d<0;} });
+  return {points,cusps,asc,mc,aspects,date};
+}
+function retrogradeNow(){
+  const now=new Date();
+  const a=planetLongitudes(now),b=planetLongitudes(new Date(now.getTime()+86400000));
+  return PLANETS.filter(p=>p.key!=="sun"&&p.key!=="moon").map(p=>{
+    let d=norm360(b[p.key]-a[p.key]); if(d>180)d-=360;
+    return {...p,lon:a[p.key],sign:signOf(a[p.key]),retro:d<0};
+  });
+}
+function mercuryRetroPeriods(year){
+  const periods=[];let inRetro=false,start=null;
+  let prev=planetLongitudes(new Date(Date.UTC(year,0,1))).mercury;
+  for(let day=1;day<=366;day++){
+    const date=new Date(Date.UTC(year,0,day));
+    if(date.getUTCFullYear()!==year)break;
+    const lon=planetLongitudes(date).mercury;
+    let d=norm360(lon-prev); if(d>180)d-=360;
+    const retro=d<0;
+    if(retro&&!inRetro){inRetro=true;start=date;}
+    if(!retro&&inRetro){inRetro=false;periods.push({from:start,to:date});}
+    prev=lon;
+  }
+  if(inRetro)periods.push({from:start,to:new Date(Date.UTC(year,11,31))});
+  return periods;
+}
+function moonPhase(date){
+  const lons=planetLongitudes(date);
+  const elong=norm360(lons.moon-lons.sun);
+  const age=elong/360*29.53;
+  const illum=(1-Math.cos(elong*D2R))/2;
+  const names=["Trăng non","Trăng lưỡi liềm đầu tháng","Trăng bán nguyệt đầu","Trăng khuyết đầu (gibbous)","Trăng tròn","Trăng khuyết cuối","Trăng bán nguyệt cuối","Trăng lưỡi liềm cuối tháng"];
+  return {age,illum,name:names[Math.floor(mod(elong+22.5,360)/45)]};
+}
+
+/* ================= state & profile ================= */
+const state={profile:null,tab:"so",copy:{},numSel:"lifePath",
+  tarot:{size:3,allowRev:true,fan:[],drawn:[],question:"",libFilter:"all",libSel:null},
+  tuviSel:"Mệnh",astroSel:"sun",tool:"hai-bau-troi",
+  palm:{step:0,points:{},img:null,imgName:""},quiz:{},child:null};
+const TABS=[
+ ["so","Con số","Thần số học"],["tarot","Tarot","Rút bài & thư viện 78 lá"],
+ ["tuvi","Tử vi","Lá số 12 cung"],["chitay","Chỉ tay","Đọc đường chỉ tay"],
+ ["chiemtinh","Chiêm tinh","Bản đồ sao"],["congcu","Công cụ","9 tiện ích hằng ngày"],
+ ["chocon","Cho con","Hiểu bé để nuôi dạy"]];
+function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storageSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function storageDel(k){try{localStorage.removeItem(k);}catch(e){}}
+function profileFromForm(){
+  const name=$("#pfName").value.trim();
+  const dobVal=$("#pfDob").value;
+  if(!name||!dobVal)return null;
+  const [y,m,d]=dobVal.split("-").map(Number);
+  const noTime=$("#pfNoTime").checked;
+  let tob=null;
+  if(!noTime&&$("#pfTob").value){const [h,min]=$("#pfTob").value.split(":").map(Number);tob={h,min};}
+  const placeIdx=+$("#pfPlace").value;
+  let lat=PLACES[placeIdx][1],lon=PLACES[placeIdx][2],placeName=PLACES[placeIdx][0];
+  const coords=$("#pfCoords").value.trim();
+  if(coords){const parts=coords.split(/[,\s]+/).map(Number);
+    if(parts.length>=2&&isFinite(parts[0])&&isFinite(parts[1])){lat=parts[0];lon=parts[1];placeName="Tọa độ riêng "+lat+", "+lon;}}
+  if(lat==null){lat=21.0285;lon=105.8542;placeName="Hà Nội (mặc định — hãy nhập tọa độ riêng)";}
+  return {name,dob:{y,m,d},tob,noTime:noTime||!tob,gender:$("#pfGender").value,lat,lon,placeName,placeIdx,coords};
+}
+function fillForm(p){
+  $("#pfName").value=p.name||"";
+  $("#pfDob").value=p.dob? p.dob.y+"-"+pad2(p.dob.m)+"-"+pad2(p.dob.d):"";
+  $("#pfTob").value=p.tob? pad2(p.tob.h)+":"+pad2(p.tob.min):"";
+  $("#pfNoTime").checked=!!p.noTime;
+  $("#pfGender").value=p.gender||"nam";
+  $("#pfPlace").value=p.placeIdx!=null?p.placeIdx:0;
+  $("#pfCoords").value=p.coords||"";
+}
+function needProfileHTML(what){
+  return '<div class="empty">Nhập họ tên và ngày sinh ở phần <b>Hồ sơ của bạn</b> phía trên rồi bấm “Lưu hồ sơ” để xem '+esc(what)+' nhé.<br><span class="note">Dữ liệu chỉ lưu trên trình duyệt của bạn.</span></div>';
+}
+function actionRow(section,exportLabel){
+  return '<div class="btnrow">'
+    +(exportLabel?'<button class="btn" data-export="'+section+'">Xuất ảnh story 9:16</button>':"")
+    +'<button class="btn ghost" data-copy="'+section+'">Sao chép kết quả</button>'
+    +'</div>';
+}
+
+/* ================= panels skeleton ================= */
+function buildPanels(){
+  const heads={
+    so:["Con số — Thần số học","Từ họ tên khai sinh và ngày sinh dương lịch: con số chủ đạo, linh hồn, sứ mệnh, biểu đồ ngày sinh, bốn đỉnh cao và nhịp năm cá nhân của bạn."],
+    tarot:["Tarot — Chạm vào lá bài của bạn","Xáo bài, nhìn quạt bài úp và tự tay chạm chọn những lá gọi tên mình. Bộ Rider–Waite 78 lá, nghĩa xuôi và ngược viết riêng cho Góc nhỏ."],
+    tuvi:["Tử vi — Lá số 12 cung","An sao theo thuật toán tử vi Việt Nam: 14 chính tinh, phụ tinh, tứ hóa, tuần – triệt, cục, đại vận và tứ trụ Bát Tự. Bấm vào từng cung để xem luận chi tiết."],
+    chitay:["Chỉ tay — Đọc bàn tay của bạn","Tải ảnh bàn tay lên (ảnh xử lý ngay trên thiết bị, không tải lên máy chủ) hoặc dùng hình mẫu, rồi kéo theo hướng dẫn để đánh dấu 6 nhóm mốc."],
+    chiemtinh:["Chiêm tinh — Bản đồ sao của bạn","Vị trí 10 hành tinh tính thiên văn thật ngay trên trình duyệt, nhà Placidus theo giờ và nơi sinh. Bấm vào hành tinh hoặc nhà để xem luận."],
+    congcu:["Công cụ — Chín tiện ích quay lại mỗi ngày","So hai người, xem tên gọi, số quanh bạn, ngày lành, lịch ngày, sao nghịch hành và hai bài trắc nghiệm phong cách."],
+    chocon:["Cho con — Hiểu bé để nuôi dạy nhẹ nhàng","Nhập tên và ngày giờ sinh của bé để xem thần số học, tử vi và chiêm tinh dưới góc nhìn nuôi dạy: bé cần gì, mạnh ở đâu, cha mẹ nên đồng hành thế nào."]
+  };
+  $("#panels").innerHTML=TABS.map(([id])=>
+    '<section class="panel" id="panel-'+id+'" role="tabpanel"><div class="sec-head"><h2>'+heads[id][0]+'</h2><p>'+heads[id][1]+'</p></div><div id="body-'+id+'"></div></section>'
+  ).join("");
+  $("#mainNav").innerHTML=TABS.map(([id,label])=>
+    '<button role="tab" data-tab="'+id+'" aria-selected="false">'+label+'</button>').join("");
+  $$("#mainNav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+}
+function switchTab(id){
+  state.tab=id;
+  $$("#mainNav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===id?"true":"false"));
+  TABS.forEach(([t])=>$("#panel-"+t).classList.toggle("on",t===id));
+  const nav=$(".nav"); if(nav&&window.scrollY>nav.offsetTop+40) nav.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ================= thần số học ================= */
+const NUM_FIELDS=[
+ ["lifePath","Chủ đạo","Đường đời — bài học lớn nhất"],
+ ["soul","Linh hồn","Khao khát sâu bên trong"],
+ ["personality","Nhân cách","Hình ảnh bạn thể hiện ra ngoài"],
+ ["destiny","Sứ mệnh","Tài năng và hướng cống hiến"],
+ ["attitude","Thái độ","Cách bạn nhìn đời mỗi ngày"],
+ ["maturity","Trưởng thành","Sức mạnh nở rộ sau tuổi 40"]
+];
+function renderNumerology(){
+  const el=$("#body-so"); const p=state.profile;
+  if(!p){el.innerHTML=needProfileHTML("luận giải thần số học");return;}
+  const n=numerology(p.name,p.dob); state.num=n;
+  const lp=NUM_MEANING[n.lifePath]||NUM_MEANING[reduceNum(n.lifePath,false)];
+  const selKey=state.numSel, selVal=n[selKey];
+  const selMean=selVal!=null?(NUM_MEANING[selVal]||NUM_MEANING[reduceNum(selVal,false)]):null;
+  const gridOrder=[3,6,9,2,5,8,1,4,7];
+  const arrowsHTML=ARROWS.map(a=>{
+    const has=a.cells.every(c=>n.counts[c]>0), none=a.cells.every(c=>n.counts[c]===0);
+    if(!has&&!none)return "";
+    return '<div class="peak"><div class="pn" style="background:'+(has?"var(--teal-d)":"var(--pink)")+'">'+(has?"↗":"∅")+'</div><div><b>'+a.name+' ('+a.cells.join("-")+')</b><br>'+(has?a.on:a.off)+'</div></div>';
+  }).join("");
+  const cards=NUM_FIELDS.map(([key,label,desc])=>{
+    const v=n[key];
+    return '<button class="num-card'+(selKey===key?" sel":"")+'" data-numkey="'+key+'"><div class="n">'+(v==null?"—":v)+'</div><div class="t">'+label+'</div><div class="d">'+desc+'</div></button>';
+  }).join("");
+  const library=[1,2,3,4,5,6,7,8,9,11,22,33].map(k=>{const m=NUM_MEANING[k];
+    return '<details class="acc"><summary><span>Số '+k+' · '+m.name+'</span><span class="chip y">'+m.kw.split("·")[0].trim()+'</span></summary><div class="acc-body"><p>'+m.sum+'</p><p><b>Điểm mạnh:</b> '+m.strong+'</p><p><b>Điểm cần lưu ý:</b> '+m.weak+'</p><p><b>Nghề phù hợp:</b> '+m.job+'</p></div></details>';
+  }).join("");
+  el.innerHTML=
+  '<div class="summary-band"><div class="num-hero"><div class="big-num">'+n.lifePath+'</div><div style="flex:1;min-width:220px">'
+  +'<h3>'+esc(p.name)+' · Chủ đạo '+n.lifePath+' — '+lp.name+'</h3><p>'+lp.sum+'</p>'
+  +'<div class="chiprow"><span class="chip y">'+lp.kw+'</span><span class="chip m">Năm cá nhân '+n.personalYear+'</span><span class="chip b">Tháng '+n.personalMonth+' · Ngày '+n.personalDay+'</span></div>'
+  +'</div></div></div>'
+  +'<div class="card mt"><h3 class="block">Sáu con số cốt lõi — bấm để xem luận</h3><div class="num-cards">'+cards+'</div>'
+  +(selMean?'<div class="mt"><h3 class="block">'+NUM_FIELDS.find(f=>f[0]===selKey)[1]+' '+selVal+' · '+selMean.name+'</h3>'
+    +'<p>'+selMean.sum+'</p><p><b>Điểm mạnh:</b> '+selMean.strong+'</p><p><b>Điểm cần lưu ý:</b> '+selMean.weak+'</p>'
+    +'<p><b>Nghề nghiệp:</b> '+selMean.job+'</p><p><b>Tình cảm:</b> '+selMean.love+'</p><p><b>Lời khuyên:</b> '+selMean.tip+'</p></div>':"")
+  +'</div>'
+  +'<div class="grid c2 mt"><div class="card"><h3 class="block">Biểu đồ ngày sinh</h3>'
+  +'<div class="birth-grid">'+gridOrder.map(c=>'<div class="cell'+(n.counts[c]?" hot":" empty-c")+'">'+(n.counts[c]?String(c).repeat(Math.min(n.counts[c],4)):"·")+'<small>'+c+'</small></div>').join("")+'</div>'
+  +'<p class="note mt">Các chữ số trong ngày sinh '+pad2(p.dob.d)+"/"+pad2(p.dob.m)+"/"+p.dob.y+'. Ô sáng là số bạn có sẵn; ô trống là bài học cần bồi đắp'+(n.missing.length?": thiếu số <b>"+n.missing.join(", ")+"</b>":"")+'.</p></div>'
+  +'<div class="card"><h3 class="block">Mũi tên sức mạnh &amp; khoảng trống</h3><div style="display:grid;gap:10px">'
+  +(arrowsHTML||'<p class="note">Biểu đồ của bạn không có mũi tên đầy đủ cũng không có khoảng trống hoàn toàn — năng lượng phân bổ khá đều.</p>')
+  +'</div></div></div>'
+  +'<div class="card mt"><h3 class="block">Bảng quy đổi chữ cái trong tên</h3>'
+  +'<p class="note">Tên bỏ dấu: <b>'+esc(n.clean)+'</b> · Nguyên âm (Linh hồn) tô đậm. Tổng tên = '+n.destinyRaw+' → Sứ mệnh '+n.destiny+'; nguyên âm = '+n.soulRaw+' → Linh hồn '+n.soul+'; phụ âm = '+n.personalityRaw+' → Nhân cách '+n.personality+'.</p>'
+  +'<div class="letter-map">'+n.letters.map(l=>'<span>'+(l.vowel?"<b>"+l.c+"</b>":l.c)+' · '+l.v+'</span>').join("")+'</div>'
+  +(n.karmic.length?'<p class="mt"><b>Nợ nghiệp vụ:</b> con số '+n.karmic.join(", ")+' xuất hiện trong hồ sơ — bài học về kỷ luật, tự do, trách nhiệm hoặc lòng trắc ẩn cần học qua trải nghiệm thật. Không đáng sợ, chỉ là chương trình học nâng cao.</p>':"")
+  +'</div>'
+  +'<div class="grid c2 mt"><div class="card"><h3 class="block">Bốn đỉnh cao cuộc đời</h3><div style="display:grid;gap:10px">'
+  +n.peaks.map(pk=>{const m=NUM_MEANING[pk.n]||NUM_MEANING[reduceNum(pk.n,false)];
+    return '<div class="peak"><div class="pn">'+pk.n+'</div><div><b>'+pk.label+'</b> · tuổi '+pk.from+(pk.to?"–"+pk.to:" trở đi")+'<br>'+m.sum+'</div></div>';}).join("")
+  +'<p class="note">Thử thách đi kèm bốn giai đoạn: '+n.challenges.join(" · ")+' (0 là thử thách của sự lựa chọn — tự mình định hướng).</p></div>'
+  +'<div class="card"><h3 class="block">Nhịp cá nhân hiện tại</h3>'
+  +'<p><b>Năm cá nhân '+n.personalYear+'</b> ('+new Date().getFullYear()+'): '+PERSONAL_YEAR[n.personalYear]+'</p>'
+  +'<p><b>Tháng cá nhân '+n.personalMonth+'</b>: '+PERSONAL_YEAR[n.personalMonth]+'</p>'
+  +'<p><b>Ngày cá nhân '+n.personalDay+'</b> (hôm nay): '+PERSONAL_YEAR[n.personalDay]+'</p></div></div>'
+  +'<div class="mt"><h3 class="block">Thư viện ý nghĩa các con số</h3>'+library+'</div>'
+  +'<div class="conclusion mt"><h3>Tổng kết nối mạch</h3><p>'+esc(p.name.split(" ").slice(-1)[0])+' mang Chủ đạo '+n.lifePath+' ('+lp.name+') với Linh hồn '+(n.soul==null?"—":n.soul)+' và Sứ mệnh '+(n.destiny==null?"—":n.destiny)+': bên trong khao khát một điều, bên ngoài thể hiện một vẻ, và đời sống kéo về một hướng cống hiến riêng. Khi ba lớp này thẳng hàng, bạn thấy mình “đúng việc, đúng người, đúng lúc”.</p>'
+  +'<p>Năm cá nhân '+n.personalYear+' đang là bối cảnh gần nhất: '+PERSONAL_YEAR[n.personalYear]+' '+lp.tip+'</p></div>'
+  +actionRow("so",true);
+  $$("#body-so [data-numkey]").forEach(b=>b.addEventListener("click",()=>{state.numSel=b.dataset.numkey;renderNumerology();bindActions();}));
+  state.copy.so="THẦN SỐ HỌC — "+p.name+" ("+pad2(p.dob.d)+"/"+pad2(p.dob.m)+"/"+p.dob.y+")\n"
+    +"Chủ đạo "+n.lifePath+" ("+lp.name+"): "+lp.sum+"\n"
+    +"Linh hồn "+n.soul+" · Nhân cách "+n.personality+" · Sứ mệnh "+n.destiny+" · Thái độ "+n.attitude+" · Trưởng thành "+n.maturity+"\n"
+    +"Năm cá nhân "+n.personalYear+": "+PERSONAL_YEAR[n.personalYear]+"\n— Góc nhỏ của NTK";
+}
+
+/* ================= tarot ================= */
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function birthCard(dob){
+  let s=digitSumStr(""+dob.y+pad2(dob.m)+pad2(dob.d));
+  while(s>22)s=digitSumStr(""+s);
+  return DECK[s===22?0:s]; /* 22 quay về The Fool theo một số trường phái; ở đây giữ 0-21 */
+}
+function newFan(){
+  state.tarot.fan=shuffle(DECK).slice(0,21);
+  state.tarot.drawn=[];
+}
+function tarotCardHTML(d,position){
+  const c=d.card;
+  return '<div class="tcard"><div class="face'+(d.rev?" rev":"")+'" style="background:linear-gradient(165deg,'+c.color+',#ffffff 130%)">'
+    +'<div style="font-weight:800;font-size:.8rem">'+(c.major?("Ẩn chính · "+c.num):esc(c.suit.vi))+'</div>'
+    +'<div class="glyph" aria-hidden="true">'+c.glyph+'</div>'
+    +'<div class="cname">'+esc(c.vi)+'<br><span style="font-weight:600;font-size:.78rem;color:var(--muted)">'+esc(c.en)+'</span></div></div>'
+    +'<div class="pos">'+esc(position)+'</div>'
+    +(d.rev?'<span class="rev-tag">Lá ngược</span>':"")+'</div>';
+}
+function renderTarot(){
+  const el=$("#body-tarot"); const t=state.tarot;
+  if(!t.fan.length)newFan();
+  const spread=SPREADS[t.size];
+  const remain=t.size-t.drawn.length;
+  const fanHTML=t.fan.map((c,i)=>{
+    const picked=t.drawn.some(d=>d.card.id===c.id);
+    const frac=t.fan.length>1?i/(t.fan.length-1):0.5;
+    const left=6+frac*66, rot=-17+frac*34;
+    return '<button class="fan-card'+(picked?" picked":"")+'" data-fan="'+i+'" aria-label="Lá bài úp thứ '+(i+1)+'" style="left:'+left+'%;transform:rotate('+rot+'deg)"></button>';
+  }).join("");
+  let resultHTML="";
+  if(t.drawn.length){
+    resultHTML='<div class="card mt"><h3 class="block">'+(remain>0?("Đã chọn "+t.drawn.length+"/"+t.size+" lá — chạm tiếp "+remain+" lá nữa"):"Trải bài của bạn")+'</h3>'
+      +(t.question?'<p class="note">Câu hỏi: “'+esc(t.question)+'”</p>':"")
+      +'<div class="drawn">'+t.drawn.map((d,i)=>tarotCardHTML(d,spread.pos[i])).join("")+'</div></div>';
+    if(remain===0){
+      const majors=t.drawn.filter(d=>d.card.major).length;
+      const revs=t.drawn.filter(d=>d.rev).length;
+      const suitCount={}; t.drawn.forEach(d=>{if(!d.card.major)suitCount[d.card.suit.vi]=(suitCount[d.card.suit.vi]||0)+1;});
+      const topSuit=Object.entries(suitCount).sort((a,b)=>b[1]-a[1])[0];
+      resultHTML+='<div class="summary-band mt"><h3>Tóm tắt trải bài</h3><p>'
+        +(majors?("Có "+majors+"/"+t.size+" lá Ẩn chính — đây là giai đoạn mang tính bước ngoặt, bài học lớn hơn chuyện vụn vặt hằng ngày. "):"Toàn lá Ẩn phụ — vấn đề nằm ở đời sống thường nhật, giải quyết bằng hành động cụ thể. ")
+        +(topSuit?("Chất "+topSuit[0]+" nổi trội ("+topSuit[1]+" lá): trọng tâm thuộc về "+(SUITS.find(s=>s.vi===topSuit[0])||{}).theme+". "):"")
+        +(revs?("Có "+revs+" lá ngược: một phần năng lượng đang bị chặn hoặc cần quay vào trong xử lý trước. "):"Không có lá ngược: dòng chảy khá thuận, cứ đi thẳng. ")
+        +'</p></div>'
+        +t.drawn.map((d,i)=>'<details class="acc mt" '+(i===0?"open":"")+'><summary><span>'+esc(spread.pos[i])+': '+esc(d.card.vi)+(d.rev?" (ngược)":"")+'</span><span class="chip m">'+esc(d.card.kw.split(",")[0])+'</span></summary><div class="acc-body"><p><b>Từ khóa:</b> '+esc(d.card.kw)+'.</p><p>'+(d.rev?d.card.rev:d.card.up)+'</p></div></details>').join("")
+        +'<div class="conclusion mt"><h3>Tổng kết nối mạch</h3><p>Đọc liền mạch: '+t.drawn.map((d,i)=>esc(spread.pos[i].toLowerCase())+" là "+esc(d.card.vi)+(d.rev?" ngược":"")).join(", ")+'. Lá cuối “'+esc(t.drawn[t.drawn.length-1].card.vi)+'” là hướng gió sắp tới — hãy dùng nó như la bàn, không phải bản án. Quyết định cuối cùng vẫn là của bạn.</p></div>'
+        +actionRow("tarot",true);
+      state.copy.tarot="TAROT — "+spread.label+(t.question?("\nCâu hỏi: "+t.question):"")+"\n"
+        +t.drawn.map((d,i)=>"• "+spread.pos[i]+": "+d.card.vi+" ("+d.card.en+")"+(d.rev?" — lá ngược":"")+"\n  "+(d.rev?d.card.rev:d.card.up)).join("\n")
+        +"\n— Góc nhỏ của NTK";
+    }
+  }
+  const p=state.profile;
+  const bc=p?birthCard(p.dob):null;
+  const libCards=DECK.filter(c=>t.libFilter==="all"||(t.libFilter==="major"?c.major:c.suit&&c.suit.key===t.libFilter))
+    .map(c=>'<button class="lib-card'+(t.libSel===c.id?" sel":"")+'" data-lib="'+c.id+'"><div class="g" aria-hidden="true">'+c.glyph+'</div><div class="nm">'+esc(c.vi)+'</div></button>').join("");
+  const libSelCard=t.libSel?DECK.find(c=>c.id===t.libSel):null;
+  el.innerHTML=
+  '<div class="card"><h3 class="block">Chọn kiểu trải</h3><div class="spread-row">'
+  +Object.keys(SPREADS).map(k=>'<button data-spread="'+k+'" aria-pressed="'+(+k===t.size)+'">'+SPREADS[k].label+'</button>').join("")
+  +'</div>'
+  +'<div class="form-grid mt"><label class="f"><span>Câu hỏi của bạn (tùy chọn)</span><input type="text" id="tarotQ" placeholder="Ví dụ: Công việc sắp tới của tôi thế nào?" value="'+esc(t.question)+'"></label>'
+  +'<label class="checkline"><input type="checkbox" id="tarotRev" '+(t.allowRev?"checked":"")+'> Cho phép lá ngược</label></div>'
+  +'<p class="note mt">Nhìn quạt bài úp bên dưới, hít thở một nhịp rồi chạm vào '+(t.size===1?"lá":t.size+" lá")+' gọi tên bạn. Hoặc để Góc nhỏ rút giúp.</p>'
+  +'<div class="fan" role="group" aria-label="Quạt bài úp">'+fanHTML+'</div>'
+  +'<div class="btnrow"><button class="btn teal" id="tarotAuto">Rút giúp tôi</button><button class="btn ghost" id="tarotShuffle">Xáo lại bộ bài</button></div></div>'
+  +resultHTML
+  +(bc?'<div class="card mt"><h3 class="block">Lá bài sinh của bạn</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">'
+    +tarotCardHTML({card:bc,rev:false},"Từ ngày sinh "+pad2(p.dob.d)+"/"+pad2(p.dob.m)+"/"+p.dob.y)
+    +'<div style="flex:1;min-width:220px"><p><b>'+esc(bc.vi)+' ('+esc(bc.en)+')</b> — '+esc(bc.kw)+'.</p><p>'+bc.up+'</p><p class="note">Tính bằng cách cộng các chữ số của ngày sinh rồi rút gọn về khoảng 0–21.</p></div></div></div>'
+    :'<div class="empty mt">Lưu hồ sơ ở phía trên để xem lá bài sinh tính từ ngày sinh của bạn.</div>')
+  +'<div class="card mt"><h3 class="block">Thư viện 78 lá Rider–Waite</h3>'
+  +'<div class="spread-row"><button data-libfilter="all" aria-pressed="'+(t.libFilter==="all")+'">Tất cả</button>'
+  +'<button data-libfilter="major" aria-pressed="'+(t.libFilter==="major")+'">Ẩn chính (22)</button>'
+  +SUITS.map(s=>'<button data-libfilter="'+s.key+'" aria-pressed="'+(t.libFilter===s.key)+'">Chất '+s.vi+'</button>').join("")+'</div>'
+  +(libSelCard?'<div class="summary-band mt"><h3>'+esc(libSelCard.vi)+' · '+esc(libSelCard.en)+'</h3><p><b>Từ khóa:</b> '+esc(libSelCard.kw)+'.</p><p><b>Xuôi:</b> '+libSelCard.up+'</p><p><b>Ngược:</b> '+libSelCard.rev+'</p></div>':"")
+  +'<div class="lib-grid mt">'+libCards+'</div></div>';
+  $$("#body-tarot [data-spread]").forEach(b=>b.addEventListener("click",()=>{t.size=+b.dataset.spread;t.question=$("#tarotQ").value.trim();newFan();renderTarot();bindActions();}));
+  $$("#body-tarot [data-fan]").forEach(b=>b.addEventListener("click",()=>{
+    if(t.drawn.length>=t.size)return;
+    t.question=$("#tarotQ").value.trim(); t.allowRev=$("#tarotRev").checked;
+    const card=t.fan[+b.dataset.fan];
+    t.drawn.push({card,rev:t.allowRev&&Math.random()<0.28});
+    renderTarot();bindActions();
+  }));
+  $("#tarotAuto").addEventListener("click",()=>{
+    t.question=$("#tarotQ").value.trim(); t.allowRev=$("#tarotRev").checked;
+    const pool=shuffle(DECK); t.drawn=[];
+    for(let i=0;i<t.size;i++)t.drawn.push({card:pool[i],rev:t.allowRev&&Math.random()<0.28});
+    t.fan=shuffle(DECK).slice(0,21);
+    renderTarot();bindActions();
+  });
+  $("#tarotShuffle").addEventListener("click",()=>{t.question=$("#tarotQ").value.trim();newFan();renderTarot();bindActions();toast("Đã xáo lại bộ bài");});
+  $$("#body-tarot [data-libfilter]").forEach(b=>b.addEventListener("click",()=>{t.libFilter=b.dataset.libfilter;renderTarot();bindActions();}));
+  $$("#body-tarot [data-lib]").forEach(b=>b.addEventListener("click",()=>{t.libSel=b.dataset.lib;renderTarot();bindActions();
+    const card=$("#body-tarot .summary-band"); if(card)card.scrollIntoView({behavior:"smooth",block:"center"});}));
+}
+
+/* ================= tử vi render ================= */
+const BRANCH_POS={5:[1,1],6:[1,2],7:[1,3],8:[1,4],4:[2,1],9:[2,4],3:[3,1],10:[3,4],2:[4,1],1:[4,2],0:[4,3],11:[4,4]};
+function palaceReading(tv,palace){
+  const opp=tv.byBranch[mod(palace.branch+6,12)];
+  let mainText;
+  if(palace.main.length){
+    mainText=palace.main.map(s=>"<b>"+s+"</b>: "+STAR_MEANING[s]).join(". ")+".";
+  }else{
+    mainText="Cung vô chính diệu — mượn sao của cung đối diện ("+opp.name+" tại "+CHI[opp.branch]+": "+(opp.main.join(", ")||"cũng vô chính diệu")+"). Người có cung này thường linh hoạt, giỏi thích ứng và chịu ảnh hưởng mạnh từ môi trường, người đối diện.";
+  }
+  const hoaText=palace.hoa.length?(" Tứ hóa tại đây: "+palace.hoa.map(h=>h.star+" hóa "+h.type).join(", ")+" — "+palace.hoa.map(h=>({Lộc:"tài lộc, duyên lành chảy vào lĩnh vực này",Quyền:"quyền lực, khả năng nắm thế chủ động",Khoa:"danh tiếng, học vấn, quý nhân nâng đỡ",Kỵ:"điểm nghẽn cần chú ý, dễ vướng mắc và thị phi"})[h.type]).join("; ")+"."):"";
+  const tuanTriet=(palace.tuan?" Tuần án ngữ: sức mạnh của cung bị chậm lại, phát muộn nhưng bền, hợp tích lũy.":"")
+    +(palace.triet?" Triệt án ngữ: đầu đời lĩnh vực này dễ trắc trở, qua tuổi trẻ mới hanh thông dần.":"");
+  const subText=palace.sub.length?(" Sao phụ đi kèm: "+palace.sub.join(", ")+"."):"";
+  return "Cung "+palace.name+" nói về "+PALACE_THEME[palace.name]+". "+mainText+subText+hoaText+tuanTriet;
+}
+function renderTuvi(){
+  const el=$("#body-tuvi"); const p=state.profile;
+  if(!p){el.innerHTML=needProfileHTML("lá số tử vi");return;}
+  const tv=tuviChart(p); state.tuvi=tv;
+  const sel=tv.palaces.find(x=>x.name===state.tuviSel)||tv.palaces[0];
+  const boardCells=tv.palaces.map(pal=>{
+    const pos=BRANCH_POS[pal.branch];
+    const dv=tv.daiVan.find(d=>d.palace===pal.name);
+    const inDaiVan=tv.age>=dv.from&&tv.age<=dv.to;
+    return '<button class="palace'+(sel.name===pal.name?" sel":"")+'" data-palace="'+pal.name+'" style="grid-row:'+pos[0]+';grid-column:'+pos[1]+'" aria-label="Cung '+pal.name+' tại '+CHI[pal.branch]+'">'
+      +'<span class="p-head"><span>'+pal.name+(pal.isThan?" · Thân":"")+'</span><span class="branch">'+CAN[pal.can]+" "+CHI[pal.branch]+'</span></span>'
+      +(pal.main.length?pal.main.map(s=>'<span class="main-star">'+s+'</span>').join("<br>"):'<span class="sub-star">(vô chính diệu)</span>')
+      +(pal.hoa.length?'<br>'+pal.hoa.map(h=>'<span class="hoa">'+h.star+" hóa "+h.type+'</span>').join("<br>"):"")
+      +(pal.sub.length?'<br><span class="sub-star">'+pal.sub.join(", ")+'</span>':"")
+      +'<span class="flags">'+(pal.tuan?"<span>Tuần</span>":"")+(pal.triet?"<span>Triệt</span>":"")
+      +(inDaiVan?'<span class="dv">Đại vận '+dv.from+"–"+dv.to+'</span>':"")
+      +(pal.branch===tv.luuNienBranch?'<span class="dv">Lưu niên</span>':"")+'</span></button>';
+  }).join("");
+  const menhPalace=tv.palaces[0];
+  const truCell=(label,c)=>'<div class="b3"><div class="t">'+label+'</div><div class="v" style="font-size:1.25rem">'+CAN[c.can]+" "+CHI[c.chi]+'</div><div class="note">'+napAm(c.can,c.chi)+'</div></div>';
+  const currentDaiVan=tv.daiVan.find(d=>tv.age>=d.from&&tv.age<=d.to);
+  el.innerHTML=
+  '<div class="summary-band"><h3>Lá số của '+esc(p.name)+'</h3><p>Sinh '+pad2(p.dob.d)+"/"+pad2(p.dob.m)+"/"+p.dob.y+(p.tob?(" lúc "+pad2(p.tob.h)+":"+pad2(p.tob.min)):" (không rõ giờ, lấy 12:00)")+' · Âm lịch '+tv.lunar.d+"/"+tv.lunar.m+"/"+tv.lunar.y+(tv.lunar.leap?" (nhuận)":"")+' · Năm '+CAN[tv.yc.can]+" "+CHI[tv.yc.chi]+' · Bản mệnh '+tv.banMenh+'.</p>'
+  +'<div class="chiprow"><span class="chip y">Mệnh tại '+CHI[tv.menh]+'</span><span class="chip m">Thân cư '+tv.thanCu+'</span><span class="chip b">'+tv.cucName+'</span><span class="chip p">Tuổi mụ '+tv.age+'</span></div>'
+  +'<p class="mt">Cung Mệnh có '+(menhPalace.main.join(", ")||"vô chính diệu")+' — '+palaceReading(tv,menhPalace)+'</p></div>'
+  +'<div class="card mt"><h3 class="block">Lá số 12 cung — bấm vào từng cung</h3>'
+  +'<div class="tuvi-board">'+boardCells
+  +'<div class="tuvi-center"><h3>'+esc(p.name)+'</h3>'
+  +'<p>'+(p.gender==="nam"?"Nam":"Nữ")+' · '+CAN[tv.yc.can]+" "+CHI[tv.yc.chi]+' · '+tv.banMenh+'</p>'
+  +'<p>Mệnh '+CHI[tv.menh]+' · Thân cư '+tv.thanCu+'</p>'
+  +'<p>'+tv.cucName+' · Đại vận '+(tv.thuan?"thuận":"nghịch")+'</p>'
+  +'<p>Âm lịch '+tv.lunar.d+"/"+tv.lunar.m+"/"+tv.lunar.y+' · giờ '+CHI[tv.hb]+'</p>'
+  +'<p class="note">Lưu niên '+tv.luuNienYear+' tại '+CHI[tv.luuNienBranch]+' · Tiểu vận tại '+CHI[tv.tieuVanBranch]+'</p></div></div>'
+  +'<div class="summary-band mt"><h3>Cung '+sel.name+' tại '+CAN[sel.can]+" "+CHI[sel.branch]+(sel.isThan?" (Thân cư)":"")+'</h3><p>'+palaceReading(tv,sel)+'</p></div></div>'
+  +'<div class="card mt"><h3 class="block">Tứ trụ Bát Tự</h3><div class="big3" style="grid-template-columns:repeat(2,minmax(0,1fr))">'
+  +truCell("Trụ năm",tv.tru.year)+truCell("Trụ tháng",tv.tru.month)+truCell("Trụ ngày",tv.tru.day)+truCell("Trụ giờ",tv.tru.hour)
+  +'</div><p class="note mt">Trụ tháng theo tiết khí (kinh độ Mặt Trời), trụ ngày theo lịch can chi. Nhật chủ là '+CAN[tv.tru.day.can]+' — trục trung tâm để luận Bát Tự chuyên sâu.</p></div>'
+  +'<div class="grid c2 mt"><div class="card"><h3 class="block">Đại vận 10 năm</h3><div class="tbl-wrap"><table class="tbl"><tr><th>Tuổi</th><th>Cung</th><th>Chính tinh</th></tr>'
+  +tv.daiVan.map(d=>{const pal=tv.palaces.find(x=>x.name===d.palace);
+    return '<tr'+(currentDaiVan&&d.palace===currentDaiVan.palace?' style="background:#fff3c4;font-weight:700"':"")+'><td>'+d.from+"–"+d.to+'</td><td>'+d.palace+" ("+CHI[d.branch]+')</td><td>'+(pal.main.join(", ")||"vô chính diệu")+'</td></tr>';}).join("")
+  +'</table></div></div>'
+  +'<div class="card"><h3 class="block">Vận năm '+tv.luuNienYear+'</h3>'
+  +'<p><b>Lưu niên</b> tại '+CHI[tv.luuNienBranch]+' — cung '+tv.byBranch[tv.luuNienBranch].name+': năm nay trọng tâm dồn vào '+PALACE_THEME[tv.byBranch[tv.luuNienBranch].name]+'.</p>'
+  +'<p><b>Tiểu vận</b> tại '+CHI[tv.tieuVanBranch]+' — cung '+tv.byBranch[tv.tieuVanBranch].name+': sắc thái cá nhân của năm nghiêng về '+PALACE_THEME[tv.byBranch[tv.tieuVanBranch].name]+'.</p>'
+  +(currentDaiVan?'<p><b>Đại vận hiện tại</b> ('+currentDaiVan.from+"–"+currentDaiVan.to+' tuổi) ở cung '+currentDaiVan.palace+': thập kỷ này đời bạn xoay quanh '+PALACE_THEME[currentDaiVan.palace]+'.</p>':"")
+  +'</div></div>'
+  +'<div class="mt"><h3 class="block">Luận 12 cung</h3>'
+  +tv.palaces.map(pal=>'<details class="acc"><summary><span>Cung '+pal.name+' · '+CHI[pal.branch]+'</span><span class="chip m">'+(pal.main.join(", ")||"vô chính diệu")+'</span></summary><div class="acc-body"><p>'+palaceReading(tv,pal)+'</p></div></details>').join("")
+  +'</div>'
+  +'<div class="card mt"><h3 class="block">Luận 12 tháng năm '+tv.luuNienYear+' (lưu nguyệt)</h3><div class="tbl-wrap"><table class="tbl"><tr><th>Tháng âm</th><th>Cung lưu nguyệt</th><th>Trọng tâm</th></tr>'
+  +tv.luuNguyet.map(m=>{const pal=tv.byBranch[m.branch];
+    return '<tr><td>Tháng '+m.month+'</td><td>'+pal.name+" ("+CHI[m.branch]+") — "+(pal.main.join(", ")||"vô chính diệu")+'</td><td>'+PALACE_THEME[pal.name]+'</td></tr>';}).join("")
+  +'</table></div><p class="note mt">Lưu nguyệt tính từ Đẩu Quân của năm '+tv.luuNienYear+'. Đây là nhịp tham khảo để sắp xếp việc lớn, không phải lịch hẹn của số phận.</p></div>'
+  +'<div class="conclusion mt"><h3>Tổng kết nối mạch</h3><p>Mệnh '+(menhPalace.main.join(" – ")||"vô chính diệu")+' tại '+CHI[tv.menh]+', Thân cư '+tv.thanCu+', '+tv.cucName+': đời bạn là câu chuyện của '+PALACE_THEME[tv.thanCu]+' làm sân khấu chính, với bản mệnh '+tv.banMenh+' làm chất liệu. Đại vận '+(currentDaiVan?currentDaiVan.from+"–"+currentDaiVan.to+" tuổi ở cung "+currentDaiVan.palace:"hiện tại")+' và lưu niên '+tv.luuNienYear+' ở cung '+tv.byBranch[tv.luuNienBranch].name+' gợi ý năm nay nên dồn sức vào '+PALACE_THEME[tv.byBranch[tv.luuNienBranch].name]+'.</p></div>'
+  +actionRow("tuvi",false);
+  $$("#body-tuvi [data-palace]").forEach(b=>b.addEventListener("click",()=>{state.tuviSel=b.dataset.palace;renderTuvi();bindActions();}));
+  state.copy.tuvi="LÁ SỐ TỬ VI — "+p.name+"\nSinh "+pad2(p.dob.d)+"/"+pad2(p.dob.m)+"/"+p.dob.y+(p.tob?(" "+pad2(p.tob.h)+":"+pad2(p.tob.min)):"")+" · Âm lịch "+tv.lunar.d+"/"+tv.lunar.m+"/"+tv.lunar.y+"\n"
+    +"Bản mệnh "+tv.banMenh+" · "+tv.cucName+" · Mệnh tại "+CHI[tv.menh]+" · Thân cư "+tv.thanCu+"\n"
+    +tv.palaces.map(pal=>"• "+pal.name+" ("+CAN[pal.can]+" "+CHI[pal.branch]+"): "+(pal.main.join(", ")||"vô chính diệu")+(pal.sub.length?" | "+pal.sub.join(", "):"")+(pal.hoa.length?" | "+pal.hoa.map(h=>h.star+" hóa "+h.type).join(", "):"")+(pal.tuan?" | Tuần":"")+(pal.triet?" | Triệt":"")).join("\n")
+    +"\nTứ trụ: "+[tv.tru.year,tv.tru.month,tv.tru.day,tv.tru.hour].map(c=>CAN[c.can]+" "+CHI[c.chi]).join(" · ")
+    +"\n— Góc nhỏ của NTK";
+}
+
+/* ================= chiêm tinh render ================= */
+function wheelSVG(ac){
+  const C=300,R=286;
+  const pt=(lon,r)=>{const phi=(180+(lon-ac.asc))*D2R;return [C+r*Math.cos(phi),C-r*Math.sin(phi)];};
+  const elementColor={"Lửa":"#ffd9b3","Đất":"#d8f3dc","Khí":"#fff3c4","Nước":"#bfe3ff"};
+  let s='<svg viewBox="0 0 600 600" role="img" aria-label="Vòng bản đồ sao 12 nhà">';
+  s+='<circle cx="300" cy="300" r="'+R+'" fill="#0e4f4f" stroke="#ffd23f" stroke-width="3"/>';
+  /* sign ring */
+  for(let i=0;i<12;i++){
+    const a0=i*30,a1=a0+30;
+    const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,R-52),[x3,y3]=pt(a0,R-52);
+    s+='<path d="M'+x0+" "+y0+" A"+R+" "+R+" 0 0 0 "+x1+" "+y1+" L"+x2+" "+y2+" A"+(R-52)+" "+(R-52)+" 0 0 1 "+x3+" "+y3+' Z" fill="'+elementColor[SIGNS[i].element]+'" opacity="0.92" stroke="#0e4f4f" stroke-width="1.5"/>';
+    const [gx,gy]=pt(a0+15,R-27);
+    s+='<text x="'+gx+'" y="'+gy+'" text-anchor="middle" dominant-baseline="middle" font-size="26" fill="#12312e" font-weight="700">'+SIGNS[i].glyph+'</text>';
+    for(let dgr=0;dgr<30;dgr+=10){const [tx0,ty0]=pt(a0+dgr,R),[tx1,ty1]=pt(a0+dgr,R-10);
+      s+='<line x1="'+tx0+'" y1="'+ty0+'" x2="'+tx1+'" y2="'+ty1+'" stroke="#0e4f4f" stroke-width="1.5"/>';}
+  }
+  s+='<circle cx="300" cy="300" r="'+(R-52)+'" fill="none" stroke="#7fc8c8" stroke-width="2"/>';
+  s+='<circle cx="300" cy="300" r="118" fill="#0b3533" stroke="#7fc8c8" stroke-width="2"/>';
+  /* house sectors clickable */
+  for(let i=0;i<12;i++){
+    const a0=ac.cusps[i],a1=ac.cusps[(i+1)%12];
+    const span=norm360(a1-a0);
+    const [x0,y0]=pt(a0,R-52),[x1,y1]=pt(a1,R-52),[x2,y2]=pt(a1,118),[x3,y3]=pt(a0,118);
+    s+='<path class="planet-btn" data-house="'+(i+1)+'" d="M'+x0+" "+y0+" A"+(R-52)+" "+(R-52)+" 0 "+(span>180?1:0)+" 0 "+x1+" "+y1+" L"+x2+" "+y2+" A118 118 0 "+(span>180?1:0)+" 1 "+x3+" "+y3+' Z" fill="rgba(255,255,255,0.04)" stroke="rgba(127,200,200,0.55)" stroke-width="1.5"><title>Nhà '+(i+1)+'</title></path>';
+    const mid=a0+span/2;const [hx,hy]=pt(mid,140);
+    s+='<text x="'+hx+'" y="'+hy+'" text-anchor="middle" dominant-baseline="middle" font-size="17" fill="#bfe8dc" font-weight="800" pointer-events="none">'+(i+1)+'</text>';
+  }
+  /* aspect lines */
+  ac.aspects.slice(0,14).forEach(as=>{
+    const [x0,y0]=pt(as.a.lon,112),[x1,y1]=pt(as.b.lon,112);
+    const col=as.aspect.angle===90||as.aspect.angle===180?"#ff9db1":"#8fe3c0";
+    s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" stroke="'+col+'" stroke-width="1.6" opacity="0.75"/>';
+  });
+  /* AC MC axes */
+  [[ac.asc,"AC"],[ac.mc,"MC"]].forEach(([lon,label])=>{
+    const [x0,y0]=pt(lon,R-52),[x1,y1]=pt(lon,118);
+    s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" stroke="#ffd23f" stroke-width="3"/>';
+    const [tx,ty]=pt(lon,R-70);
+    s+='<text x="'+tx+'" y="'+ty+'" text-anchor="middle" dominant-baseline="middle" font-size="17" fill="#ffd23f" font-weight="900">'+label+'</text>';
+  });
+  /* planets with simple de-overlap by radius tiers */
+  const sorted=ac.points.filter(p=>p.key!=="asc"&&p.key!=="mc").slice().sort((a,b)=>a.lon-b.lon);
+  let lastLon=-99,tier=0;
+  sorted.forEach(p=>{
+    let d=norm360(p.lon-lastLon); if(d>180)d=360-d;
+    tier=(d<9)?(tier+1)%3:0; lastLon=p.lon;
+    const r=196-tier*30;
+    const [x,y]=pt(p.lon,r);
+    const [lx,ly]=pt(p.lon,R-56);
+    s+='<line x1="'+lx+'" y1="'+ly+'" x2="'+x+'" y2="'+y+'" stroke="rgba(255,210,63,0.5)" stroke-width="1.4"/>';
+    s+='<g class="planet-btn" data-planet="'+p.key+'" role="button" aria-label="'+p.vi+'"><circle cx="'+x+'" cy="'+y+'" r="19" fill="#ffffff" stroke="#12312e" stroke-width="2.5"/><text x="'+x+'" y="'+(y+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="20" fill="#12312e" font-weight="700">'+p.glyph+'</text><title>'+p.vi+" — "+SIGNS[p.sign].vi+" "+p.deg.toFixed(1)+"°</title></g>";
+  });
+  s+='<text x="300" y="292" text-anchor="middle" font-size="19" fill="#ffd23f" font-weight="900">✦</text>';
+  s+='<text x="300" y="318" text-anchor="middle" font-size="14" fill="#bfe8dc" font-weight="700">Góc nhỏ của NTK</text>';
+  s+='</svg>';
+  return s;
+}
+function planetReading(p){
+  const sign=SIGNS[p.sign];
+  return "<b>"+p.vi+"</b> ("+p.role+") nằm ở <b>"+sign.vi+" "+p.deg.toFixed(1)+"°</b>, nhà "+p.house+(p.retro?", đang nghịch hành lúc sinh — năng lượng này hướng vào trong, chín muộn nhưng sâu":"")
+    +". "+sign.vi+" thuộc nguyên tố "+sign.element+", chủ tinh "+sign.ruler+", mang sắc thái "+sign.trait
+    +". Đặt vào nhà "+p.house+" ("+HOUSE_THEME[p.house-1]+"), phần đời này của bạn vận hành theo phong cách ấy: càng hiểu nó, bạn càng dùng đúng thế mạnh thay vì chống lại chính mình.";
+}
+function renderAstro(){
+  const el=$("#body-chiemtinh"); const p=state.profile;
+  if(!p){el.innerHTML=needProfileHTML("bản đồ sao");return;}
+  const ac=astroChart(p); state.astro=ac;
+  const byKey=k=>ac.points.find(x=>x.key===k);
+  const sun=byKey("sun"),moon=byKey("moon"),ascP=byKey("asc");
+  const sel=byKey(state.astroSel)||sun;
+  const elementCount={"Lửa":0,"Đất":0,"Khí":0,"Nước":0};
+  ac.points.filter(x=>x.key!=="asc"&&x.key!=="mc").forEach(x=>elementCount[SIGNS[x.sign].element]++);
+  const domElement=Object.entries(elementCount).sort((a,b)=>b[1]-a[1])[0];
+  el.innerHTML=
+  '<div class="summary-band"><h3>Big Three của '+esc(p.name)+'</h3>'
+  +'<div class="big3 mt">'
+  +'<div class="b3"><div class="g">☉</div><div class="t">Mặt Trời</div><div class="v">'+SIGNS[sun.sign].vi+'</div><div class="note">'+sun.deg.toFixed(1)+'° · nhà '+sun.house+'</div></div>'
+  +'<div class="b3"><div class="g">☽</div><div class="t">Mặt Trăng</div><div class="v">'+SIGNS[moon.sign].vi+'</div><div class="note">'+moon.deg.toFixed(1)+'° · nhà '+moon.house+'</div></div>'
+  +'<div class="b3"><div class="g">↑</div><div class="t">Cung Mọc</div><div class="v">'+SIGNS[ascP.sign].vi+'</div><div class="note">'+ascP.deg.toFixed(1)+'°</div></div></div>'
+  +'<p class="mt">Bạn là '+SIGNS[sun.sign].vi+' ('+SIGNS[sun.sign].trait+'), cảm xúc mang màu '+SIGNS[moon.sign].vi+' ('+SIGNS[moon.sign].trait+'), và bước ra đời với phong thái '+SIGNS[ascP.sign].vi+' ('+SIGNS[ascP.sign].trait+'). Nguyên tố nổi trội trong bản đồ sao là <b>'+domElement[0]+'</b> ('+domElement[1]+'/10 hành tinh).</p>'
+  +(p.noTime?'<p class="note">Bạn chọn “không rõ giờ sinh” nên Cung Mọc và các nhà chỉ là ước tính theo 12:00 trưa — Mặt Trời, Mặt Trăng và hành tinh vẫn đáng tin cậy hơn.</p>':"")
+  +'</div>'
+  +'<div class="wheel-wrap mt"><div class="wheel-box">'+wheelSVG(ac)+'</div>'
+  +'<div><div class="card"><h3 class="block">Bấm hành tinh hoặc nhà trên vòng</h3>'
+  +'<div class="chiprow">'+ac.points.map(x=>'<button class="chip'+(state.astroSel===x.key?" y":"")+'" data-planet-chip="'+x.key+'" style="min-height:40px">'+x.glyph+" "+x.vi.replace(" (AC)","").replace(" (MC)","")+'</button>').join("")+'</div>'
+  +'<p class="mt">'+planetReading(sel)+'</p><div id="astroHouseDetail"></div></div>'
+  +'<div class="card mt"><h3 class="block">Vị trí hành tinh</h3><div class="tbl-wrap"><table class="tbl"><tr><th>Hành tinh</th><th>Cung</th><th>Nhà</th></tr>'
+  +ac.points.map(x=>'<tr><td><b>'+x.glyph+" "+x.vi+'</b>'+(x.retro?' <span class="chip p">nghịch hành</span>':"")+'</td><td>'+SIGNS[x.sign].glyph+" "+SIGNS[x.sign].vi+" "+x.deg.toFixed(1)+'°</td><td>'+x.house+'</td></tr>').join("")
+  +'</table></div><p class="note mt">Giờ sinh '+ (p.tob?pad2(p.tob.h)+":"+pad2(p.tob.min):"12:00 (ước tính)")+' · '+esc(p.placeName)+' ('+p.lat+", "+p.lon+') · nhà Placidus.</p></div></div></div>'
+  +'<div class="card mt"><h3 class="block">Góc chiếu nổi bật</h3>'
+  +(ac.aspects.length?ac.aspects.slice(0,10).map(as=>'<p style="margin:0 0 8px"><b>'+as.a.glyph+" "+as.a.vi+'</b> '+as.aspect.name+' <b>'+as.b.glyph+" "+as.b.vi+'</b> (lệch '+as.orb.toFixed(1)+'°): '+as.aspect.tone+'.</p>').join(""):'<p class="note">Không có góc chiếu lớn nào trong dung sai.</p>')
+  +'</div>'
+  +'<div class="mt"><h3 class="block">Luận từng hành tinh</h3>'
+  +ac.points.map(x=>'<details class="acc"><summary><span>'+x.glyph+" "+x.vi+' ở '+SIGNS[x.sign].vi+'</span><span class="chip m">Nhà '+x.house+'</span></summary><div class="acc-body"><p>'+planetReading(x)+'</p></div></details>').join("")
+  +'</div>'
+  +'<div class="conclusion mt"><h3>Tổng kết nối mạch</h3><p>Bầu trời lúc bạn sinh ra kể một câu chuyện: Mặt Trời '+SIGNS[sun.sign].vi+' muốn tỏa sáng theo cách '+SIGNS[sun.sign].trait+'; Mặt Trăng '+SIGNS[moon.sign].vi+' cần được nuôi dưỡng bằng sự '+SIGNS[moon.sign].trait+'; còn Cung Mọc '+SIGNS[ascP.sign].vi+' là chiếc áo bạn mặc khi bước ra thế giới. Nguyên tố '+domElement[0]+' trội nhất cho thấy nhiên liệu chính của bạn — hãy sắp xếp đời sống để nó được cháy đúng chỗ, thay vì bị dập bởi môi trường không hợp.</p></div>'
+  +actionRow("chiemtinh",true);
+  const selectPlanet=k=>{state.astroSel=k;renderAstro();bindActions();};
+  $$("#body-chiemtinh [data-planet]").forEach(g=>g.addEventListener("click",()=>selectPlanet(g.dataset.planet)));
+  $$("#body-chiemtinh [data-planet-chip]").forEach(b=>b.addEventListener("click",()=>selectPlanet(b.dataset.planetChip)));
+  $$("#body-chiemtinh [data-house]").forEach(g=>g.addEventListener("click",()=>{
+    const h=+g.dataset.house;
+    const inHouse=ac.points.filter(x=>x.house===h);
+    const cusp=ac.cusps[h-1];
+    const box=$("#astroHouseDetail");
+    if(box)box.innerHTML='<div class="summary-band mt"><h3>Nhà '+h+' · đỉnh nhà ở '+SIGNS[signOf(cusp)].vi+' '+degInSign(cusp).toFixed(1)+'°</h3><p>Lĩnh vực: '+HOUSE_THEME[h-1]+'. '
+      +(inHouse.length?("Hành tinh cư tại đây: "+inHouse.map(x=>x.glyph+" "+x.vi+" ("+SIGNS[x.sign].vi+")").join(", ")+" — lĩnh vực này là sân khấu quan trọng trong đời bạn.")
+        :"Không có hành tinh nào cư tại đây; lĩnh vực này vận hành êm qua chủ tinh của "+SIGNS[signOf(cusp)].vi+" là "+SIGNS[signOf(cusp)].ruler+".")
+      +'</p></div>';
+  }));
+  state.copy.chiemtinh="BẢN ĐỒ SAO — "+p.name+"\nMặt Trời "+SIGNS[sun.sign].vi+" · Mặt Trăng "+SIGNS[moon.sign].vi+" · Cung Mọc "+SIGNS[ascP.sign].vi+"\n"
+    +ac.points.map(x=>"• "+x.vi+": "+SIGNS[x.sign].vi+" "+x.deg.toFixed(1)+"°, nhà "+x.house+(x.retro?" (nghịch hành)":"")).join("\n")
+    +"\n— Góc nhỏ của NTK";
+}
+
+/* ================= chỉ tay ================= */
+const PALM_STEPS=[
+ {key:"frame",label:"Khung tay",need:4,color:"#2f7f7f",guide:"Chạm 4 mốc: cổ tay trái → cổ tay phải → gốc ngón giữa → đầu ngón giữa. Khung này giúp đo tỉ lệ bàn tay.",
+  read:m=>"Khung tay của bạn thuộc dáng "+m.frameShape+": "+m.frameText},
+ {key:"life",label:"Sinh đạo",need:3,color:"#e05252",guide:"Đường vòng quanh gốc ngón cái: chạm điểm đầu (giữa ngón cái và ngón trỏ) → điểm giữa vòng cung → điểm cuối hướng về cổ tay.",
+  read:m=>"Sinh đạo "+m.lifeLen+", "+m.lifeCurve+": "+m.lifeText},
+ {key:"head",label:"Trí đạo",need:3,color:"#3b6fd4",guide:"Đường ngang giữa lòng bàn tay: chạm điểm đầu gần ngón trỏ → điểm giữa → điểm cuối phía cạnh bàn tay.",
+  read:m=>"Trí đạo "+m.headLen+", "+m.headCurve+": "+m.headText},
+ {key:"heart",label:"Tâm đạo",need:3,color:"#d44f8a",guide:"Đường ngang trên cùng dưới các ngón tay: chạm điểm đầu phía ngón út → điểm giữa → điểm cuối phía ngón trỏ/giữa.",
+  read:m=>"Tâm đạo "+m.heartLen+", "+m.heartCurve+": "+m.heartText},
+ {key:"fate",label:"Định mệnh",need:3,color:"#8a5fd4",guide:"Đường dọc giữa lòng bàn tay (nếu mờ, cứ ước lượng): chạm điểm dưới gần cổ tay → điểm giữa → điểm trên hướng ngón giữa.",
+  read:m=>"Định mệnh "+m.fateLen+": "+m.fateText},
+ {key:"sun",label:"Thái Dương",need:3,color:"#e09a1f",guide:"Đường dọc dưới ngón áp út: chạm điểm dưới → điểm giữa → điểm trên gần gốc ngón áp út.",
+  read:m=>"Thái Dương "+m.sunLen+": "+m.sunText}
+];
+function palmMetrics(){
+  const P=state.palm.points;
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const polyLen=pts=>{let s=0;for(let i=1;i<pts.length;i++)s+=dist(pts[i-1],pts[i]);return s;};
+  const curveOf=pts=>{
+    if(!pts||pts.length<3)return 0;
+    const [a,b,c]=pts; const base=dist(a,c)||1;
+    const area=Math.abs((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y))/base;
+    return area/base;
+  };
+  let palmW=60,palmH=80;
+  if(P.frame&&P.frame.length===4){palmW=dist(P.frame[0],P.frame[1])||60;palmH=dist(P.frame[2],P.frame[3])+dist(P.frame[0],P.frame[2])*0.4||80;}
+  const ratio=palmH/Math.max(palmW,1);
+  const m={};
+  m.frameShape=ratio>1.55?"dài, ngón thon (hành Thủy/Khí)":ratio>1.25?"vuông vức cân đối (hành Thổ/Đất)":"ngắn, chắc, lòng bàn tay đầy (hành Hỏa)";
+  m.frameText=ratio>1.55?"bạn nhạy cảm, giàu tưởng tượng, hợp công việc giao tiếp và sáng tạo; cần rèn tính kỷ luật để ý tưởng thành quả thật."
+    :ratio>1.25?"bạn thực tế, bền bỉ, đáng tin; hợp xây dựng sự nghiệp dài hạn và quản lý hệ thống."
+    :"bạn nhiều năng lượng, quyết đoán, thích hành động nhanh; hợp môi trường cạnh tranh và khởi nghiệp.";
+  const lenLabel=(pts,long,short)=>{if(!pts||pts.length<3)return "chưa đánh dấu";
+    const l=polyLen(pts)/Math.max(palmW,1);
+    return l>1.15?long:l>0.75?"dài vừa, rõ nét":short;};
+  const curveLabel=pts=>{const c=curveOf(pts);return c>0.16?"cong rõ":c>0.07?"cong nhẹ":"khá thẳng";};
+  m.lifeLen=lenLabel(P.life,"dài và ôm trọn gò ngón cái","ngắn gọn");
+  m.lifeCurve=curveLabel(P.life);
+  m.lifeText="sinh đạo nói về sức sống và cách bạn hồi phục năng lượng, không phải tuổi thọ. Vòng cung càng rộng, bạn càng giàu sinh lực và thích trải nghiệm; đường rõ nét cho thấy nền tảng thể chất tốt nếu biết giữ nhịp sinh hoạt.";
+  m.headLen=lenLabel(P.head,"dài, vươn xa về phía cạnh tay","ngắn, tập trung");
+  m.headCurve=curveLabel(P.head);
+  m.headText=curveOf(P.head)>0.1?"đường cong xuống cho thấy tư duy giàu tưởng tượng, trực giác và khả năng sáng tạo; bạn học tốt qua hình ảnh và câu chuyện."
+    :"đường thẳng cho thấy tư duy logic, thực tế, quyết định dựa trên dữ kiện; bạn hợp phân tích, kỹ thuật và quản trị.";
+  m.heartLen=lenLabel(P.heart,"dài, vươn tới ngón trỏ/giữa","ngắn, kín đáo");
+  m.heartCurve=curveLabel(P.heart);
+  m.heartText="tâm đạo phản ánh cách bạn yêu và thể hiện cảm xúc. Đường dài, cong cho thấy trái tim ấm, lãng mạn, dễ đồng cảm; đường thẳng, ngắn cho thấy bạn yêu bằng hành động và cần thời gian để mở lòng.";
+  m.fateLen=lenLabel(P.fate,"rõ và vươn cao về ngón giữa","mờ hoặc ngắn");
+  m.fateText=(P.fate&&polyLen(P.fate)/Math.max(palmW,1)>0.75)
+    ?"đường định mệnh rõ cho thấy hướng sự nghiệp tương đối ổn định, có quý nhân hoặc tổ chức nâng đỡ; bạn hợp đi đường dài trong một lĩnh vực."
+    :"định mệnh mờ không phải xấu: nó thường gặp ở người tự tạo đường, đổi nghề nhiều lần và càng về sau càng rõ hướng. Tự do là món quà của bàn tay này.";
+  m.sunLen=lenLabel(P.sun,"rõ nét dưới ngón áp út","mờ nhẹ");
+  m.sunText=(P.sun&&polyLen(P.sun)/Math.max(palmW,1)>0.6)
+    ?"thái dương rõ cho thấy duyên danh tiếng, được công nhận nhờ tài năng riêng; hợp làm thương hiệu cá nhân, nghệ thuật, truyền thông."
+    :"thái dương mờ cho thấy thành công đến âm thầm qua tích lũy hơn là hào quang; uy tín của bạn xây bằng kết quả thật.";
+  return m;
+}
+function palmDoneCount(){return PALM_STEPS.filter(s=>(state.palm.points[s.key]||[]).length>=s.need).length;}
+function renderPalm(){
+  const el=$("#body-chitay"); const palm=state.palm;
+  const step=PALM_STEPS[palm.step];
+  const pts=palm.points[step.key]||[];
+  const overlay=PALM_STEPS.map(s=>{
+    const pp=palm.points[s.key]||[];
+    if(!pp.length)return "";
+    const poly=pp.length>1?'<polyline points="'+pp.map(q=>q.x+","+q.y).join(" ")+'" fill="none" stroke="'+s.color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>':"";
+    const dots=pp.map((q,i)=>'<circle cx="'+q.x+'" cy="'+q.y+'" r="2.2" fill="'+s.color+'" stroke="#fff" stroke-width="0.7"/><text x="'+(q.x+2.6)+'" y="'+(q.y-2.2)+'" font-size="4.2" fill="'+s.color+'" font-weight="900">'+(i+1)+'</text>').join("");
+    return poly+dots;
+  }).join("");
+  const handSVG='<svg viewBox="0 0 100 125" style="display:block;width:100%;height:auto" role="img" aria-label="Hình mẫu bàn tay">'
+    +'<rect width="100" height="125" fill="#fdf6ec"/>'
+    +'<path d="M32 118 L34 74 Q28 70 24 58 Q20 46 24 40 Q28 35 33 42 L36 52 L36 24 Q36 16 41 16 Q46 16 46 24 L46 46 L48 18 Q48 10 53 10 Q58 10 58 18 L58 46 L60 22 Q60 14 65 14 Q70 14 70 22 L70 48 L73 34 Q75 27 79 29 Q83 31 81 40 L76 62 Q80 84 72 104 Q66 118 58 118 Z" fill="#ffd9b8" stroke="#12312e" stroke-width="2.2" stroke-linejoin="round"/>'
+    +'<path d="M38 58 Q50 50 66 56" fill="none" stroke="#c98a5a" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    +'<path d="M38 70 Q52 64 68 68" fill="none" stroke="#c98a5a" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    +'<path d="M40 54 Q34 76 44 96" fill="none" stroke="#c98a5a" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    +'<text x="50" y="122" text-anchor="middle" font-size="5" fill="#47635b" font-weight="700">Hình mẫu — hoặc tải ảnh tay của bạn</text></svg>';
+  const done=palmDoneCount();
+  let reading="";
+  if(done>=4){
+    const m=palmMetrics();
+    reading='<div class="summary-band mt"><h3>Tóm tắt bàn tay</h3><p>'+PALM_STEPS[0].read(m)+'</p></div>'
+      +PALM_STEPS.slice(1).filter(s=>(palm.points[s.key]||[]).length>=s.need)
+        .map(s=>'<details class="acc mt" open><summary><span>Đường '+s.label+'</span></summary><div class="acc-body"><p>'+s.read(m)+'</p></div></details>').join("")
+      +'<div class="conclusion mt"><h3>Tổng kết nối mạch</h3><p>Bàn tay là bản đồ của thói quen và khí chất, không phải bản án: đường chỉ tay thay đổi theo cách bạn sống. Hãy đọc nó như lời nhắc về điểm mạnh sẵn có và chỗ cần chăm sóc — '+m.frameText+'</p></div>'
+      +'<div class="btnrow"><button class="btn" id="palmPoster">Xuất poster chỉ tay (1080×1920)</button>'
+      +'<button class="btn ghost" data-copy="chitay">Sao chép kết quả</button></div>';
+    state.copy.chitay="CHỈ TAY — Góc nhỏ của NTK\n"+PALM_STEPS.filter(s=>(palm.points[s.key]||[]).length>=s.need).map(s=>"• "+s.label+": "+s.read(m)).join("\n");
+  }
+  el.innerHTML=
+  '<div class="card"><h3 class="block">Bước '+(palm.step+1)+'/6 · '+step.label+'</h3>'
+  +'<p>'+step.guide+'</p><p class="note">Đã chạm '+pts.length+"/"+step.need+' mốc cho bước này · hoàn thành '+done+'/6 nhóm. Chạm trực tiếp lên ảnh/hình mẫu để đặt mốc.</p>'
+  +'<div class="step-dots mt">'+PALM_STEPS.map((s,i)=>'<button data-palmstep="'+i+'" aria-pressed="'+(i===palm.step)+'" class="'+((palm.points[s.key]||[]).length>=s.need?"done":"")+'">'+(i+1)+". "+s.label+'</button>').join("")+'</div>'
+  +'<div class="palm-stage mt" id="palmStage">'
+  +(palm.img?'<img src="'+palm.img+'" alt="Ảnh bàn tay của bạn">':handSVG)
+  +'<svg class="overlay" viewBox="0 0 100 '+(palm.img?"100":"125")+'" preserveAspectRatio="none" aria-hidden="true">'+overlay+'</svg></div>'
+  +'<div class="btnrow"><label class="btn teal" style="min-height:48px">Tải ảnh bàn tay<input type="file" id="palmFile" accept="image/*" hidden></label>'
+  +(palm.img?'<button class="btn ghost" id="palmUseSample">Dùng hình mẫu</button>':"")
+  +'<button class="btn ghost" id="palmUndo">Hoàn tác mốc cuối</button>'
+  +'<button class="btn ghost" id="palmResetStep">Làm lại bước này</button>'
+  +(palm.step<5?'<button class="btn" id="palmNext">Bước tiếp theo</button>':"")
+  +'</div><p class="note">Ảnh chỉ xử lý trên thiết bị của bạn, không tải lên máy chủ. Mẹo: chụp lòng bàn tay mở phẳng, đủ sáng, nền trơn.</p></div>'
+  +reading;
+  const stage=$("#palmStage");
+  stage.addEventListener("click",ev=>{
+    const rect=stage.getBoundingClientRect();
+    const x=(ev.clientX-rect.left)/rect.width*100;
+    const y=(ev.clientY-rect.top)/rect.height*(palm.img?100:125);
+    const cur=palm.points[step.key]||(palm.points[step.key]=[]);
+    if(cur.length>=step.need){toast("Bước này đã đủ "+step.need+" mốc — bấm Bước tiếp theo hoặc Làm lại");return;}
+    cur.push({x:Math.round(x*10)/10,y:Math.round(y*10)/10});
+    if(cur.length>=step.need&&palm.step<5){renderPalm();bindActions();toast("Xong "+step.label+" — chuyển sang "+PALM_STEPS[palm.step+1].label);palm.step++;renderPalm();bindActions();return;}
+    renderPalm();bindActions();
+  });
+  $$("#body-chitay [data-palmstep]").forEach(b=>b.addEventListener("click",()=>{palm.step=+b.dataset.palmstep;renderPalm();bindActions();}));
+  $("#palmFile").addEventListener("change",ev=>{
+    const f=ev.target.files[0]; if(!f)return;
+    const reader=new FileReader();
+    reader.onload=()=>{palm.img=reader.result;palm.imgName=f.name;palm.points={};palm.step=0;renderPalm();bindActions();toast("Đã tải ảnh — bắt đầu chạm mốc khung tay");};
+    reader.readAsDataURL(f);
+  });
+  const useSample=$("#palmUseSample");
+  if(useSample)useSample.addEventListener("click",()=>{palm.img=null;palm.points={};palm.step=0;renderPalm();bindActions();});
+  $("#palmUndo").addEventListener("click",()=>{const cur=palm.points[step.key];if(cur&&cur.length)cur.pop();renderPalm();bindActions();});
+  $("#palmResetStep").addEventListener("click",()=>{palm.points[step.key]=[];renderPalm();bindActions();});
+  const next=$("#palmNext");
+  if(next)next.addEventListener("click",()=>{palm.step=Math.min(5,palm.step+1);renderPalm();bindActions();});
+  const poster=$("#palmPoster");
+  if(poster)poster.addEventListener("click",exportPalmPoster);
+}
+
+/* ================= công cụ ================= */
+const TOOLS=[
+ ["hai-bau-troi","☉☽","Hai bầu trời","So hai người qua số chủ đạo và cung hoàng đạo"],
+ ["ten-goi","Aa","Tên gọi","Tên thường gọi mang năng lượng gì"],
+ ["so-quanh-ban","#","Số quanh bạn","Số điện thoại, biển số, số nhà"],
+ ["bai-hoc-so","◐","Bài học số","Số thiếu và nợ nghiệp vụ"],
+ ["ngay-lanh","✦","Ngày lành","30 ngày tới, ngày nào hợp với bạn"],
+ ["lich-ngay","☀","Lịch ngày","Hôm nay: can chi, trăng, lá bài ngày"],
+ ["sao-nghich-hanh","♿","Sao nghịch hành","Hành tinh nào đang đi ngược"],
+ ["bon-phong-cach","◆","Bốn phong cách","Trắc nghiệm DISC rút gọn"],
+ ["muoi-sau-kieu","◎","Mười sáu kiểu","Trắc nghiệm tính cách 16 kiểu"]
+];
+const DISC_Q=[
+ ["Khi gặp vấn đề khó, bạn thường…",[["D","Quyết nhanh, làm trước tính sau"],["I","Rủ mọi người cùng bàn cho sôi nổi"],["S","Bình tĩnh tìm cách êm thấm cho cả nhóm"],["C","Phân tích dữ kiện kỹ rồi mới quyết"]]],
+ ["Trong cuộc họp, bạn hay là người…",[["D","Chốt mục tiêu và giao việc"],["I","Tạo không khí, kết nối mọi người"],["S","Lắng nghe và giữ hòa khí"],["C","Kiểm tra số liệu và quy trình"]]],
+ ["Điều làm bạn khó chịu nhất là…",[["D","Bị chậm trễ, vòng vo"],["I","Bị phớt lờ, không được ghi nhận"],["S","Thay đổi đột ngột, xung đột"],["C","Làm ẩu, thiếu chính xác"]]],
+ ["Bạn bè hay nhờ bạn vì bạn…",[["D","Dám đứng ra giải quyết"],["I","Vui vẻ, truyền năng lượng"],["S","Đáng tin, luôn có mặt"],["C","Cẩn thận, nhớ chi tiết"]]],
+ ["Khi bắt đầu dự án mới, bạn ưu tiên…",[["D","Kết quả và tốc độ"],["I","Ý tưởng mới và con người"],["S","Sự ổn định và đồng thuận"],["C","Kế hoạch và tiêu chuẩn"]]],
+ ["Phong cách nhắn tin của bạn…",[["D","Ngắn gọn, vào thẳng việc"],["I","Nhiều cảm xúc, hay đùa"],["S","Nhẹ nhàng, quan tâm"],["C","Rõ ràng, có cấu trúc"]]],
+ ["Khi bị phê bình, bạn…",[["D","Phản biện ngay nếu thấy sai"],["I","Hơi buồn nhưng nhanh quên"],["S","Im lặng suy nghĩ, tránh va chạm"],["C","Hỏi rõ căn cứ và kiểm chứng"]]],
+ ["Cuối tuần lý tưởng của bạn…",[["D","Chinh phục một thử thách mới"],["I","Tụ tập bạn bè, đi chơi"],["S","Ở nhà thư giãn cùng người thân"],["C","Hoàn thành một việc còn dang dở thật chỉn chu"]]]
+];
+const DISC_INFO={
+ D:{name:"D — Thủ lĩnh (Dominance)",text:"Quyết đoán, hướng kết quả, dám chịu trách nhiệm. Điểm mạnh là tốc độ và sự thẳng thắn; điểm cần rèn là kiên nhẫn lắng nghe và không át vía người khác."},
+ I:{name:"I — Truyền cảm hứng (Influence)",text:"Sôi nổi, lạc quan, giỏi kết nối và thuyết phục. Điểm mạnh là năng lượng lan tỏa; điểm cần rèn là kỷ luật theo đuổi chi tiết đến cùng."},
+ S:{name:"S — Bền bỉ (Steadiness)",text:"Điềm đạm, trung thành, giỏi giữ nhịp và hòa khí. Điểm mạnh là sự đáng tin; điểm cần rèn là dám nói không và chủ động trước thay đổi."},
+ C:{name:"C — Chuẩn xác (Conscientiousness)",text:"Cẩn thận, logic, trọng chất lượng. Điểm mạnh là độ chính xác; điểm cần rèn là đừng để hoàn hảo cản bước tiến độ."}
+};
+const MBTI_Q=[
+ ["Cuối tuần bạn nạp năng lượng bằng cách…",[["E","Gặp gỡ bạn bè, ra ngoài"],["I","Ở một mình hoặc nhóm rất nhỏ"]]],
+ ["Bạn tin vào…",[["S","Điều mắt thấy, kinh nghiệm thực tế"],["N","Trực giác và khả năng tương lai"]]],
+ ["Khi quyết định, bạn ưu tiên…",[["T","Logic và sự công bằng"],["F","Cảm xúc và sự hài hòa"]]],
+ ["Lịch trình của bạn thường…",[["J","Có kế hoạch rõ ràng từ trước"],["P","Linh hoạt, tùy hứng theo ngày"]]],
+ ["Trong nhóm, bạn hay…",[["E","Nói trước, nghĩ trong lúc nói"],["I","Nghĩ kỹ rồi mới nói"]]],
+ ["Bạn thích học qua…",[["S","Ví dụ cụ thể, làm thử ngay"],["N","Lý thuyết, mô hình, ý tưởng lớn"]]],
+ ["Khi bạn bè buồn, bạn thường…",[["T","Giúp phân tích và tìm cách giải quyết"],["F","Lắng nghe, an ủi trước đã"]]],
+ ["Không gian làm việc của bạn…",[["J","Gọn gàng, mọi thứ có chỗ của nó"],["P","Hơi bừa nhưng bạn biết đồ ở đâu"]]],
+ ["Bạn thấy mình giống…",[["E","Người mở lời bắt chuyện"],["I","Người quan sát thầm lặng"]]],
+ ["Câu chuyện hay với bạn là…",[["S","Chuyện thật, chi tiết rõ ràng"],["N","Chuyện giả tưởng, nhiều tầng ý nghĩa"]]],
+ ["Điều quan trọng hơn trong công việc…",[["T","Đúng và hiệu quả"],["F","Ý nghĩa và con người"]]],
+ ["Trước chuyến đi, bạn…",[["J","Lên lịch trình chi tiết"],["P","Chỉ chốt vài điểm chính rồi tùy cơ"]]]
+];
+const MBTI_INFO={
+ INTJ:"Nhà chiến lược: độc lập, tầm nhìn xa, hệ thống hóa mọi thứ.",INTP:"Nhà tư duy: tò mò, logic, yêu ý tưởng hơn nghi thức.",
+ ENTJ:"Nhà chỉ huy: quyết đoán, tổ chức giỏi, sinh ra để dẫn dắt.",ENTP:"Nhà tranh biện: nhanh trí, thích thử thách quan điểm cũ.",
+ INFJ:"Người cố vấn: sâu sắc, lý tưởng, lặng lẽ thay đổi thế giới.",INFP:"Người mơ mộng: giàu cảm xúc, trung thành với giá trị riêng.",
+ ENFJ:"Người truyền lửa: ấm áp, giỏi nâng đỡ và truyền cảm hứng.",ENFP:"Người khám phá: nhiệt huyết, sáng tạo, yêu khả năng mới.",
+ ISTJ:"Người trách nhiệm: đáng tin, kỷ luật, giữ lời đến cùng.",ISFJ:"Người bảo vệ: tận tụy, chu đáo, thầm lặng chăm sóc mọi người.",
+ ESTJ:"Nhà điều hành: thực tế, tổ chức tốt, trọng trật tự.",ESFJ:"Người kết nối: thân thiện, chu đáo, giữ hòa khí cộng đồng.",
+ ISTP:"Thợ lành nghề: bình tĩnh, khéo tay, giỏi xử lý sự cố.",ISFP:"Nghệ sĩ tự do: nhạy cảm, yêu cái đẹp và trải nghiệm.",
+ ESTP:"Người hành động: liều lĩnh, linh hoạt, sống trọn hiện tại.",ESFP:"Người trình diễn: vui vẻ, hào phóng, trung tâm của bữa tiệc."
+};
+function renderTools(){
+  const el=$("#body-congcu");
+  el.innerHTML='<div class="tool-grid">'+TOOLS.map(([id,g,t,d])=>
+    '<button class="tool-btn" data-tool="'+id+'" aria-pressed="'+(state.tool===id)+'"><div class="g" aria-hidden="true">'+g+'</div><div class="t">'+t+'</div><div class="d">'+d+'</div></button>').join("")
+    +'</div><div id="toolBody" class="mt"></div>';
+  $$("#body-congcu [data-tool]").forEach(b=>b.addEventListener("click",()=>{state.tool=b.dataset.tool;renderTools();bindActions();}));
+  renderToolBody();
+}
+function compatScore(a,b){
+  const diff=Math.abs(reduceNum(a,false)-reduceNum(b,false));
+  if(a===b)return {score:92,text:"Cùng một tần số: hiểu nhau nhanh, nhưng cũng dễ mắc chung một điểm mù."};
+  if([1,3,5,9].includes(reduceNum(a,false))&&[1,3,5,9].includes(reduceNum(b,false)))return {score:85,text:"Nhóm năng lượng hướng ngoại gặp nhau: nhiều lửa, nhiều ý tưởng, cần học cách nhường sân khấu cho nhau."};
+  if([2,4,6,8].includes(reduceNum(a,false))&&[2,4,6,8].includes(reduceNum(b,false)))return {score:84,text:"Nhóm xây dựng gặp nhau: ổn định, thực tế, cùng nhau làm nên chuyện dài hạn."};
+  if(diff===1||diff===8)return {score:78,text:"Hai số kề nhau bổ trợ nhau tốt: một người kéo, một người giữ nhịp."};
+  return {score:70,text:"Khác biệt rõ rệt: chính sự khác nhau này là bài học và sức hút của hai người, miễn là tôn trọng nhịp của nhau."};
+}
+function renderToolBody(){
+  const el=$("#toolBody"); const p=state.profile; const tool=state.tool;
+  if(tool==="hai-bau-troi"){
+    el.innerHTML='<div class="card"><h3 class="block">Hai bầu trời — so hai người</h3>'
+    +'<p class="note">Người thứ nhất lấy từ hồ sơ của bạn'+(p?(" ("+esc(p.name)+")"):" — hãy lưu hồ sơ trước")+'. Nhập người thứ hai:</p>'
+    +'<div class="form-grid mt"><label class="f"><span>Họ tên người thứ hai</span><input type="text" id="toolName2" placeholder="Họ tên đầy đủ"></label>'
+    +'<label class="f"><span>Ngày sinh người thứ hai</span><input type="date" id="toolDob2"></label></div>'
+    +'<div class="btnrow"><button class="btn" id="toolCompare">So hai bầu trời</button></div><div id="toolOut" class="mt"></div></div>';
+    $("#toolCompare").addEventListener("click",()=>{
+      const name2=$("#toolName2").value.trim(),dob2=$("#toolDob2").value;
+      if(!p){toast("Hãy lưu hồ sơ của bạn trước nhé");return;}
+      if(!name2||!dob2){toast("Nhập đủ tên và ngày sinh người thứ hai");return;}
+      const [y,m,d]=dob2.split("-").map(Number);
+      const n1=numerology(p.name,p.dob),n2=numerology(name2,{y,m,d});
+      const sun1=astroChart(p).points[0];
+      const sun2=astroChart({dob:{y,m,d},tob:{h:12,min:0},lat:p.lat,lon:p.lon}).points[0];
+      const compat=compatScore(n1.lifePath,n2.lifePath);
+      const elCompat=SIGNS[sun1.sign].element===SIGNS[sun2.sign].element?"Cùng nguyên tố "+SIGNS[sun1.sign].element+": dễ đồng cảm và cùng nhịp sống."
+        :( (["Lửa","Khí"].includes(SIGNS[sun1.sign].element)&&["Lửa","Khí"].includes(SIGNS[sun2.sign].element))||(["Đất","Nước"].includes(SIGNS[sun1.sign].element)&&["Đất","Nước"].includes(SIGNS[sun2.sign].element))
+          ?"Nguyên tố hỗ trợ nhau ("+SIGNS[sun1.sign].element+" – "+SIGNS[sun2.sign].element+"): một người thổi lửa, một người giữ ấm."
+          :"Nguyên tố khác biệt ("+SIGNS[sun1.sign].element+" – "+SIGNS[sun2.sign].element+"): cần học ngôn ngữ của nhau, nhưng bù trừ rất tốt khi hiểu nhau.");
+      $("#toolOut").innerHTML='<div class="summary-band"><h3>Độ hòa hợp tham khảo: '+compat.score+'/100</h3><p>'+compat.text+'</p><p>'+elCompat+'</p></div>'
+        +'<div class="grid c2 mt"><div class="card"><h3 class="block">'+esc(p.name)+'</h3><p>Chủ đạo <b>'+n1.lifePath+'</b> · '+NUM_MEANING[n1.lifePath].name+'<br>Mặt Trời '+SIGNS[sun1.sign].vi+' · Linh hồn '+n1.soul+' · Sứ mệnh '+n1.destiny+'</p></div>'
+        +'<div class="card"><h3 class="block">'+esc(name2)+'</h3><p>Chủ đạo <b>'+n2.lifePath+'</b> · '+NUM_MEANING[n2.lifePath].name+'<br>Mặt Trời '+SIGNS[sun2.sign].vi+' · Linh hồn '+n2.soul+' · Sứ mệnh '+n2.destiny+'</p></div></div>'
+        +'<p class="note mt">Điểm số chỉ để tham khảo vui; hòa hợp thật đến từ cách hai người đối xử với nhau mỗi ngày.</p>';
+    });
+  }
+  else if(tool==="ten-goi"){
+    el.innerHTML='<div class="card"><h3 class="block">Tên gọi — năng lượng của cái tên bạn dùng mỗi ngày</h3>'
+    +'<p class="note">Tên khai sinh là nền móng, tên thường gọi (biệt danh, tên thương hiệu) là lớp áo năng lượng bạn khoác hằng ngày.</p>'
+    +'<div class="form-grid mt"><label class="f full"><span>Tên thường gọi / biệt danh / thương hiệu</span><input type="text" id="toolNick" placeholder="Ví dụ: A Kòi, Góc nhỏ của NTK"></label></div>'
+    +'<div class="btnrow"><button class="btn" id="toolNickBtn">Xem năng lượng tên gọi</button></div><div id="toolOut" class="mt"></div></div>';
+    $("#toolNickBtn").addEventListener("click",()=>{
+      const nick=$("#toolNick").value.trim(); if(!nick){toast("Nhập tên gọi trước nhé");return;}
+      const nn=nameNumbers(nick);
+      if(nn.destiny==null){toast("Tên cần có ít nhất một chữ cái");return;}
+      const m=NUM_MEANING[nn.destiny];
+      $("#toolOut").innerHTML='<div class="summary-band"><h3>“'+esc(nick)+'” mang số '+nn.destiny+' · '+m.name+'</h3><p>'+m.sum+'</p>'
+        +'<p>Linh hồn của tên (nguyên âm): '+(nn.soul||"—")+' · Nhân cách của tên (phụ âm): '+(nn.personality||"—")+'. Tổng quy đổi '+nn.destinyRaw+' → '+nn.destiny+'.</p>'
+        +(p?'<p>So với Sứ mệnh khai sinh '+numerology(p.name,p.dob).destiny+' của bạn: tên gọi này '+(nn.destiny===numerology(p.name,p.dob).destiny?"cộng hưởng cùng tần số, càng dùng càng thuận.":"bổ sung một màu năng lượng khác — như thêm một nhạc cụ vào bản phối của bạn.")+'</p>':"")
+        +'</div><div class="letter-map mt">'+nn.letters.map(l=>'<span>'+(l.vowel?"<b>"+l.c+"</b>":l.c)+' · '+l.v+'</span>').join("")+'</div>';
+    });
+  }
+  else if(tool==="so-quanh-ban"){
+    el.innerHTML='<div class="card"><h3 class="block">Số quanh bạn</h3>'
+    +'<p class="note">Nhập số điện thoại, biển số xe, số nhà, số tài khoản… Góc nhỏ rút gọn và đọc năng lượng của nó.</p>'
+    +'<div class="form-grid mt"><label class="f full"><span>Dãy số</span><input type="text" id="toolDigits" inputmode="numeric" placeholder="Ví dụ: 0905 123 456"></label></div>'
+    +'<div class="btnrow"><button class="btn" id="toolDigitsBtn">Đọc dãy số</button></div><div id="toolOut" class="mt"></div></div>';
+    $("#toolDigitsBtn").addEventListener("click",()=>{
+      const raw=$("#toolDigits").value.replace(/\D/g,"");
+      if(!raw){toast("Nhập dãy số trước nhé");return;}
+      const sum=digitSumStr(raw), reduced=reduceNum(sum,true), m=NUM_MEANING[reduced];
+      const counts={};raw.split("").forEach(c=>counts[c]=(counts[c]||0)+1);
+      const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+      const last2=raw.slice(-2);
+      $("#toolOut").innerHTML='<div class="summary-band"><h3>Dãy số rút gọn về '+reduced+' · '+m.name+'</h3><p>'+m.sum+'</p>'
+        +'<p>Tổng các chữ số = '+sum+'. Chữ số xuất hiện nhiều nhất: <b>'+top[0]+'</b> ('+top[1]+' lần)'+(+top[0]>=1?" — năng lượng số "+top[0]+" ("+(NUM_MEANING[+top[0]]||{}).name+") lặp lại quanh bạn.":".")
+        +' Hai số cuối <b>'+last2+'</b> là “đuôi” năng lượng bạn nghe/nhìn thấy mỗi ngày.</p></div>';
+    });
+  }
+  else if(tool==="bai-hoc-so"){
+    if(!p){el.innerHTML='<div class="card">'+needProfileHTML("bài học số của bạn")+'</div>';return;}
+    const n=numerology(p.name,p.dob);
+    el.innerHTML='<div class="card"><h3 class="block">Bài học số của '+esc(p.name)+'</h3>'
+    +(n.missing.length?n.missing.map(k=>'<details class="acc"><summary><span>Thiếu số '+k+' trong ngày sinh</span><span class="chip p">Bài học</span></summary><div class="acc-body"><p>Số '+k+' ('+NUM_MEANING[k].name+') không xuất hiện trong ngày sinh của bạn: '+NUM_MEANING[k].weak+' Cách bồi đắp: '+NUM_MEANING[k].tip+'</p></div></details>').join("")
+      :'<p>Biểu đồ ngày sinh của bạn có đủ 1–9, hiếm gặp: bài học nằm ở cách cân bằng các năng lượng thay vì thiếu hụt.</p>')
+    +(n.karmic.length?'<p class="mt"><b>Nợ nghiệp vụ '+n.karmic.join(", ")+':</b> '+n.karmic.map(k=>({13:"13 — học kỷ luật và lao động bền bỉ, tránh đường tắt",14:"14 — học tự do có trách nhiệm, tránh buông thả",16:"16 — học khiêm tốn, buông cái tôi khi tháp đổ",19:"19 — học độc lập mà không cô lập, nhận giúp đỡ khi cần"})[k]).join("; ")+'.</p>'
+      :'<p class="mt">Không có nợ nghiệp vụ (13/14/16/19) trong các con số chính của bạn.</p>')
+    +'<p class="note">“Thiếu” không phải “kém”: đó là chương trình học tự chọn của đời này, càng học sớm càng nhẹ.</p></div>';
+  }
+  else if(tool==="ngay-lanh"){
+    if(!p){el.innerHTML='<div class="card">'+needProfileHTML("ngày lành của bạn")+'</div>';return;}
+    const today=new Date(); today.setHours(0,0,0,0);
+    const days=[];
+    for(let i=0;i<30;i++){const d=new Date(today.getTime()+i*86400000);days.push({date:d,pd:personalDayFor(p.dob,d)});}
+    const goodFor={1:"khởi đầu, ký kết, ra mắt",2:"hợp tác, hẹn hò, hòa giải",3:"sáng tạo, giao tiếp, quảng bá",4:"làm việc nền tảng, giấy tờ, sức khỏe",5:"di chuyển, thử cái mới, đàm phán",6:"gia đình, nhà cửa, chăm sóc người thân",7:"học tập, thiền định, nghiên cứu",8:"tài chính, đàm phán lớn, nhận trách nhiệm",9:"tổng kết, buông bỏ, làm việc thiện"};
+    const best=days.filter(d=>[1,3,8,9].includes(d.pd)).slice(0,8);
+    el.innerHTML='<div class="card"><h3 class="block">Ngày lành 30 ngày tới cho '+esc(p.name)+'</h3>'
+    +'<p class="note">Dựa trên ngày cá nhân của bạn. Ngày “lành” là ngày năng lượng khớp với việc, không phải ngày mọi thứ tự tốt.</p>'
+    +'<div class="tbl-wrap mt"><table class="tbl"><tr><th>Ngày</th><th>Ngày cá nhân</th><th>Hợp việc</th></tr>'
+    +days.map(d=>'<tr'+([1,3,8].includes(d.pd)?' style="background:#eafff3;font-weight:700"':"")+'><td>'+fmtDateVN(d.date)+'</td><td>'+d.pd+'</td><td>'+goodFor[d.pd]+'</td></tr>').join("")
+    +'</table></div><p class="mt"><b>Ngày nổi bật sắp tới:</b> '+best.map(d=>fmtDateVN(d.date)+" (số "+d.pd+")").join(" · ")+'.</p></div>';
+  }
+  else if(tool==="lich-ngay"){
+    const now=new Date();
+    const lunar=solarToLunar(now.getDate(),now.getMonth()+1,now.getFullYear(),7);
+    const yc=canChiYear(lunar.y), dc=canChiDay(lunar.jd);
+    const phase=moonPhase(now);
+    const seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+    const card=DECK[seed%78];
+    const pd=p?personalDayFor(p.dob,now):null;
+    el.innerHTML='<div class="card"><h3 class="block">Lịch ngày '+fmtDateVN(now)+'</h3>'
+    +'<div class="chiprow"><span class="chip y">Âm lịch '+lunar.d+"/"+lunar.m+"/"+lunar.y+'</span><span class="chip m">Năm '+CAN[yc.can]+" "+CHI[yc.chi]+'</span><span class="chip b">Ngày '+CAN[dc.can]+" "+CHI[dc.chi]+'</span>'
+    +(pd?'<span class="chip p">Ngày cá nhân '+pd+'</span>':"")+'</div>'
+    +'<p class="mt"><b>'+phase.name+'</b> · tuổi trăng '+phase.age.toFixed(1)+' ngày · độ sáng '+(phase.illum*100).toFixed(0)+'%.</p>'
+    +(pd?'<p>'+PERSONAL_YEAR[pd]+'</p>':"")
+    +'<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center" class="mt">'
+    +tarotCardHTML({card,rev:false},"Lá bài của ngày")
+    +'<div style="flex:1;min-width:220px"><p><b>'+esc(card.vi)+'</b> — '+esc(card.kw)+'.</p><p>'+card.up+'</p></div></div></div>';
+  }
+  else if(tool==="sao-nghich-hanh"){
+    const list=retrogradeNow();
+    const periods=mercuryRetroPeriods(new Date().getFullYear());
+    el.innerHTML='<div class="card"><h3 class="block">Sao nghịch hành hôm nay ('+fmtDateVN(new Date())+')</h3>'
+    +'<div class="tbl-wrap"><table class="tbl"><tr><th>Hành tinh</th><th>Đang ở</th><th>Trạng thái</th></tr>'
+    +list.map(x=>'<tr><td><b>'+x.glyph+" "+x.vi+'</b></td><td>'+SIGNS[x.sign].vi+'</td><td>'+(x.retro?'<span class="chip p">Nghịch hành</span>':'<span class="chip m">Thuận hành</span>')+'</td></tr>').join("")
+    +'</table></div>'
+    +'<p class="mt"><b>Sao Thủy nghịch hành năm '+new Date().getFullYear()+':</b> '
+    +(periods.length?periods.map(pp=>fmtDateVN(pp.from)+" – "+fmtDateVN(pp.to)).join(" · "):"không có đợt nào trọn trong năm")+'.</p>'
+    +'<p class="note">Nghịch hành là hiện tượng nhìn từ Trái Đất hành tinh dường như đi ngược. Dân gian chiêm tinh khuyên: rà soát giấy tờ, sao lưu dữ liệu, tránh ký kết vội trong đợt Sao Thủy nghịch hành — và cũng là thời gian tốt để làm lại, sửa chữa, nối lại liên lạc cũ.</p></div>';
+  }
+  else if(tool==="bon-phong-cach"||tool==="muoi-sau-kieu"){
+    const isDisc=tool==="bon-phong-cach";
+    const questions=isDisc?DISC_Q:MBTI_Q;
+    const answers=state.quiz[tool]||(state.quiz[tool]={});
+    const answered=Object.keys(answers).length;
+    let result="";
+    if(answered===questions.length){
+      if(isDisc){
+        const count={D:0,I:0,S:0,C:0};Object.values(answers).forEach(v=>count[v]++);
+        const sorted=Object.entries(count).sort((a,b)=>b[1]-a[1]);
+        result='<div class="summary-band mt"><h3>Phong cách nổi trội: '+DISC_INFO[sorted[0][0]].name+'</h3><p>'+DISC_INFO[sorted[0][0]].text+'</p>'
+          +'<p>'+sorted.map(([k,v])=>k+": "+v+"/"+questions.length).join(" · ")+(sorted[1][1]>=2?(" — phong cách phụ "+DISC_INFO[sorted[1][0]].name.split(" — ")[0]+" bổ trợ thêm màu sắc cho bạn."):"")+'</p></div>';
+      }else{
+        const pick=(a,b)=>{let ca=0,cb=0;Object.values(answers).forEach(v=>{if(v===a)ca++;if(v===b)cb++;});return ca>=cb?a:b;};
+        const type=pick("E","I")+pick("S","N")+pick("T","F")+pick("J","P");
+        result='<div class="summary-band mt"><h3>Kiểu tính cách của bạn: '+type+'</h3><p>'+MBTI_INFO[type]+'</p><p class="note">Trắc nghiệm rút gọn 12 câu để tham khảo; kiểu tính cách thật cần bài đánh giá đầy đủ và tự quan sát lâu dài.</p></div>';
+      }
+    }
+    el.innerHTML='<div class="card"><h3 class="block">'+(isDisc?"Bốn phong cách (DISC rút gọn)":"Mười sáu kiểu tính cách")+'</h3>'
+    +'<p class="note">Chọn đáp án giống bạn nhất. Đã trả lời '+answered+"/"+questions.length+' câu.</p><div class="mt">'
+    +questions.map((q,qi)=>'<div class="quiz-q"><p>'+(qi+1)+". "+q[0]+'</p><div class="quiz-opts">'
+      +q[1].map(([v,label])=>'<button data-quiz="'+qi+'" data-val="'+v+'" aria-pressed="'+(answers[qi]===v)+'">'+label+'</button>').join("")
+      +'</div></div>').join("")
+    +'</div>'+result
+    +'<div class="btnrow"><button class="btn ghost" id="quizReset">Làm lại từ đầu</button></div></div>';
+    $$("#toolBody [data-quiz]").forEach(b=>b.addEventListener("click",()=>{
+      answers[b.dataset.quiz]=b.dataset.val;renderToolBody();
+    }));
+    $("#quizReset").addEventListener("click",()=>{state.quiz[tool]={};renderToolBody();});
+  }
+}
+
+/* ================= cho con ================= */
+function renderChild(){
+  const el=$("#body-chocon");
+  const c=state.child;
+  let result="";
+  if(c){
+    const n=numerology(c.name,c.dob);
+    const lp=NUM_MEANING[n.lifePath];
+    const fakeProfile={name:c.name,dob:c.dob,tob:c.tob,gender:c.gender,lat:12.24507,lon:109.19432,placeName:"Nha Trang"};
+    const ac=astroChart(fakeProfile);
+    const sun=ac.points[0],moon=ac.points[1],ascP=ac.points[2];
+    const tv=tuviChart(fakeProfile);
+    const menhMain=tv.palaces[0].main.join(", ")||"vô chính diệu";
+    result='<div class="summary-band mt"><h3>Bé '+esc(c.name)+' · Chủ đạo '+n.lifePath+' — '+lp.name+'</h3><p>'+lp.sum+'</p>'
+      +'<div class="chiprow"><span class="chip y">Mặt Trời '+SIGNS[sun.sign].vi+'</span><span class="chip m">Mặt Trăng '+SIGNS[moon.sign].vi+'</span><span class="chip b">Cung Mọc '+SIGNS[ascP.sign].vi+'</span><span class="chip p">Mệnh tử vi '+menhMain+'</span></div></div>'
+      +'<div class="grid c2 mt"><div class="card"><h3 class="block">Bé cần gì để lớn lên khỏe mạnh</h3>'
+      +'<p><b>Trái tim (Mặt Trăng '+SIGNS[moon.sign].vi+'):</b> bé cảm thấy an toàn khi được '+SIGNS[moon.sign].trait+'. Hãy cho bé cảm giác được thấu hiểu trước khi dạy bảo.</p>'
+      +'<p><b>Phong thái (Cung Mọc '+SIGNS[ascP.sign].vi+'):</b> bé bước vào môi trường mới với vẻ '+SIGNS[ascP.sign].trait+'. Đừng ép bé phải giống bạn nhỏ khác.</p>'
+      +'<p><b>Điểm mạnh sẵn có:</b> '+lp.strong+'</p></div>'
+      +'<div class="card"><h3 class="block">Cha mẹ đồng hành thế nào</h3>'
+      +'<p><b>Chỗ bé dễ vấp:</b> '+lp.weak+'</p>'
+      +'<p><b>Gợi ý:</b> '+lp.tip+'</p>'
+      +'<p><b>Hướng phát triển:</b> '+lp.job+' — đây là gợi ý môi trường, không phải định hướng ép buộc.</p></div></div>'
+      +'<div class="card mt"><h3 class="block">Góc nhìn tử vi</h3><p>Bé sinh năm '+CAN[tv.yc.can]+" "+CHI[tv.yc.chi]+', bản mệnh '+tv.banMenh+', '+tv.cucName+', cung Mệnh tại '+CHI[tv.menh]+' có '+menhMain+', Thân cư '+tv.thanCu+'. '
+      +palaceReading(tv,tv.palaces[0])+'</p><p class="note">Lá số của trẻ nhỏ nên đọc nhẹ nhàng như bản đồ khí chất; môi trường yêu thương của gia đình quan trọng hơn mọi sao.</p></div>'
+      +'<div class="conclusion mt"><h3>Tổng kết cho cha mẹ</h3><p>Bé '+esc(c.name.split(" ").slice(-1)[0])+' đến với đời bằng năng lượng '+lp.name.toLowerCase()+' và trái tim '+SIGNS[moon.sign].vi+'. Việc của cha mẹ không phải uốn bé thành một khuôn, mà tạo đất tốt để hạt giống sẵn có nảy mầm: an toàn về cảm xúc, rõ ràng về giới hạn, và nhiều cơ hội được thử.</p></div>'
+      +actionRow("chocon",false);
+    state.copy.chocon="CHO CON — Bé "+c.name+"\nChủ đạo "+n.lifePath+" ("+lp.name+"): "+lp.sum+"\nMặt Trời "+SIGNS[sun.sign].vi+" · Mặt Trăng "+SIGNS[moon.sign].vi+" · Cung Mọc "+SIGNS[ascP.sign].vi+"\nMệnh tử vi: "+menhMain+" · "+tv.cucName+"\n— Góc nhỏ của NTK";
+  }
+  el.innerHTML='<div class="card"><h3 class="block">Thông tin của bé</h3>'
+  +'<form id="childForm"><div class="form-grid">'
+  +'<label class="f full"><span>Họ tên khai sinh của bé</span><input type="text" id="chName" placeholder="Họ tên đầy đủ của bé" value="'+esc(c?c.name:"")+'"></label>'
+  +'<label class="f"><span>Ngày sinh dương lịch</span><input type="date" id="chDob" value="'+(c?c.dob.y+"-"+pad2(c.dob.m)+"-"+pad2(c.dob.d):"")+'"></label>'
+  +'<label class="f"><span>Giờ sinh</span><input type="time" id="chTob" value="'+(c&&c.tob?pad2(c.tob.h)+":"+pad2(c.tob.min):"")+'"></label>'
+  +'<label class="f"><span>Giới tính</span><select id="chGender"><option value="nam"'+(c&&c.gender==="nam"?" selected":"")+'>Bé trai</option><option value="nu"'+(c&&c.gender==="nu"?" selected":"")+'>Bé gái</option></select></label>'
+  +'</div><div class="btnrow"><button type="submit" class="btn">Xem luận giải cho bé</button></div></form></div>'
+  +result;
+  $("#childForm").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const name=$("#chName").value.trim(),dobVal=$("#chDob").value;
+    if(!name||!dobVal){toast("Nhập đủ tên và ngày sinh của bé nhé");return;}
+    const [y,m,d]=dobVal.split("-").map(Number);
+    const tobVal=$("#chTob").value; const tob=tobVal?{h:+tobVal.split(":")[0],min:+tobVal.split(":")[1]}:null;
+    state.child={name,dob:{y,m,d},tob,gender:$("#chGender").value};
+    renderChild();bindActions();
+  });
+}
+
+/* ================= xuất ảnh story 1080×1920 ================= */
+function storyCanvas(){
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1920;
+  const ctx=cv.getContext("2d");
+  const grad=ctx.createLinearGradient(0,0,0,1920);
+  grad.addColorStop(0,"#0e4f4f");grad.addColorStop(0.55,"#176b66");grad.addColorStop(1,"#2f7f7f");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+  /* sao */
+  ctx.fillStyle="#ffd23f";
+  let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  for(let i=0;i<90;i++){const x=rnd()*1080,y=rnd()*1920,r=rnd()*3+1;
+    ctx.globalAlpha=0.35+rnd()*0.65;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;
+  /* khung */
+  ctx.strokeStyle="#ffd23f";ctx.lineWidth=6;
+  roundRect(ctx,36,36,1008,1848,44);ctx.stroke();
+  return {cv,ctx};
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+  const words=String(text).split(/\s+/);let line="",lines=0;
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,y);y+=lineHeight;lines++;line=w;
+      if(maxLines&&lines>=maxLines)return y;
+    }else line=test;
+  }
+  if(line){ctx.fillText(line,x,y);y+=lineHeight;}
+  return y;
+}
+function storyHeader(ctx,kicker,title){
+  ctx.textAlign="center";
+  ctx.fillStyle="#ffd23f";ctx.font="800 40px 'Be Vietnam Pro',sans-serif";
+  ctx.fillText("✦ "+kicker+" ✦",540,150);
+  ctx.fillStyle="#ffffff";ctx.font="900 74px 'Be Vietnam Pro',sans-serif";
+  return wrapText(ctx,title,540,250,920,88,3);
+}
+function storyFooter(ctx){
+  ctx.textAlign="center";ctx.fillStyle="#bfe8dc";ctx.font="700 38px 'Be Vietnam Pro',sans-serif";
+  ctx.fillText("Góc nhỏ của NTK · Huyền học Góc nhỏ",540,1790);
+  ctx.font="500 30px 'Be Vietnam Pro',sans-serif";ctx.fillStyle="rgba(191,232,220,.8)";
+  ctx.fillText("Nội dung để tham khảo và chiêm nghiệm",540,1842);
+}
+function downloadCanvas(cv,filename){
+  const a=document.createElement("a");
+  a.download=filename;a.href=cv.toDataURL("image/png");
+  document.body.appendChild(a);a.click();a.remove();
+  toast("Đã xuất ảnh story 1080×1920");
+}
+function exportStory(section){
+  const p=state.profile;
+  if(section==="so"){
+    if(!p||!state.num){toast("Lưu hồ sơ trước nhé");return;}
+    const n=state.num,lp=NUM_MEANING[n.lifePath];
+    const {cv,ctx}=storyCanvas();
+    let y=storyHeader(ctx,"THẦN SỐ HỌC",p.name);
+    ctx.fillStyle="#ffd23f";roundRect(ctx,390,y+30,300,300,48);ctx.fill();
+    ctx.strokeStyle="#12312e";ctx.lineWidth=6;roundRect(ctx,390,y+30,300,300,48);ctx.stroke();
+    ctx.fillStyle="#12312e";ctx.font="900 190px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+    ctx.fillText(String(n.lifePath),540,y+245);
+    ctx.fillStyle="#ffffff";ctx.font="900 58px 'Be Vietnam Pro',sans-serif";
+    y=wrapText(ctx,"Chủ đạo "+n.lifePath+" · "+lp.name,540,y+430,920,70,2);
+    ctx.font="500 42px 'Be Vietnam Pro',sans-serif";ctx.fillStyle="#eafff3";
+    y=wrapText(ctx,lp.sum,540,y+36,880,58,5);
+    ctx.font="800 44px 'Be Vietnam Pro',sans-serif";ctx.fillStyle="#ffd23f";
+    wrapText(ctx,"Linh hồn "+n.soul+" · Sứ mệnh "+n.destiny+" · Năm cá nhân "+n.personalYear,540,Math.min(y+70,1620),920,58,2);
+    storyFooter(ctx);downloadCanvas(cv,"than-so-hoc-story.png");
+  }
+  else if(section==="tarot"){
+    const t=state.tarot;
+    if(!t.drawn.length||t.drawn.length<t.size){toast("Rút đủ lá bài trước nhé");return;}
+    const {cv,ctx}=storyCanvas();
+    let y=storyHeader(ctx,"TAROT",SPREADS[t.size].label.split("·")[1].trim());
+    if(t.question){ctx.font="italic 500 40px 'Be Vietnam Pro',sans-serif";ctx.fillStyle="#bfe8dc";
+      y=wrapText(ctx,"“"+t.question+"”",540,y+16,880,54,2);}
+    const n=t.drawn.length;
+    const cardW=n<=3?280:n<=5?176:150, cardH=cardW*1.6, gap=24;
+    const totalW=n*cardW+(n-1)*gap;
+    let x=(1080-totalW)/2; const top=Math.max(y+50,560);
+    t.drawn.forEach((d,i)=>{
+      ctx.save();
+      ctx.translate(x+cardW/2,top+cardH/2);
+      if(d.rev)ctx.rotate(Math.PI);
+      ctx.fillStyle=d.card.color;roundRect(ctx,-cardW/2,-cardH/2,cardW,cardH,26);ctx.fill();
+      ctx.strokeStyle="#12312e";ctx.lineWidth=5;roundRect(ctx,-cardW/2,-cardH/2,cardW,cardH,26);ctx.stroke();
+      ctx.fillStyle="#12312e";ctx.textAlign="center";
+      ctx.font="900 "+Math.round(cardW*0.42)+"px 'Be Vietnam Pro',sans-serif";
+      ctx.fillText(d.card.glyph,0,cardW*0.08);
+      ctx.font="800 "+Math.round(Math.max(cardW*0.11,20))+"px 'Be Vietnam Pro',sans-serif";
+      wrapText(ctx,d.card.vi,0,cardH/2-cardW*0.22,cardW-24,Math.max(cardW*0.14,26),3);
+      ctx.restore();
+      ctx.fillStyle="#ffffff";ctx.font="700 32px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+      wrapText(ctx,SPREADS[t.size].pos[i],x+cardW/2,top+cardH+52,cardW+30,40,3);
+      x+=cardW+gap;
+    });
+    ctx.font="500 40px 'Be Vietnam Pro',sans-serif";ctx.fillStyle="#eafff3";
+    const last=t.drawn[t.drawn.length-1];
+    wrapText(ctx,"Hướng gió sắp tới: "+last.card.vi+(last.rev?" (ngược)":"")+" — "+last.card.kw+".",540,top+cardH+220,880,56,4);
+    storyFooter(ctx);downloadCanvas(cv,"tarot-story.png");
+  }
+  else if(section==="chiemtinh"){
+    if(!p||!state.astro){toast("Lưu hồ sơ trước nhé");return;}
+    const ac=state.astro;
+    const {cv,ctx}=storyCanvas();
+    let y=storyHeader(ctx,"BẢN ĐỒ SAO",p.name);
+    const cx=540,cy=Math.max(y+430,940),R=400;
+    const pt=(lon,r)=>{const phi=(180+(lon-ac.asc))*D2R;return [cx+r*Math.cos(phi),cy-r*Math.sin(phi)];};
+    ctx.fillStyle="#0b3533";ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#ffd23f";ctx.lineWidth=5;ctx.stroke();
+    const elementColor={"Lửa":"#ffd9b3","Đất":"#d8f3dc","Khí":"#fff3c4","Nước":"#bfe3ff"};
+    for(let i=0;i<12;i++){
+      const [x0,y0]=pt(i*30,R),[x1,y1]=pt(i*30+30,R),[x2,y2]=pt(i*30+30,R-74),[x3,y3]=pt(i*30,R-74);
+      ctx.fillStyle=elementColor[SIGNS[i].element];
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.arc(cx,cy,R,Math.atan2(y0-cy,x0-cx),Math.atan2(y1-cy,x1-cx),true);
+      ctx.lineTo(x2,y2);ctx.arc(cx,cy,R-74,Math.atan2(y2-cy,x2-cx),Math.atan2(y3-cy,x3-cx),false);ctx.closePath();ctx.fill();
+      const [gx,gy]=pt(i*30+15,R-38);
+      ctx.fillStyle="#12312e";ctx.font="700 44px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+      ctx.fillText(SIGNS[i].glyph,gx,gy+15);
+    }
+    ac.cusps.forEach(c=>{const [x0,y0]=pt(c,R-74),[x1,y1]=pt(c,150);
+      ctx.strokeStyle="rgba(127,200,200,.6)";ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();});
+    ctx.fillStyle="#0e4f4f";ctx.beginPath();ctx.arc(cx,cy,150,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#7fc8c8";ctx.lineWidth=3;ctx.stroke();
+    ac.points.filter(pt2=>pt2.key!=="asc"&&pt2.key!=="mc").forEach(pt2=>{
+      const [x,y2]=pt(pt2.lon,252);
+      ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(x,y2,34,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle="#12312e";ctx.lineWidth=4;ctx.stroke();
+      ctx.fillStyle="#12312e";ctx.font="700 40px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+      ctx.fillText(pt2.glyph,x,y2+14);
+    });
+    ctx.fillStyle="#ffd23f";ctx.font="900 40px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+    ctx.fillText("✦",cx,cy+14);
+    const sun=ac.points[0],moon=ac.points[1],ascP=ac.points[2];
+    ctx.fillStyle="#ffffff";ctx.font="800 46px 'Be Vietnam Pro',sans-serif";
+    wrapText(ctx,"☉ "+SIGNS[sun.sign].vi+" · ☽ "+SIGNS[moon.sign].vi+" · Mọc "+SIGNS[ascP.sign].vi,540,cy+R+96,960,60,2);
+    storyFooter(ctx);downloadCanvas(cv,"ban-do-sao-story.png");
+  }
+}
+function exportPalmPoster(){
+  const palm=state.palm, m=palmMetrics();
+  const {cv,ctx}=storyCanvas();
+  let y=storyHeader(ctx,"CHỈ TAY","Bàn tay của bạn");
+  const boxX=140,boxY=Math.max(y+40,480),boxW=800,boxH=800;
+  ctx.fillStyle="#fdf6ec";roundRect(ctx,boxX,boxY,boxW,boxH,36);ctx.fill();
+  ctx.strokeStyle="#12312e";ctx.lineWidth=6;roundRect(ctx,boxX,boxY,boxW,boxH,36);ctx.stroke();
+  const drawLines=()=>{
+    PALM_STEPS.forEach(s=>{
+      const pp=palm.points[s.key]||[]; if(pp.length<2)return;
+      ctx.strokeStyle=s.color;ctx.lineWidth=7;ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.beginPath();
+      pp.forEach((q,i)=>{
+        const x=boxX+q.x/100*boxW;
+        const yy=boxY+q.y/(palm.img?100:125)*boxH;
+        if(i===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+      });
+      ctx.stroke();
+      pp.forEach(q=>{
+        ctx.fillStyle=s.color;ctx.beginPath();
+        ctx.arc(boxX+q.x/100*boxW,boxY+q.y/(palm.img?100:125)*boxH,11,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.stroke();
+      });
+    });
+    ctx.fillStyle="#ffffff";ctx.font="500 40px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+    wrapText(ctx,m.frameShape+" — "+m.frameText,540,boxY+boxH+86,900,56,4);
+    storyFooter(ctx);downloadCanvas(cv,"chi-tay-poster.png");
+  };
+  if(palm.img){
+    const img=new Image();
+    img.onload=()=>{
+      ctx.save();roundRect(ctx,boxX,boxY,boxW,boxH,36);ctx.clip();
+      const scale=Math.max(boxW/img.width,boxH/img.height);
+      const w=img.width*scale,h=img.height*scale;
+      ctx.drawImage(img,boxX+(boxW-w)/2,boxY+(boxH-h)/2,w,h);
+      ctx.restore();drawLines();
+    };
+    img.onerror=drawLines;
+    img.src=palm.img;
+  }else{
+    ctx.font="300px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+    ctx.fillText("✋",540,boxY+520);
+    drawLines();
+  }
+}
+
+/* ================= actions & init ================= */
+function bindActions(){
+  $$("[data-copy]").forEach(b=>{
+    if(b._bound)return;b._bound=true;
+    b.addEventListener("click",()=>{
+      const txt=state.copy[b.dataset.copy];
+      if(txt)copyText(txt);else toast("Chưa có kết quả để sao chép");
+    });
+  });
+  $$("[data-export]").forEach(b=>{
+    if(b._bound)return;b._bound=true;
+    b.addEventListener("click",()=>exportStory(b.dataset.export));
+  });
+}
+function renderAll(){
+  renderNumerology();renderTarot();renderTuvi();renderPalm();renderAstro();renderTools();renderChild();
+  bindActions();
+}
+function init(){
+  const placeSel=$("#pfPlace");
+  placeSel.innerHTML=PLACES.map((pl,i)=>'<option value="'+i+'">'+esc(pl[0])+(pl[1]!=null?" ("+pl[1]+", "+pl[2]+")":"")+'</option>').join("");
+  buildPanels();
+  switchTab("so");
+  const saved=storageGet("gocnho-profile-v1");
+  if(saved){
+    try{
+      const p=JSON.parse(saved);
+      if(p&&p.name&&p.dob){state.profile=p;fillForm(p);$("#savedTag").classList.add("on");
+        $("#pfStatus").textContent="Đã khôi phục hồ sơ của "+p.name+" từ lần trước. Bấm vào từng mục để xem luận giải.";}
+    }catch(e){}
+  }
+  renderAll();
+  $("#profileForm").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const p=profileFromForm();
+    if(!p){toast("Nhập đủ họ tên và ngày sinh nhé");$("#pfStatus").textContent="Còn thiếu họ tên hoặc ngày sinh — hai thông tin này là nền cho mọi luận giải.";return;}
+    state.profile=p;
+    const ok=storageSet("gocnho-profile-v1",JSON.stringify(p));
+    $("#savedTag").classList.toggle("on",ok);
+    $("#pfStatus").textContent=ok?("Đã lưu hồ sơ của "+p.name+" trên trình duyệt này. Cả bảy mục bên dưới đã cập nhật theo hồ sơ.")
+      :"Hồ sơ đã áp dụng cho phiên này (trình duyệt không cho lưu lâu dài).";
+    renderAll();
+    toast("Đã cập nhật luận giải cho "+p.name);
+    $(".nav").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("#pfClear").addEventListener("click",()=>{
+    storageDel("gocnho-profile-v1");
+    state.profile=null;state.child=null;
+    $("#pfName").value="";$("#pfDob").value="";$("#pfCoords").value="";$("#pfNoTime").checked=false;
+    $("#savedTag").classList.remove("on");
+    $("#pfStatus").textContent="Đã xóa hồ sơ khỏi trình duyệt này.";
+    renderAll();toast("Đã xóa hồ sơ đã lưu");
+  });
+  $("#pfNoTime").addEventListener("change",ev=>{$("#pfTob").disabled=ev.target.checked;});
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
