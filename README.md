@@ -9,6 +9,8 @@ Repo lưu các project web do A Kòi (Nguyễn Trọng Kiên) và trợ lý Tôm
 | `ban-do-sao/` | Bản đồ sao | Bánh xe chiêm tinh 12 nhà bấm được, xuất ảnh lá số |
 | `pdf-tools/` | PDF Tools | 9 công cụ PDF chạy 100% trên trình duyệt |
 | `tong-quan-a-koi-x-tom/` | Tổng quan A Kòi × Tôm | Trang tổng quan những gì hai đứa làm được và đang làm |
+| `map-gia-chung-cu-nha-trang/` | Map giá chung cư Nha Trang | Bản đồ thẻ giá chung cư theo khu vực, dữ liệu tự cập nhật từ Google Sheet (E.Sea Land) |
+| `chon-anh-goc-nho/` | Chọn ảnh Góc nhỏ | Tạo album từ Drive, khách bấm tim chọn ảnh, lọc chép file RAW/JPG local (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 | `chia-tien-chuyen-di/` | Chia tiền chuyến đi | Ghi thu chi nhóm, chia tiền, VietQR (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 | `huan-luyen-vien-gym/` | Huấn luyện viên gym | Giáo án cá nhân, log từng set, thư viện bài tập (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 
