@@ -13,10 +13,10 @@ Game thẻ bài party số hoá từ bộ bài giấy của A Kòi, chơi trên 
 
 ## Cài đặt
 
-Nút **Cài đặt** chứa công tắc nhạc hiệu ứng, rung điện thoại và **death-mode**; lựa chọn được lưu cho lần mở sau.
+Nút **Cài đặt** chứa công tắc nhạc hiệu ứng, rung điện thoại, **Lật bài ngay** (bật thì rút là lật luôn, tắt thì xáo bài đếm ngược) và **death-mode**; lựa chọn được lưu cho lần mở sau.
 
 - **Death-mode** tắt mặc định, bộ đếm ly ẩn hẳn. Bật lên mới hiện bộ đếm vật chứa ở giao diện chính và toàn màn hình: lá dấu `+` là *kích*, rót thêm 1 ly vào vật chứa chung; lá dấu sao là *bộc*, uống cạn vật chứa đang tích trữ.
 
-Bộ bài hiện có 65 lá: Cưỡng 23, Chiến 21, Trợ 11, Thức 10 (49 lá gốc từ bộ bài giấy + 17 lá bổ sung A Kòi đã chốt, bỏ lá chủ nhân bộ bài).
+Bộ bài hiện có 75 lá: Cưỡng 28, Chiến 26, Trợ 11, Thức 10 (49 lá gốc từ bộ bài giấy + 27 lá bổ sung A Kòi đã chốt, bỏ lá chủ nhân bộ bài).
 
 Mở `index.html` trong trình duyệt là chơi, không cần cài đặt.

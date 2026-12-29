@@ -452,7 +452,7 @@
     <main class="wrap">
      <section class="play" id="playScreen" aria-label="Màn chơi">
       <div class="stats" aria-label="Trạng thái bộ bài">
-        <div class="pill">Còn <b id="remainCount">65</b>/65 lá</div>
+        <div class="pill">Còn <b id="remainCount">75</b>/75 lá</div>
         <div class="pill">Đã rút <b id="drawnCount">0</b> lá</div>
       </div>
       <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
@@ -517,7 +517,7 @@
         <button class="shuffle-btn" id="shuffleBtn">Xáo lại</button>
       </div>
 
-      <button class="more-link" id="moreLink" type="button">⌄ Lịch sử · Luật chơi · Toàn bộ 65 lá</button>
+      <button class="more-link" id="moreLink" type="button">⌄ Lịch sử · Luật chơi · Toàn bộ 75 lá</button>
      </section>
 
      <section class="below" id="belowSection">
@@ -528,20 +528,20 @@
 
       <details class="info-card">
         <summary>Luật chơi nhanh</summary>
-        <div class="rule-row"><span class="rule-dot" style="background:#f2542d"></span><p><b>Cưỡng — cam đỏ (23 lá):</b> nhiệm vụ bắt buộc, trúng ai người đó làm. Riêng lá <b>Đồng tộc cất tiếng</b> sẽ chọn ngẫu nhiên một nhóm trong 10 nhóm họ phổ biến nhất Việt Nam (Nguyễn, Trần, Lê, Phạm, Hoàng/Huỳnh, Phan, Vũ/Võ, Đặng, Bùi, Đỗ) mỗi lần rút, trong đó Hoàng/Huỳnh tính chung một nhóm và Vũ/Võ tính chung một nhóm.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#f2542d"></span><p><b>Cưỡng — cam đỏ (28 lá):</b> nhiệm vụ bắt buộc, trúng ai người đó làm. Riêng lá <b>Đồng tộc cất tiếng</b> sẽ chọn ngẫu nhiên một nhóm trong 10 nhóm họ phổ biến nhất Việt Nam (Nguyễn, Trần, Lê, Phạm, Hoàng/Huỳnh, Phan, Vũ/Võ, Đặng, Bùi, Đỗ) mỗi lần rút, trong đó Hoàng/Huỳnh tính chung một nhóm và Vũ/Võ tính chung một nhóm.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#128a40"></span><p><b>Trợ — xanh lá (11 lá):</b> trợ giúp đặc biệt, giữ lại dùng đúng lúc.</p></div>
-        <div class="rule-row"><span class="rule-dot" style="background:#2f3fc0"></span><p><b>Chiến — xanh dương (21 lá):</b> thử thách khó nhằn, làm được thì thoát, không thì uống.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#2f3fc0"></span><p><b>Chiến — xanh dương (26 lá):</b> thử thách khó nhằn, làm được thì thoát, không thì uống.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#ffd23f"></span><p><b>Thức — vàng (10 lá):</b> câu hỏi hóc búa, kể nối tiếp nhau, ai bí người đó uống. Riêng lá <b>Vị khách đặc biệt</b> web sẽ hiện một logo thương hiệu ngẫu nhiên để cả bàn đoán, bấm <b>Hiện đáp án</b> mới lộ tên.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#2a1454"></span><p><b>Death-mode</b> (bật trong <b>Cài đặt</b>): chuẩn bị một vật chứa chung. Lá dấu <b>+</b> là <b>kích</b> — rót thêm 1 ly vào vật chứa. Lá dấu <b>sao</b> là <b>bộc</b> — người rút uống cạn toàn bộ vật chứa đang tích trữ, bộ đếm về 0.</p></div>
         <p class="note">Chơi vui là chính: ai không uống được thì đổi sang nước ngọt, trà đá hay nước lọc cũng zô như thường. Đã uống thì không lái xe về nhé.</p>
       </details>
 
       <details class="info-card">
-        <summary>Xem toàn bộ 65 lá</summary>
+        <summary>Xem toàn bộ 75 lá</summary>
         <div id="library"></div>
       </details>
 
-      <p class="footer">Zô đi — bộ bài party 65 lá, chơi ngay trên điện thoại.<br />Cưỡng 23 · Chiến 21 · Trợ 11 · Thức 10</p>
+      <p class="footer">Zô đi — bộ bài party 75 lá, chơi ngay trên điện thoại.<br />Cưỡng 28 · Chiến 26 · Trợ 11 · Thức 10</p>
      </section>
     </main>
 
@@ -564,6 +564,13 @@
         </div>
         <div class="setting-row">
           <div>
+            <div class="setting-name">Lật bài ngay</div>
+            <div class="setting-desc">Bật thì bấm rút thẻ là lá lật ra luôn, bỏ qua màn xáo bài đếm ngược 3–8 giây. Tắt thì chờ đếm ngược như cũ, chạm lá bài vẫn lật ngay được.</div>
+          </div>
+          <button class="switch" id="instantFlipSwitch" role="switch" aria-checked="false" aria-label="Bật tắt chế độ lật bài ngay"></button>
+        </div>
+        <div class="setting-row">
+          <div>
             <div class="setting-name">Death-mode</div>
             <div class="setting-desc">Bật mới hiện bộ đếm ly vật chứa ở màn chơi và trong toàn màn hình. Dấu <b>+</b> kích: rót thêm 1 ly. Dấu <b>sao</b> bộc: uống cạn vật chứa.</div>
           </div>
@@ -579,7 +586,7 @@
       <div class="modal-card">
         <div class="modal-emoji" aria-hidden="true">🃏</div>
         <h2 id="emptyTitle">Hết bài rồi!</h2>
-        <p>Cả bộ <b>65 lá</b> đã rút sạch. Xáo lại bộ bài để chơi vòng mới nhé!</p>
+        <p>Cả bộ <b>75 lá</b> đã rút sạch. Xáo lại bộ bài để chơi vòng mới nhé!</p>
         <div class="modal-actions">
           <button class="modal-primary" id="emptyShuffleBtn" type="button">Xáo lại chơi tiếp</button>
           <button class="modal-secondary" id="emptyCloseBtn" type="button">Để lá cuối thêm chút</button>
@@ -612,7 +619,7 @@
         chien: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 3 L13 37 H29 L25 61 L51 25 H35 Z" fill="#ffffff" stroke="#12312e" stroke-width="3" stroke-linejoin="round"/></svg>'
       };
 
-      /* Dữ liệu 65 lá: bộ bài gốc của A Kòi + 17 lá mới chốt thêm, đã bỏ lá chủ nhân bộ bài. m: "kich" = dấu +, "boc" = dấu sao. */
+      /* Dữ liệu 75 lá: bộ bài gốc của A Kòi + 27 lá mới chốt thêm, đã bỏ lá chủ nhân bộ bài. m: "kich" = dấu +, "boc" = dấu sao. */
       var CARDS = [
         /* Thức — vàng (10) */
         { t: "thuc", n: "Vị khách đặc biệt", d: "uống một ly nếu không biết đây là thương hiệu nào", m: "boc", brand: true },
@@ -637,7 +644,7 @@
         { t: "tro", n: "Đặc quyền hoàng gia", d: "trong ba lượt tới bạn được quyền chỉ định ai uống thay mình", m: "boc" },
         { t: "tro", n: "Phao cứu sinh", d: "thoát khỏi một thử thách Chiến bất kỳ mà không bị phạt", m: "kich" },
         { t: "tro", n: "Nhân đôi niềm vui", d: "chọn một người, lượt tới hai người cùng thực hiện nhiệm vụ và cùng uống", m: "kich" },
-        /* Chiến — xanh dương (21) */
+        /* Chiến — xanh dương (26) */
         { t: "chien", n: "Danh ca ẩn dật", d: "hát và biểu diễn một bài hát hoặc uống hai ly", m: "kich" },
         { t: "chien", n: "Đúng người sai thời điểm", d: "điện thoại ai có thông báo đầu tiên sẽ được một ly", m: "kich" },
         { t: "chien", n: "Loạn ngôn cấm ngữ", d: "trong 30 phút tới ai nói từ uống sẽ nhận một ly", m: "boc" },
@@ -659,7 +666,12 @@
         { t: "chien", n: "Người mẫu thời trang", d: "catwalk quanh bàn một vòng, vấp hoặc cười uống một ly", m: "kich" },
         { t: "chien", n: "Thử thách thăng bằng", d: "đứng một chân nhắm mắt 30 giây, ngã uống hai ly", m: "kich" },
         { t: "chien", n: "Bắt chước thần thánh", d: "bắt chước một người trong bàn cho đến khi hội đồng đoán ra, không ai đoán được uống hai ly", m: "kich" },
-        /* Cưỡng — cam đỏ (23) */
+        { t: "chien", n: "Thử thách im lặng vàng", d: "im lặng hoàn toàn 2 phút, ai chọc cười được thì người chọc uống, tự cười uống hai ly", m: "boc" },
+        { t: "chien", n: "Vũ điệu hoang dã", d: "nhảy freestyle 30 giây không nhạc, dừng giữa chừng uống một ly", m: "kich" },
+        { t: "chien", n: "Thăng bằng thần thánh", d: "đội một vật trên đầu đi một vòng quanh bàn, rơi uống hai ly", m: "kich" },
+        { t: "chien", n: "Bắt chước tiếng kêu", d: "bắt chước tiếng ba con vật do hội đồng chọn, không làm uống hai ly", m: "boc" },
+        { t: "chien", n: "Thử thách tay không", d: "mở nắp chai hoặc lon không dùng dụng cụ trong 30 giây, thất bại uống một ly", m: "kich" },
+        /* Cưỡng — cam đỏ (28) */
         { t: "cuong", n: "Bốn phương lạ quá!", d: "mù đường giai đoạn nào cũng lên một chén", m: "boc" },
         { t: "cuong", n: "Nổi tiếng nổ súng", d: "ai có avatar like nhiều nhất tự hào uống một chén", m: "kich" },
         { t: "cuong", n: "Ấn chi thuật sư", d: "tất cả cùng uống mà không dùng tay", m: "kich" },
@@ -682,7 +694,12 @@
         { t: "cuong", n: "Public kích thích", d: "nếu đã thử kiss ở rạp phim thì uống một ly thôi", m: "kich" },
         { t: "cuong", n: "Ứng dụng may mắn", d: "ai có dating app thì xác định uống một ly", m: "kich" },
         { t: "cuong", n: "Khải hoàn hoan ca", d: "chờ mấy dịp gặp nhau, mọi người đồng khởi nào", m: "kich" },
-        { t: "cuong", n: "Không máu lửa đời đời không nể", d: "uống một ly nếu bạn đã \"Nhuộm tóc\"", m: "kich" }
+        { t: "cuong", n: "Không máu lửa đời đời không nể", d: "uống một ly nếu bạn đã \"Nhuộm tóc\"", m: "kich" },
+        { t: "cuong", n: "Sao sáng màn đêm", d: "ai có nhiều người theo dõi mạng xã hội nhất uống một ly", m: "kich" },
+        { t: "cuong", n: "Tín đồ trà sữa", d: "ai uống trà sữa hơn ba lần một tuần uống một ly", m: "kich" },
+        { t: "cuong", n: "Người của công chúng", d: "ai từng lên sóng livestream hoặc xuất hiện trên báo đài uống một ly", m: "boc" },
+        { t: "cuong", n: "Chiến thần thức khuya", d: "ai thường ngủ sau hai giờ sáng uống một ly", m: "kich" },
+        { t: "cuong", n: "Ký ức tuổi thơ", d: "ai từng bị gọi phụ huynh uống một ly", m: "boc" }
       ];
 
       /* Logo thương hiệu vẽ cách điệu bằng SVG tự tạo trong code cho lá "Vị khách đặc biệt".
@@ -744,13 +761,14 @@
       var deck = [];
       var current = null;
       var drawnHistory = [];
-      var settings = { sound: true, vibrate: true, death: false };
+      var settings = { sound: true, vibrate: true, death: false, instantFlip: false };
       try {
         var savedSettings = JSON.parse(localStorage.getItem("zo-di-settings") || "null");
         if (savedSettings) {
           settings.sound = savedSettings.sound !== false;
           settings.vibrate = savedSettings.vibrate !== false;
           settings.death = savedSettings.death === true;
+          settings.instantFlip = savedSettings.instantFlip === true;
         }
       } catch (e) {}
       function saveSettings() {
@@ -777,7 +795,7 @@
        "cardName","cardTask","cardFoot","drawBtn","shuffleBtn","historyChips","library",
        "vesselMinus","vesselPlus","vesselReset","suspenseBadge","logoPanel","logoBox","logoHint","revealBtn","logoAnswer",
        "fsBtn","fsHud","fsStatus","fsExit","fsVessel","fsVesselCount","fsVesselMinus","fsVesselPlus","moreLink","belowSection","settingsBtn","settingsModal","settingsClose",
-       "soundSwitch","vibrateSwitch","emptyModal","emptyShuffleBtn","emptyCloseBtn"].forEach(function (id) { el[id] = document.getElementById(id); });
+       "soundSwitch","vibrateSwitch","instantFlipSwitch","emptyModal","emptyShuffleBtn","emptyCloseBtn"].forEach(function (id) { el[id] = document.getElementById(id); });
 
       function shuffled(arr) {
         var a = arr.slice();
@@ -1053,6 +1071,18 @@
           vibrate(18);
         }
       }
+      /* Lật bài ngay: không rung lắc, không đếm ngược, lật 3D ra nội dung luôn */
+      function revealInstant(card) {
+        pendingCard = card;
+        hasStartedFirstDraw = true;
+        el.backHint.hidden = true;
+        fsNotice = "";
+        fsNoticeCls = "";
+        revealPending();
+      }
+      function startDraw(card) {
+        if (settings.instantFlip) { revealInstant(card); } else { startSuspense(card); }
+      }
       function revealPending() {
         if (!pendingCard) return;
         if (suspenseInterval) { clearInterval(suspenseInterval); suspenseInterval = null; }
@@ -1090,9 +1120,9 @@
           el.drawBtn.disabled = true;
           el.shuffleBtn.disabled = true;
           el.cardScene.classList.remove("flipped");
-          setTimeout(function () { startSuspense(card); }, reducedMotion ? 0 : 330);
+          setTimeout(function () { startDraw(card); }, reducedMotion ? 0 : 330);
         } else {
-          startSuspense(card);
+          startDraw(card);
         }
       }
       function reshuffle(fromEmpty) {
@@ -1224,6 +1254,7 @@
         el.soundSwitch.setAttribute("aria-checked", settings.sound ? "true" : "false");
         el.vibrateSwitch.setAttribute("aria-checked", settings.vibrate ? "true" : "false");
         el.deathSwitch.setAttribute("aria-checked", deathOn ? "true" : "false");
+        el.instantFlipSwitch.setAttribute("aria-checked", settings.instantFlip ? "true" : "false");
         el.deathPanel.hidden = !deathOn;
         document.body.classList.toggle("death-on", deathOn);
         renderHistory();
@@ -1253,6 +1284,13 @@
         saveSettings();
         applySettingsUI();
         if (settings.vibrate) vibrate(50);
+      });
+      el.instantFlipSwitch.addEventListener("click", function () {
+        settings.instantFlip = !settings.instantFlip;
+        saveSettings();
+        applySettingsUI();
+        vibrate(40);
+        if (settings.instantFlip && pendingCard) revealPending();
       });
       el.deathSwitch.addEventListener("click", function () {
         deathOn = !deathOn;
@@ -1304,6 +1342,9 @@
       updateVessel(false);
       renderHistory();
       applySettingsUI();
+      if (settings.instantFlip) {
+        setBanner("<span>Xáo bài xong! Bấm <b>RÚT THẺ</b> là lá lật ra ngay.</span>");
+      }
     </script>
   </body>
 </html>
