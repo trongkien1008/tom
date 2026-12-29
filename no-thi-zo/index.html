@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Nổ thì Zô</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background-color: #e8f4f2;
+        background-image: radial-gradient(rgba(23, 94, 94, .14) 1.6px, transparent 1.7px);
+        background-size: 22px 22px;
+        color: #12312e;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font-family: inherit; }
+      button { cursor: pointer; color: inherit; }
+      button:focus-visible, input:focus-visible {
+        outline: 3px solid #12312e;
+        outline-offset: 3px;
+      }
+      button:disabled { cursor: not-allowed; }
+
+      .wrap { max-width: 640px; margin: 0 auto; }
+      .play {
+        height: 100vh;
+        height: calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: max(10px, env(safe-area-inset-top, 0px)) 14px 10px;
+      }
+      .play.shaking { animation: screenShake .62s cubic-bezier(.36,.07,.19,.97); }
+      @keyframes screenShake {
+        10%, 90% { transform: translate(-2px, 1px) rotate(-.25deg); }
+        20%, 80% { transform: translate(5px, -3px) rotate(.45deg); }
+        30%, 50%, 70% { transform: translate(-9px, 5px) rotate(-.7deg); }
+        40%, 60% { transform: translate(9px, -5px) rotate(.7deg); }
+      }
+
+      /* ---------- Thanh công cụ ---------- */
+      .toolbar {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+      }
+      .toolbar-status {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 #12312e;
+        padding: 7px 12px;
+        font-size: 13.5px;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .toolbar-status svg { width: 20px; height: 20px; flex: none; }
+      .tool-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 0 13px;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 #12312e;
+        font-size: 13.5px;
+        font-weight: 900;
+      }
+      .tool-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #12312e; }
+      .tool-btn svg { width: 18px; height: 18px; flex: none; }
+      .tool-btn[hidden] { display: none; }
+
+      .screen { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+      .screen[hidden] { display: none; }
+
+      /* ---------- Màn chốt đội hình ---------- */
+      .hero {
+        flex: 1 1 auto;
+        min-height: 112px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #ffd23f;
+        border: 4px solid #12312e;
+        border-radius: 26px;
+        box-shadow: 7px 7px 0 #12312e;
+        padding: 16px 18px;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -34px;
+        bottom: -52px;
+        width: 150px;
+        height: 150px;
+        border: 4px solid rgba(18,49,46,.28);
+        border-radius: 50%;
+        background: rgba(255,255,255,.22);
+      }
+      .hero-bomb {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        width: clamp(74px, 22vw, 104px);
+        height: clamp(74px, 22vw, 104px);
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border: 4px solid #12312e;
+        border-radius: 50%;
+        box-shadow: 5px 5px 0 #12312e;
+        transform: rotate(-5deg);
+      }
+      .hero-bomb svg { width: 72%; height: 72%; }
+      .hero-copy { position: relative; z-index: 1; min-width: 0; }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(27px, 7.4vw, 40px);
+        line-height: 1.08;
+        font-weight: 900;
+        letter-spacing: -.4px;
+      }
+      .hero p {
+        margin: 7px 0 0;
+        font-size: clamp(13.5px, 3.8vw, 16px);
+        line-height: 1.45;
+        font-weight: 700;
+      }
+
+      .setup-grid {
+        flex: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .setup-card {
+        background: #fff;
+        border: 4px solid #12312e;
+        border-radius: 24px;
+        box-shadow: 6px 6px 0 #12312e;
+        padding: 12px;
+        text-align: center;
+      }
+      .setup-card.players { background: #bfe7e2; }
+      .setup-card.bombs { background: #ffd9cf; }
+      .setup-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 15px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+      }
+      .setup-label svg { width: 21px; height: 21px; }
+      .setup-note { margin-top: 2px; font-size: 12px; font-weight: 700; opacity: .78; }
+      .stepper {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: 46px 1fr 46px;
+        align-items: stretch;
+        gap: 7px;
+      }
+      .step-btn {
+        min-height: 56px;
+        border: 3px solid #12312e;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 3px 3px 0 #12312e;
+        font-size: 27px;
+        line-height: 1;
+        font-weight: 900;
+      }
+      .step-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #12312e; }
+      .step-btn:disabled { opacity: .38; box-shadow: none; }
+      .number-input {
+        width: 100%;
+        min-width: 0;
+        min-height: 56px;
+        border: 3px solid #12312e;
+        border-radius: 16px;
+        background: #fff;
+        color: #12312e;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 900;
+        appearance: textfield;
+        -moz-appearance: textfield;
+      }
+      .number-input::-webkit-outer-spin-button,
+      .number-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .number-input.invalid { background: #ffe1dc; border-color: #b42318; }
+
+      .quick-row {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .quick-label { flex: none; font-size: 13px; font-weight: 900; }
+      .quick-chips { display: flex; gap: 7px; flex: 1 1 auto; min-width: 0; }
+      .quick-chip {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 42px;
+        padding: 0 6px;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        box-shadow: 3px 3px 0 #12312e;
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .quick-chip.active { background: #7fc8c8; }
+      .quick-chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #12312e; }
+
+      .setup-summary {
+        flex: none;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 17px;
+        box-shadow: 5px 5px 0 #12312e;
+        padding: 7px 12px;
+        font-size: 14.5px;
+        line-height: 1.4;
+        font-weight: 800;
+      }
+      .setup-summary.error { background: #f2542d; color: #fff; }
+      .setup-summary b { font-size: 17px; }
+
+      .primary-btn {
+        flex: none;
+        width: 100%;
+        min-height: 64px;
+        border: 4px solid #12312e;
+        border-radius: 21px;
+        background: #ffd23f;
+        color: #12312e;
+        box-shadow: 6px 6px 0 #12312e;
+        font-size: clamp(19px, 5.4vw, 24px);
+        font-weight: 900;
+        letter-spacing: .2px;
+      }
+      .primary-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #12312e; }
+      .primary-btn:disabled { opacity: .45; box-shadow: 3px 3px 0 #12312e; }
+      .rules-line {
+        flex: none;
+        text-align: center;
+        font-size: 12.5px;
+        line-height: 1.45;
+        font-weight: 700;
+        opacity: .82;
+        padding: 0 8px;
+      }
+
+      /* ---------- Màn chơi ---------- */
+      .stats {
+        flex: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .stat-pill {
+        min-width: 0;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 #12312e;
+        padding: 5px 6px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .stat-pill b { display: block; font-size: 19px; line-height: 1.05; font-weight: 900; }
+      .stat-pill.hidden-bombs { background: #ffd23f; }
+      .stat-pill.exploded { background: #ffd9cf; }
+
+      .banner {
+        flex: none;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 17px;
+        box-shadow: 5px 5px 0 #12312e;
+        padding: 7px 12px;
+        font-size: 15px;
+        line-height: 1.38;
+        font-weight: 800;
+      }
+      .banner.safe { background: #b9e7c9; }
+      .banner.bomb { background: #f2542d; color: #fff; font-size: 17px; }
+      .banner.done { background: #7fc8c8; }
+      .banner b { font-weight: 900; }
+
+      .stage {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        container-type: size;
+        padding: 4px;
+      }
+      .board {
+        --cols: 3;
+        --rows: 3;
+        width: min(100%, 560px);
+        width: min(100cqw, calc(100cqh * var(--cols) / var(--rows)), 560px);
+        aspect-ratio: var(--cols) / var(--rows);
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+        gap: clamp(6px, 1.8vw, 11px);
+      }
+      .cell {
+        position: relative;
+        min-width: 0;
+        min-height: 36px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        border: 3px solid #12312e;
+        border-radius: clamp(13px, 4vw, 22px);
+        background: #7fc8c8;
+        color: #12312e;
+        box-shadow: 4px 4px 0 #12312e;
+        padding: 5px;
+        transition: transform .16s ease, background .2s ease, opacity .2s ease;
+      }
+      .cell:nth-child(3n + 2) { background: #ffd23f; }
+      .cell:nth-child(3n) { background: #fff; }
+      .cell:not(:disabled):active { transform: translate(3px, 3px) scale(.97); box-shadow: 1px 1px 0 #12312e; }
+      .cell svg { width: min(52%, 78px); height: auto; max-height: 58%; flex: none; }
+      .cell-number {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        min-width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        padding: 0 5px;
+        background: #12312e;
+        color: #fff;
+        border: 2px solid #12312e;
+        border-radius: 999px;
+        font-size: 12px;
+        line-height: 1;
+        font-weight: 900;
+      }
+      .cell-label {
+        font-size: clamp(9px, 2.7vw, 13px);
+        line-height: 1.1;
+        font-weight: 900;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+      }
+      .board.dense .cell-label { display: none; }
+      .board.dense .cell-number { min-width: 20px; height: 20px; font-size: 10.5px; top: 3px; left: 3px; }
+      .cell.opened { cursor: default; box-shadow: 2px 2px 0 #12312e; }
+      .cell.safe-open {
+        background: #43b581 !important;
+        color: #fff;
+        animation: safePop .48s cubic-bezier(.34,1.56,.64,1);
+      }
+      .cell.bomb-open {
+        background: #f2542d !important;
+        color: #fff;
+        animation: bombPop .62s cubic-bezier(.34,1.56,.64,1);
+      }
+      .cell.revealed-safe {
+        background: #dff3e7 !important;
+        color: #176b4d;
+        opacity: .82;
+      }
+      @keyframes safePop {
+        0% { transform: scale(.82) rotate(-3deg); }
+        55% { transform: scale(1.09) rotate(2deg); }
+        100% { transform: scale(1); }
+      }
+      @keyframes bombPop {
+        0% { transform: scale(.72) rotate(-7deg); }
+        35% { transform: scale(1.18) rotate(5deg); }
+        58% { transform: scale(.96) rotate(-3deg); }
+        100% { transform: scale(1); }
+      }
+
+      .game-actions {
+        flex: none;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 10px;
+      }
+      .action-btn {
+        min-height: 56px;
+        border: 4px solid #12312e;
+        border-radius: 19px;
+        background: #ffd23f;
+        box-shadow: 5px 5px 0 #12312e;
+        font-size: 17px;
+        font-weight: 900;
+      }
+      .action-btn.secondary { background: #fff; font-size: 15.5px; }
+      .action-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #12312e; }
+
+      /* ---------- Hiệu ứng phủ màn hình ---------- */
+      .fx-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .fx-flash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.96) 0 8%, rgba(255,210,63,.78) 24%, rgba(242,84,45,.42) 46%, transparent 72%);
+        animation: flashOut .68s ease-out forwards;
+      }
+      @keyframes flashOut { from { opacity: 1; } to { opacity: 0; } }
+      .fx-word {
+        position: absolute;
+        left: 50%;
+        top: 43%;
+        transform: translate(-50%, -50%) rotate(-4deg);
+        max-width: 92vw;
+        text-align: center;
+        background: #f2542d;
+        color: #fff;
+        border: 5px solid #12312e;
+        border-radius: 26px;
+        box-shadow: 8px 8px 0 #12312e;
+        padding: 14px 22px;
+        font-size: clamp(34px, 11vw, 64px);
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: .3px;
+        animation: wordPop 1.05s cubic-bezier(.34,1.56,.64,1) forwards;
+      }
+      .fx-word.safe {
+        background: #43b581;
+        font-size: clamp(30px, 9vw, 52px);
+        animation-duration: .82s;
+      }
+      .fx-word small {
+        display: block;
+        margin-top: 5px;
+        font-size: clamp(14px, 4.2vw, 20px);
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+      @keyframes wordPop {
+        0% { opacity: 0; transform: translate(-50%, -50%) scale(.45) rotate(-10deg); }
+        22% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(2deg); }
+        38% { transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
+        78% { opacity: 1; }
+        100% { opacity: 0; transform: translate(-50%, -56%) scale(1.02) rotate(-3deg); }
+      }
+      .confetti-piece {
+        position: absolute;
+        width: 10px;
+        height: 16px;
+        border: 2px solid rgba(18,49,46,.55);
+        border-radius: 2px;
+        animation: confettiFly .88s cubic-bezier(.17,.67,.35,1) forwards;
+      }
+      @keyframes confettiFly {
+        0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(.72); }
+      }
+      .spark {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 2px solid rgba(18,49,46,.45);
+        animation: sparkFly .78s cubic-bezier(.12,.8,.35,1) forwards;
+      }
+      @keyframes sparkFly {
+        0% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.35); }
+      }
+      .smoke {
+        position: absolute;
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(70,70,70,.58), rgba(70,70,70,.22) 58%, transparent 72%);
+        filter: blur(2px);
+        animation: smokeRise 1.15s ease-out forwards;
+      }
+      @keyframes smokeRise {
+        0% { opacity: .9; transform: translate(-50%, -50%) scale(.45); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.75); }
+      }
+      .ring {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border: 7px solid rgba(255,210,63,.9);
+        border-radius: 50%;
+        animation: ringOut .72s ease-out forwards;
+      }
+      @keyframes ringOut {
+        from { opacity: 1; transform: translate(-50%, -50%) scale(.45); }
+        to { opacity: 0; transform: translate(-50%, -50%) scale(5.2); }
+      }
+
+      /* ---------- Popup + cài đặt ---------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(18,49,46,.58);
+      }
+      .modal-backdrop[hidden] { display: none; }
+      .modal-card {
+        width: min(92vw, 430px);
+        max-height: calc(100dvh - 36px);
+        overflow-y: auto;
+        background: #fff;
+        border: 4px solid #12312e;
+        border-radius: 26px;
+        box-shadow: 8px 8px 0 #12312e;
+        padding: 22px 20px;
+        text-align: center;
+        animation: modalPop .3s cubic-bezier(.34,1.4,.5,1);
+      }
+      @keyframes modalPop { from { opacity: 0; transform: scale(.86) rotate(-2deg); } }
+      .modal-icon {
+        width: 82px;
+        height: 82px;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        background: #ffd23f;
+        border: 4px solid #12312e;
+        border-radius: 50%;
+        box-shadow: 5px 5px 0 #12312e;
+        transform: rotate(-5deg);
+      }
+      .modal-icon svg { width: 58px; height: 58px; }
+      .modal-card h2 { margin: 12px 0 8px; font-size: 30px; line-height: 1.15; font-weight: 900; }
+      .modal-card p { margin: 0; font-size: 15.5px; line-height: 1.55; font-weight: 650; }
+      .end-stats {
+        margin: 16px 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .end-stat {
+        background: #e8f4f2;
+        border: 3px solid #12312e;
+        border-radius: 16px;
+        padding: 9px 4px;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+      .end-stat b { display: block; font-size: 22px; line-height: 1.1; font-weight: 900; }
+      .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+      .modal-primary, .modal-secondary {
+        width: 100%;
+        border: 4px solid #12312e;
+        border-radius: 18px;
+        box-shadow: 5px 5px 0 #12312e;
+        font-weight: 900;
+      }
+      .modal-primary { min-height: 58px; background: #ffd23f; font-size: 19px; }
+      .modal-secondary { min-height: 50px; background: #fff; border-width: 3px; box-shadow: 4px 4px 0 #12312e; font-size: 15.5px; }
+      .modal-primary:active, .modal-secondary:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #12312e; }
+      .settings-card { text-align: left; }
+      .settings-card h2 { text-align: center; margin-top: 0; }
+      .setting-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 0;
+        border-top: 3px dashed rgba(18,49,46,.3);
+      }
+      .setting-copy { flex: 1; min-width: 0; }
+      .setting-name { font-size: 17px; font-weight: 900; }
+      .setting-desc { margin-top: 2px; font-size: 13.5px; line-height: 1.45; font-weight: 600; opacity: .84; }
+      .switch {
+        flex: none;
+        width: 74px;
+        height: 42px;
+        min-height: 42px;
+        position: relative;
+        padding: 0;
+        background: #d7e8e5;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        transition: background .2s ease;
+      }
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 4px;
+        width: 30px;
+        height: 30px;
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 50%;
+        transition: left .2s ease, background .2s ease;
+      }
+      .switch[aria-checked="true"] { background: #ffd23f; }
+      .switch[aria-checked="true"]::after { left: 34px; background: #f2542d; }
+      .settings-card .modal-actions { margin-top: 14px; }
+
+      /* ---------- Toàn màn hình ---------- */
+      .fs-hud, .fs-exit { display: none; }
+      body.fs { background: #dff1ee; }
+      body.fs .play {
+        height: 100dvh;
+        max-width: none;
+        padding: calc(58px + env(safe-area-inset-top, 0px)) 12px calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      body.fs .toolbar,
+      body.fs .stats,
+      body.fs .banner,
+      body.fs .game-actions,
+      body.fs #setupScreen { display: none !important; }
+      body.fs #gameScreen { display: flex !important; }
+      body.fs .stage { padding: 2px; }
+      body.fs .board { width: min(100cqw, calc(100cqh * var(--cols) / var(--rows)), 760px); }
+      body.fs .fs-hud {
+        position: fixed;
+        z-index: 60;
+        top: max(10px, env(safe-area-inset-top, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        max-width: calc(100vw - 24px);
+        background: #fff;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 #12312e;
+        padding: 7px 14px;
+        font-size: 13.5px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      body.fs .fs-hud b { font-size: 17px; }
+      body.fs .fs-exit {
+        position: fixed;
+        z-index: 65;
+        left: 50%;
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 52px;
+        padding: 0 22px;
+        background: #12312e;
+        color: #fff;
+        border: 3px solid #12312e;
+        border-radius: 999px;
+        box-shadow: 5px 5px 0 rgba(18,49,46,.45);
+        font-size: 16px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      body.fs .fs-exit:active { transform: translateX(-50%) translateY(2px); box-shadow: 2px 2px 0 rgba(18,49,46,.45); }
+      body.fs .fs-exit svg { width: 19px; height: 19px; }
+
+      @media (max-height: 700px) {
+        .play { gap: 6px; padding-top: max(7px, env(safe-area-inset-top, 0px)); padding-bottom: 7px; }
+        .toolbar { min-height: 40px; }
+        .tool-btn { min-height: 40px; }
+        .hero { min-height: 92px; padding: 11px 14px; }
+        .hero-bomb { width: 68px; height: 68px; }
+        .setup-card { padding: 9px; }
+        .stepper { margin-top: 7px; }
+        .step-btn, .number-input { min-height: 48px; }
+        .quick-chip { min-height: 38px; }
+        .setup-summary { min-height: 42px; }
+        .primary-btn { min-height: 56px; }
+        .rules-line { display: none; }
+        .banner { min-height: 44px; }
+        .action-btn { min-height: 50px; }
+      }
+      @media (max-width: 380px) {
+        .play { padding-left: 10px; padding-right: 10px; }
+        .tool-btn { padding: 0 10px; }
+        .tool-btn .tool-text { display: none; }
+        .quick-label { display: none; }
+        .setup-grid { gap: 8px; }
+        .stepper { grid-template-columns: 40px 1fr 40px; gap: 5px; }
+        .stat-pill { font-size: 11px; }
+      }
+      @media (min-width: 760px) {
+        .play { padding-left: 20px; padding-right: 20px; }
+        .hero { padding: 22px 26px; gap: 24px; }
+        .hero-bomb { width: 138px; height: 138px; }
+        .hero h1 { font-size: 58px; }
+        .hero p { font-size: 18px; max-width: 390px; }
+      }
+      @media (max-width: 520px) {
+        body.playing .toolbar { justify-content: flex-end; }
+        body.playing .toolbar-status { display: none; }
+        .quick-label { display: none; }
+        .quick-chip { font-size: 13px; padding: 0 2px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap play" id="playArea">
+      <div class="toolbar">
+        <div class="toolbar-status" id="toolbarStatus">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="38" r="19" fill="#12312e"/><path d="M39 22c3-7 8-10 14-10" fill="none" stroke="#12312e" stroke-width="5" stroke-linecap="round"/><path d="M53 5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f2542d" stroke="#12312e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="31" r="5" fill="#fff" opacity=".85"/></svg>
+          <span id="toolbarStatusText">Chốt đội hình rồi gài bom</span>
+        </div>
+        <button class="tool-btn" id="settingsBtn" type="button" aria-label="Mở cài đặt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          <span class="tool-text">Cài đặt</span>
+        </button>
+        <button class="tool-btn" id="fullscreenBtn" type="button" aria-label="Mở toàn màn hình" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <span class="tool-text">Toàn màn hình</span>
+        </button>
+      </div>
+
+      <section class="screen" id="setupScreen" aria-label="Thiết lập ván chơi">
+        <div class="hero">
+          <div class="hero-bomb" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="29" cy="39" r="20" fill="#12312e"/><path d="M40 23c3-8 8-11 15-11" fill="none" stroke="#12312e" stroke-width="5" stroke-linecap="round"/><path d="M55 3l2.2 6.3L63.5 11.5l-6.3 2.2L55 20l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#f2542d" stroke="#12312e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="31" r="5.5" fill="#fff" opacity=".88"/><path d="M17 47c4 4 10 6 16 4" fill="none" stroke="#7fc8c8" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="hero-copy">
+            <h1>Nổ thì Zô!</h1>
+            <p>Chốt số người, gài bom rồi mỗi người chọn một ô. An toàn thì cười, trúng bom thì… zô luôn.</p>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-card players">
+            <label class="setup-label" for="playersInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.2-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.2 15.4c1.7.7 2.8 2.2 3.3 4.6"/></svg>
+              Người chơi
+            </label>
+            <div class="setup-note">Tối thiểu 2 người</div>
+            <div class="stepper">
+              <button class="step-btn" id="playersMinus" type="button" aria-label="Giảm số người chơi">−</button>
+              <input class="number-input" id="playersInput" type="number" inputmode="numeric" min="2" max="50" step="1" value="8" aria-describedby="setupSummary" />
+              <button class="step-btn" id="playersPlus" type="button" aria-label="Tăng số người chơi">+</button>
+            </div>
+          </div>
+
+          <div class="setup-card bombs">
+            <label class="setup-label" for="bombsInput">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="39" r="20" fill="#12312e"/><path d="M40 23c3-8 8-11 15-11" fill="none" stroke="#12312e" stroke-width="5" stroke-linecap="round"/><path d="M55 3l2.2 6.3 6.3 2.2-6.3 2.2L55 20l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#f2542d" stroke="#12312e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="31" r="5.5" fill="#fff" opacity=".88"/></svg>
+              Số bom
+            </label>
+            <div class="setup-note" id="bombsNote">Từ 1 đến 7 quả</div>
+            <div class="stepper">
+              <button class="step-btn" id="bombsMinus" type="button" aria-label="Giảm số bom">−</button>
+              <input class="number-input" id="bombsInput" type="number" inputmode="numeric" min="1" max="7" step="1" value="2" aria-describedby="setupSummary" />
+              <button class="step-btn" id="bombsPlus" type="button" aria-label="Tăng số bom">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-row" aria-label="Chọn nhanh số người chơi">
+          <span class="quick-label">Chọn nhanh:</span>
+          <div class="quick-chips" id="quickChips">
+            <button class="quick-chip" type="button" data-players="4">4 người</button>
+            <button class="quick-chip" type="button" data-players="6">6 người</button>
+            <button class="quick-chip active" type="button" data-players="8">8 người</button>
+            <button class="quick-chip" type="button" data-players="10">10 người</button>
+            <button class="quick-chip" type="button" data-players="12">12 người</button>
+          </div>
+        </div>
+
+        <div class="setup-summary" id="setupSummary" role="status" aria-live="polite"></div>
+        <button class="primary-btn" id="startBtn" type="button">GÀI BOM, BẮT ĐẦU!</button>
+        <div class="rules-line">Số ô bằng đúng số người. Bom được giấu ngẫu nhiên, mở trúng là nổ.</div>
+      </section>
+
+      <section class="screen" id="gameScreen" aria-label="Lưới ô chơi" hidden>
+        <div class="stats" aria-label="Trạng thái ván chơi">
+          <div class="stat-pill"><b id="unopenedStat">0</b>Ô chưa mở</div>
+          <div class="stat-pill hidden-bombs"><b id="hiddenBombsStat">0</b>Bom còn ẩn</div>
+          <div class="stat-pill exploded"><b id="explodedStat">0</b>Bom đã nổ</div>
+        </div>
+        <div class="banner" id="gameBanner" role="status" aria-live="polite">Chọn một ô đi!</div>
+        <div class="stage" id="stage">
+          <div class="board" id="board" role="group" aria-label="Các ô úp để chọn"></div>
+        </div>
+        <div class="game-actions">
+          <button class="action-btn" id="newRoundBtn" type="button">Ván mới</button>
+          <button class="action-btn secondary" id="changeSetupBtn" type="button">Đổi đội hình</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="fs-hud" id="fsHud" aria-live="polite">
+      <span>Chưa mở <b id="fsUnopened">0</b></span>
+      <span>•</span>
+      <span>Bom ẩn <b id="fsHiddenBombs">0</b></span>
+      <span>•</span>
+      <span>Đã nổ <b id="fsExploded">0</b></span>
+    </div>
+    <button class="fs-exit" id="fsExitBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+      Thoát toàn màn hình
+    </button>
+
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+    <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card settings-card">
+        <h2 id="settingsTitle">Cài đặt</h2>
+        <div class="setting-row">
+          <div class="setting-copy">
+            <div class="setting-name">Nhạc hiệu ứng</div>
+            <div class="setting-desc">Tiếng mở ô an toàn, tiếng nổ và các tiếng chạm nút.</div>
+          </div>
+          <button class="switch" id="soundSwitch" type="button" role="switch" aria-checked="true" aria-label="Bật tắt nhạc hiệu ứng"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy">
+            <div class="setting-name">Rung điện thoại</div>
+            <div class="setting-desc">Rung nhẹ khi an toàn, rung mạnh khi bom nổ.</div>
+          </div>
+          <button class="switch" id="vibrateSwitch" type="button" role="switch" aria-checked="true" aria-label="Bật tắt rung điện thoại"></button>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-primary" id="settingsCloseBtn" type="button">Xong</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="endModal" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="modal-card">
+        <div class="modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="29" cy="39" r="20" fill="#12312e"/><path d="M40 23c3-8 8-11 15-11" fill="none" stroke="#12312e" stroke-width="5" stroke-linecap="round"/><path d="M55 3l2.2 6.3 6.3 2.2-6.3 2.2L55 20l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#f2542d" stroke="#12312e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="31" r="5.5" fill="#fff" opacity=".88"/></svg>
+        </div>
+        <h2 id="endTitle">Hết bom rồi!</h2>
+        <p id="endMessage">Mọi quả bom đã nổ. Những ô còn lại đều an toàn.</p>
+        <div class="end-stats">
+          <div class="end-stat"><b id="endPlayers">0</b>Người chơi</div>
+          <div class="end-stat"><b id="endExploded">0</b>Bom đã nổ</div>
+          <div class="end-stat"><b id="endSafeLeft">0</b>Ô an toàn còn lại</div>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-primary" id="endNewRoundBtn" type="button">Chơi ván mới</button>
+          <button class="modal-secondary" id="endChangeSetupBtn" type="button">Đổi số người / số bom</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var MIN_PLAYERS = 2;
+        var MAX_PLAYERS = 50;
+        var settings = { sound: true, vibrate: true };
+        var game = null;
+        var gameSerial = 0;
+        var boardLocked = false;
+        var endTimer = null;
+        var nativeFullscreen = false;
+
+        var el = {};
+        [
+          "playArea", "toolbarStatusText", "settingsBtn", "fullscreenBtn",
+          "setupScreen", "gameScreen", "playersInput", "bombsInput",
+          "playersMinus", "playersPlus", "bombsMinus", "bombsPlus",
+          "bombsNote", "quickChips", "setupSummary", "startBtn",
+          "unopenedStat", "hiddenBombsStat", "explodedStat", "gameBanner",
+          "stage", "board", "newRoundBtn", "changeSetupBtn",
+          "fsHud", "fsUnopened", "fsHiddenBombs", "fsExploded", "fsExitBtn",
+          "fxLayer", "settingsModal", "soundSwitch", "vibrateSwitch", "settingsCloseBtn",
+          "endModal", "endTitle", "endMessage", "endPlayers", "endExploded",
+          "endSafeLeft", "endNewRoundBtn", "endChangeSetupBtn"
+        ].forEach(function (id) { el[id] = document.getElementById(id); });
+
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+
+        function parseInteger(input) {
+          if (!input.value || input.value.trim() === "") return NaN;
+          var value = Number(input.value);
+          return Number.isInteger(value) ? value : NaN;
+        }
+
+        function readSetup() {
+          var players = parseInteger(el.playersInput);
+          var bombs = parseInteger(el.bombsInput);
+          var error = "";
+          if (!Number.isInteger(players) || players < MIN_PLAYERS || players > MAX_PLAYERS) {
+            error = "Số người chơi phải từ " + MIN_PLAYERS + " đến " + MAX_PLAYERS + " người.";
+          } else if (!Number.isInteger(bombs) || bombs < 1 || bombs > players - 1) {
+            error = "Số bom phải từ 1 đến " + (players - 1) + " quả, luôn ít hơn số người chơi.";
+          }
+          return { players: players, bombs: bombs, error: error };
+        }
+
+        function refreshSetup() {
+          var setup = readSetup();
+          var playersValid = Number.isInteger(setup.players) && setup.players >= MIN_PLAYERS && setup.players <= MAX_PLAYERS;
+          var maxBombs = playersValid ? setup.players - 1 : MAX_PLAYERS - 1;
+          el.bombsInput.max = String(maxBombs);
+          el.bombsNote.textContent = playersValid ? "Từ 1 đến " + maxBombs + " quả" : "Ít hơn số người chơi 1 quả";
+          el.playersInput.classList.toggle("invalid", !playersValid);
+          el.bombsInput.classList.toggle("invalid", playersValid && (!Number.isInteger(setup.bombs) || setup.bombs < 1 || setup.bombs > maxBombs));
+          el.playersMinus.disabled = playersValid && setup.players <= MIN_PLAYERS;
+          el.playersPlus.disabled = playersValid && setup.players >= MAX_PLAYERS;
+          el.bombsMinus.disabled = Number.isInteger(setup.bombs) && setup.bombs <= 1;
+          el.bombsPlus.disabled = playersValid && Number.isInteger(setup.bombs) && setup.bombs >= maxBombs;
+          el.startBtn.disabled = Boolean(setup.error);
+
+          Array.prototype.forEach.call(el.quickChips.querySelectorAll(".quick-chip"), function (chip) {
+            chip.classList.toggle("active", playersValid && Number(chip.getAttribute("data-players")) === setup.players);
+          });
+
+          el.setupSummary.classList.toggle("error", Boolean(setup.error));
+          if (setup.error) {
+            el.setupSummary.textContent = setup.error;
+          } else {
+            var safeCells = setup.players - setup.bombs;
+            var risk = Math.round((setup.bombs / setup.players) * 100);
+            el.setupSummary.innerHTML = "<span><b>" + setup.players + " người</b> • <b>" + setup.bombs + " bom</b> • " + safeCells + " ô an toàn • lượt đầu trúng bom " + risk + "%</span>";
+          }
+          return setup;
+        }
+
+        function setPlayers(value) {
+          var players = clamp(Math.round(value), MIN_PLAYERS, MAX_PLAYERS);
+          el.playersInput.value = String(players);
+          var bombs = parseInteger(el.bombsInput);
+          if (!Number.isInteger(bombs)) bombs = 1;
+          el.bombsInput.value = String(clamp(bombs, 1, players - 1));
+          refreshSetup();
+        }
+
+        function setBombs(value) {
+          var players = parseInteger(el.playersInput);
+          if (!Number.isInteger(players)) players = 8;
+          players = clamp(players, MIN_PLAYERS, MAX_PLAYERS);
+          el.playersInput.value = String(players);
+          el.bombsInput.value = String(clamp(Math.round(value), 1, players - 1));
+          refreshSetup();
+        }
+
+        function normalizeSetupInputs() {
+          var players = parseInteger(el.playersInput);
+          var bombs = parseInteger(el.bombsInput);
+          if (!Number.isInteger(players)) players = 8;
+          players = clamp(players, MIN_PLAYERS, MAX_PLAYERS);
+          if (!Number.isInteger(bombs)) bombs = 1;
+          el.playersInput.value = String(players);
+          el.bombsInput.value = String(clamp(bombs, 1, players - 1));
+          refreshSetup();
+        }
+
+        /* ---------- Âm thanh + rung ---------- */
+        var audioCtx = null;
+        function ensureAudio() {
+          if (!settings.sound) return null;
+          try {
+            if (!audioCtx) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return null;
+              audioCtx = new AC();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            return audioCtx;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function tone(freq, startOffset, duration, type, volume, endFreq) {
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          var start = ctx.currentTime + (startOffset || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), start + duration);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.16, start + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + duration + 0.03);
+        }
+
+        function noiseBurst(duration, volume, filterStart, filterEnd) {
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          var sampleRate = ctx.sampleRate;
+          var buffer = ctx.createBuffer(1, Math.ceil(sampleRate * duration), sampleRate);
+          var data = buffer.getChannelData(0);
+          for (var i = 0; i < data.length; i++) {
+            var decay = 1 - i / data.length;
+            data[i] = (Math.random() * 2 - 1) * decay * decay;
+          }
+          var source = ctx.createBufferSource();
+          var filter = ctx.createBiquadFilter();
+          var gain = ctx.createGain();
+          source.buffer = buffer;
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(filterStart, ctx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(filterEnd, ctx.currentTime + duration);
+          gain.gain.setValueAtTime(volume, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          source.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          source.start();
+        }
+
+        function sfxClick() { tone(520, 0, 0.07, "triangle", 0.08, 720); }
+        function sfxStart() {
+          noiseBurst(0.22, 0.08, 2600, 900);
+          tone(392, 0, 0.12, "triangle", 0.11);
+          tone(587, 0.09, 0.14, "triangle", 0.11);
+          tone(784, 0.18, 0.2, "triangle", 0.12);
+        }
+        function sfxSafe() {
+          tone(659, 0, 0.14, "triangle", 0.15);
+          tone(880, 0.09, 0.16, "triangle", 0.15);
+          tone(1318, 0.18, 0.24, "sine", 0.14);
+        }
+        function sfxBomb() {
+          noiseBurst(0.82, 0.5, 5200, 90);
+          tone(150, 0, 0.78, "sine", 0.42, 34);
+          tone(82, 0.04, 0.9, "triangle", 0.3, 28);
+          tone(1180, 0, 0.1, "square", 0.05, 240);
+        }
+        function sfxFinish() {
+          tone(523, 0, 0.16, "triangle", 0.13);
+          tone(659, 0.12, 0.16, "triangle", 0.13);
+          tone(784, 0.24, 0.18, "triangle", 0.14);
+          tone(1046, 0.38, 0.3, "triangle", 0.14);
+        }
+
+        function vibrate(pattern) {
+          if (!settings.vibrate || !navigator.vibrate) return;
+          try { navigator.vibrate(pattern); } catch (e) {}
+        }
+
+        /* ---------- Hiệu ứng ---------- */
+        function cellCenter(cell) {
+          var rect = cell.getBoundingClientRect();
+          return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+        }
+
+        function addFx(node, x, y, lifetime) {
+          node.style.left = x + "px";
+          node.style.top = y + "px";
+          el.fxLayer.appendChild(node);
+          window.setTimeout(function () {
+            if (node.parentNode) node.parentNode.removeChild(node);
+          }, lifetime || 1200);
+        }
+
+        function showWord(text, subtext, safe) {
+          var word = document.createElement("div");
+          word.className = "fx-word" + (safe ? " safe" : "");
+          word.innerHTML = text + (subtext ? "<small>" + subtext + "</small>" : "");
+          el.fxLayer.appendChild(word);
+          window.setTimeout(function () {
+            if (word.parentNode) word.parentNode.removeChild(word);
+          }, safe ? 900 : 1150);
+        }
+
+        function safeEffect(cell) {
+          var center = cellCenter(cell);
+          var colors = ["#43b581", "#ffd23f", "#7fc8c8", "#f2542d", "#ffffff"];
+          for (var i = 0; i < 34; i++) {
+            var piece = document.createElement("div");
+            var angle = Math.random() * Math.PI * 2;
+            var distance = 70 + Math.random() * 150;
+            piece.className = "confetti-piece";
+            piece.style.background = colors[i % colors.length];
+            piece.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+            piece.style.setProperty("--dy", (Math.sin(angle) * distance + 80) + "px");
+            piece.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+            addFx(piece, center.x, center.y, 950);
+          }
+          showWord("AN TOÀN!", "Qua lượt, cười tiếp đi", true);
+        }
+
+        function bombEffect(cell) {
+          var center = cellCenter(cell);
+          var flash = document.createElement("div");
+          flash.className = "fx-flash";
+          flash.style.setProperty("--x", center.x + "px");
+          flash.style.setProperty("--y", center.y + "px");
+          el.fxLayer.appendChild(flash);
+          window.setTimeout(function () {
+            if (flash.parentNode) flash.parentNode.removeChild(flash);
+          }, 750);
+
+          for (var r = 0; r < 2; r++) {
+            var ring = document.createElement("div");
+            ring.className = "ring";
+            ring.style.animationDelay = (r * 0.12) + "s";
+            addFx(ring, center.x, center.y, 950);
+          }
+
+          var sparkColors = ["#ffd23f", "#f2542d", "#ff8a3d", "#ffffff"];
+          for (var i = 0; i < 42; i++) {
+            var spark = document.createElement("div");
+            var angle = Math.random() * Math.PI * 2;
+            var distance = 80 + Math.random() * 230;
+            spark.className = "spark";
+            spark.style.background = sparkColors[i % sparkColors.length];
+            spark.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+            spark.style.setProperty("--dy", (Math.sin(angle) * distance + 55) + "px");
+            addFx(spark, center.x, center.y, 850);
+          }
+
+          for (var s = 0; s < 10; s++) {
+            var smoke = document.createElement("div");
+            smoke.className = "smoke";
+            smoke.style.setProperty("--dx", (Math.random() * 170 - 85) + "px");
+            smoke.style.setProperty("--dy", (-70 - Math.random() * 150) + "px");
+            smoke.style.animationDelay = (Math.random() * 0.18) + "s";
+            addFx(smoke, center.x + Math.random() * 50 - 25, center.y + Math.random() * 34 - 17, 1400);
+          }
+
+          showWord("NỔ RỒI! ZÔ!", "Trúng bom rồi, zô luôn đi", false);
+          el.playArea.classList.remove("shaking");
+          void el.playArea.offsetWidth;
+          el.playArea.classList.add("shaking");
+          window.setTimeout(function () { el.playArea.classList.remove("shaking"); }, 680);
+        }
+
+        /* ---------- Ván chơi ---------- */
+        function cupSvg() {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18h36l-4.5 34a5 5 0 0 1-5 4.4h-17a5 5 0 0 1-5-4.4z" fill="#fff" stroke="#12312e" stroke-width="4" stroke-linejoin="round"/><path d="M17.5 30h29" stroke="#f2542d" stroke-width="6" stroke-linecap="round"/><path d="M24 12c2-4 6-5 8-1 2-4 7-3 8 1" fill="none" stroke="#12312e" stroke-width="4" stroke-linecap="round"/></svg>';
+        }
+        function checkSvg() {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fff" stroke="#12312e" stroke-width="4"/><path d="M20 33l8 8 17-19" fill="none" stroke="#176b4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        }
+        function bombSvg() {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="39" r="20" fill="#12312e"/><path d="M40 23c3-8 8-11 15-11" fill="none" stroke="#12312e" stroke-width="5" stroke-linecap="round"/><path d="M55 3l2.2 6.3 6.3 2.2-6.3 2.2L55 20l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#ffd23f" stroke="#12312e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="31" r="5.5" fill="#fff" opacity=".9"/></svg>';
+        }
+
+        function columnsFor(count) {
+          return clamp(Math.round(Math.sqrt(count * 0.78)), 2, 7);
+        }
+
+        function shuffledBombs(players, bombs) {
+          var cells = [];
+          var i;
+          for (i = 0; i < players; i++) cells.push(i < bombs);
+          for (i = cells.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = cells[i];
+            cells[i] = cells[j];
+            cells[j] = temp;
+          }
+          return cells;
+        }
+
+        function updateGameUi(message, bannerClass) {
+          if (!game) return;
+          var opened = game.openedCount;
+          var unopened = game.players - opened;
+          var hiddenBombs = game.bombs - game.exploded;
+          el.unopenedStat.textContent = String(unopened);
+          el.hiddenBombsStat.textContent = String(hiddenBombs);
+          el.explodedStat.textContent = String(game.exploded);
+          el.fsUnopened.textContent = String(unopened);
+          el.fsHiddenBombs.textContent = String(hiddenBombs);
+          el.fsExploded.textContent = String(game.exploded);
+          el.toolbarStatusText.textContent = game.players + " người • " + game.bombs + " bom • đã mở " + opened + "/" + game.players;
+          if (message) {
+            el.gameBanner.innerHTML = message;
+            el.gameBanner.className = "banner" + (bannerClass ? " " + bannerClass : "");
+          }
+        }
+
+        function nextTurnMessage() {
+          var unopened = game.players - game.openedCount;
+          var hiddenBombs = game.bombs - game.exploded;
+          var turn = game.openedCount + 1;
+          var risk = unopened > 0 ? Math.round((hiddenBombs / unopened) * 100) : 0;
+          return "<span><b>Lượt mở " + turn + "/" + game.players + "</b> — chọn một ô đi! Nguy cơ trúng bom: <b>" + risk + "%</b></span>";
+        }
+
+        function renderBoard() {
+          var cols = columnsFor(game.players);
+          var rows = Math.ceil(game.players / cols);
+          el.board.style.setProperty("--cols", String(cols));
+          el.board.style.setProperty("--rows", String(rows));
+          el.board.classList.toggle("dense", game.players > 20);
+          el.board.innerHTML = "";
+          game.cells.forEach(function (_, index) {
+            var cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "cell";
+            cell.setAttribute("data-index", String(index));
+            cell.setAttribute("aria-label", "Mở ô số " + (index + 1));
+            cell.innerHTML = '<span class="cell-number">' + (index + 1) + '</span>' + cupSvg() + '<span class="cell-label">Chọn ô</span>';
+            cell.addEventListener("click", function () { openCell(index, cell); });
+            el.board.appendChild(cell);
+          });
+        }
+
+        function startGame(players, bombs) {
+          gameSerial += 1;
+          boardLocked = false;
+          if (endTimer) window.clearTimeout(endTimer);
+          el.endModal.hidden = true;
+          game = {
+            players: players,
+            bombs: bombs,
+            cells: shuffledBombs(players, bombs),
+            opened: {},
+            openedCount: 0,
+            exploded: 0,
+            safeOpened: 0,
+            finished: false
+          };
+          document.body.classList.add("playing");
+          el.setupScreen.hidden = true;
+          el.gameScreen.hidden = false;
+          el.fullscreenBtn.hidden = false;
+          renderBoard();
+          updateGameUi(nextTurnMessage(), "");
+        }
+
+        function revealRemainingSafe() {
+          Array.prototype.forEach.call(el.board.children, function (cell, index) {
+            if (!game.opened[index]) {
+              cell.disabled = true;
+              cell.classList.add("opened", "revealed-safe");
+              cell.setAttribute("aria-label", "Ô số " + (index + 1) + " an toàn");
+              cell.innerHTML = '<span class="cell-number">' + (index + 1) + '</span>' + checkSvg() + '<span class="cell-label">An toàn</span>';
+            }
+          });
+        }
+
+        function finishGame(serial) {
+          if (!game || game.finished || serial !== gameSerial) return;
+          game.finished = true;
+          boardLocked = true;
+          revealRemainingSafe();
+          var safeLeft = game.players - game.bombs - game.safeOpened;
+          updateGameUi("<span><b>Hết bom rồi!</b> Các ô còn lại đều an toàn.</span>", "done");
+          sfxFinish();
+          vibrate([50, 40, 90]);
+          el.endTitle.textContent = "Hết bom rồi!";
+          el.endMessage.textContent = safeLeft > 0
+            ? "Mọi quả bom đã nổ, còn " + safeLeft + " ô an toàn chưa cần mở. Ai chưa tới lượt thì thoát nạn."
+            : "Mọi quả bom đã nổ và toàn bộ ô an toàn cũng đã được mở.";
+          el.endPlayers.textContent = String(game.players);
+          el.endExploded.textContent = String(game.exploded);
+          el.endSafeLeft.textContent = String(safeLeft);
+          el.endModal.hidden = false;
+          el.endNewRoundBtn.focus();
+        }
+
+        function openCell(index, cell) {
+          if (!game || game.finished || boardLocked || game.opened[index]) return;
+          ensureAudio();
+          game.opened[index] = true;
+          game.openedCount += 1;
+          cell.disabled = true;
+          cell.classList.add("opened");
+          var isBomb = game.cells[index];
+          var serial = gameSerial;
+
+          if (isBomb) {
+            game.exploded += 1;
+            cell.classList.add("bomb-open");
+            cell.setAttribute("aria-label", "Ô số " + (index + 1) + " đã nổ");
+            cell.innerHTML = '<span class="cell-number">' + (index + 1) + '</span>' + bombSvg() + '<span class="cell-label">Nổ rồi</span>';
+            boardLocked = true;
+            updateGameUi("<span><b>NỔ RỒI! ZÔ!</b> Ô " + (index + 1) + " là bom.</span>", "bomb");
+            bombEffect(cell);
+            sfxBomb();
+            vibrate([180, 70, 260, 70, 180]);
+            window.setTimeout(function () {
+              if (serial !== gameSerial || !game || game.finished) return;
+              boardLocked = false;
+              if (game.exploded >= game.bombs) {
+                finishGame(serial);
+              } else {
+                updateGameUi(nextTurnMessage(), "");
+              }
+            }, 980);
+          } else {
+            game.safeOpened += 1;
+            cell.classList.add("safe-open");
+            cell.setAttribute("aria-label", "Ô số " + (index + 1) + " an toàn");
+            cell.innerHTML = '<span class="cell-number">' + (index + 1) + '</span>' + checkSvg() + '<span class="cell-label">An toàn</span>';
+            boardLocked = true;
+            updateGameUi("<span><b>AN TOÀN!</b> Ô " + (index + 1) + " không có bom.</span>", "safe");
+            safeEffect(cell);
+            sfxSafe();
+            vibrate(45);
+            window.setTimeout(function () {
+              if (serial !== gameSerial || !game || game.finished) return;
+              boardLocked = false;
+              if (game.exploded >= game.bombs) {
+                finishGame(serial);
+              } else {
+                updateGameUi(nextTurnMessage(), "");
+              }
+            }, 620);
+          }
+        }
+
+        function showSetup() {
+          exitFullscreen();
+          gameSerial += 1;
+          boardLocked = false;
+          if (endTimer) window.clearTimeout(endTimer);
+          el.endModal.hidden = true;
+          document.body.classList.remove("playing");
+          el.gameScreen.hidden = true;
+          el.setupScreen.hidden = false;
+          el.fullscreenBtn.hidden = true;
+          el.toolbarStatusText.textContent = "Chốt đội hình rồi gài bom";
+          refreshSetup();
+        }
+
+        /* ---------- Toàn màn hình ---------- */
+        function enterFullscreen() {
+          if (!game || el.gameScreen.hidden) return;
+          ensureAudio();
+          document.body.classList.add("fs");
+          updateGameUi();
+          var root = document.documentElement;
+          var request = root.requestFullscreen || root.webkitRequestFullscreen;
+          if (request && !document.fullscreenElement && !document.webkitFullscreenElement) {
+            try {
+              var result = request.call(root);
+              if (result && result.catch) result.catch(function () {});
+              nativeFullscreen = true;
+            } catch (e) {
+              nativeFullscreen = false;
+            }
+          }
+          vibrate(30);
+        }
+
+        function exitFullscreen() {
+          if (!document.body.classList.contains("fs") && !document.fullscreenElement && !document.webkitFullscreenElement) return;
+          document.body.classList.remove("fs");
+          nativeFullscreen = false;
+          var exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if ((document.fullscreenElement || document.webkitFullscreenElement) && exit) {
+            try {
+              var result = exit.call(document);
+              if (result && result.catch) result.catch(function () {});
+            } catch (e) {}
+          }
+        }
+
+        function onNativeFullscreenChange() {
+          var active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (active) {
+            nativeFullscreen = true;
+            document.body.classList.add("fs");
+          } else if (nativeFullscreen) {
+            nativeFullscreen = false;
+            document.body.classList.remove("fs");
+          }
+        }
+
+        /* ---------- Cài đặt ---------- */
+        function refreshSettings() {
+          el.soundSwitch.setAttribute("aria-checked", settings.sound ? "true" : "false");
+          el.vibrateSwitch.setAttribute("aria-checked", settings.vibrate ? "true" : "false");
+        }
+
+        /* ---------- Sự kiện ---------- */
+        el.playersMinus.addEventListener("click", function () {
+          var players = parseInteger(el.playersInput);
+          setPlayers((Number.isInteger(players) ? players : 8) - 1);
+          sfxClick(); vibrate(18);
+        });
+        el.playersPlus.addEventListener("click", function () {
+          var players = parseInteger(el.playersInput);
+          setPlayers((Number.isInteger(players) ? players : 8) + 1);
+          sfxClick(); vibrate(18);
+        });
+        el.bombsMinus.addEventListener("click", function () {
+          var bombs = parseInteger(el.bombsInput);
+          setBombs((Number.isInteger(bombs) ? bombs : 1) - 1);
+          sfxClick(); vibrate(18);
+        });
+        el.bombsPlus.addEventListener("click", function () {
+          var bombs = parseInteger(el.bombsInput);
+          setBombs((Number.isInteger(bombs) ? bombs : 1) + 1);
+          sfxClick(); vibrate(18);
+        });
+        el.playersInput.addEventListener("input", refreshSetup);
+        el.bombsInput.addEventListener("input", refreshSetup);
+        el.playersInput.addEventListener("blur", normalizeSetupInputs);
+        el.bombsInput.addEventListener("blur", normalizeSetupInputs);
+
+        el.quickChips.addEventListener("click", function (event) {
+          var chip = event.target.closest(".quick-chip");
+          if (!chip) return;
+          setPlayers(Number(chip.getAttribute("data-players")));
+          sfxClick(); vibrate(22);
+        });
+
+        el.startBtn.addEventListener("click", function () {
+          var setup = refreshSetup();
+          if (setup.error) {
+            vibrate([60, 40, 60]);
+            return;
+          }
+          ensureAudio();
+          sfxStart();
+          vibrate([35, 35, 70]);
+          startGame(setup.players, setup.bombs);
+        });
+
+        el.newRoundBtn.addEventListener("click", function () {
+          if (!game) return;
+          ensureAudio(); sfxStart(); vibrate(35);
+          startGame(game.players, game.bombs);
+        });
+        el.changeSetupBtn.addEventListener("click", function () {
+          sfxClick(); vibrate(25);
+          showSetup();
+        });
+        el.endNewRoundBtn.addEventListener("click", function () {
+          if (!game) return;
+          ensureAudio(); sfxStart(); vibrate(35);
+          startGame(game.players, game.bombs);
+        });
+        el.endChangeSetupBtn.addEventListener("click", function () {
+          sfxClick(); vibrate(25);
+          showSetup();
+        });
+
+        el.settingsBtn.addEventListener("click", function () {
+          ensureAudio(); sfxClick(); vibrate(20);
+          refreshSettings();
+          el.settingsModal.hidden = false;
+          el.settingsCloseBtn.focus();
+        });
+        el.settingsCloseBtn.addEventListener("click", function () {
+          el.settingsModal.hidden = true;
+          sfxClick();
+        });
+        el.settingsModal.addEventListener("click", function (event) {
+          if (event.target === el.settingsModal) el.settingsModal.hidden = true;
+        });
+        el.soundSwitch.addEventListener("click", function () {
+          settings.sound = !settings.sound;
+          refreshSettings();
+          if (settings.sound) sfxSafe();
+          vibrate(30);
+        });
+        el.vibrateSwitch.addEventListener("click", function () {
+          settings.vibrate = !settings.vibrate;
+          refreshSettings();
+          if (settings.vibrate) vibrate(55);
+          sfxClick();
+        });
+
+        el.fullscreenBtn.addEventListener("click", enterFullscreen);
+        el.fsExitBtn.addEventListener("click", function () {
+          exitFullscreen();
+          vibrate(25);
+        });
+        el.stage.addEventListener("click", function (event) {
+          if (document.body.classList.contains("fs") && event.target === el.stage) {
+            exitFullscreen();
+            vibrate(25);
+          }
+        });
+        document.addEventListener("fullscreenchange", onNativeFullscreenChange);
+        document.addEventListener("webkitfullscreenchange", onNativeFullscreenChange);
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") return;
+          if (!el.settingsModal.hidden) {
+            el.settingsModal.hidden = true;
+          } else if (document.body.classList.contains("fs")) {
+            exitFullscreen();
+          }
+        });
+
+        refreshSetup();
+        refreshSettings();
+      })();
+    </script>
+  </body>
+</html>

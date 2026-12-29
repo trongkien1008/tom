@@ -14,6 +14,7 @@ Repo lưu các project web do A Kòi (Nguyễn Trọng Kiên) và trợ lý Tôm
 | `chia-tien-chuyen-di/` | Chia tiền chuyến đi | Ghi thu chi nhóm, chia tiền, VietQR (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 | `huan-luyen-vien-gym/` | Huấn luyện viên gym | Giáo án cá nhân, log từng set, thư viện bài tập (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 | `zo-di/` | Zô đi | Game thẻ bài party 75 lá chơi trên điện thoại, death-mode đếm ly vật chứa, đoán logo thương hiệu, toàn màn hình |
+| `no-thi-zo/` | Nổ thì Zô | Game party chọn ô tránh bom: nhập số người và số bom, mở ô an toàn confetti, trúng bom nổ rung màn hình, toàn màn hình |
 
 Phong cách chung: neo-brutalist mint/teal/vàng, viền đen bóng cứng, font Be Vietnam Pro, ưu tiên điện thoại.
 
