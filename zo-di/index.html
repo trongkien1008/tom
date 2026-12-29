@@ -26,20 +26,34 @@
         outline: 3px solid #12312e; outline-offset: 3px;
       }
 
-      .wrap { max-width: 600px; margin: 0 auto; padding: 12px 16px 8px; }
+      .wrap { max-width: 600px; margin: 0 auto; }
+      /* Màn chơi vừa đúng một màn hình điện thoại dọc, không cần cuộn để chơi.
+         Lịch sử, luật chơi và thư viện bài nằm ở phần .below phía dưới. */
+      .play {
+        height: 100vh;
+        height: calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        min-height: 480px;
+        display: flex; flex-direction: column; gap: 8px;
+        padding: max(10px, env(safe-area-inset-top, 0px)) 14px 8px;
+      }
+      .below { padding: 2px 16px 8px; }
+      .more-link {
+        flex: none; align-self: center; border: none; background: none;
+        padding: 1px 12px 3px; font-weight: 800; font-size: 12.5px; color: #175e5e; opacity: .85;
+      }
 
       /* ---------- Thanh trạng thái ---------- */
-      .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+      .stats { flex: none; display: flex; gap: 8px; flex-wrap: wrap; }
       .pill {
         flex: 1 1 auto; text-align: center;
         background: #fff; border: 3px solid #12312e; border-radius: 999px;
         box-shadow: 4px 4px 0 #12312e;
-        padding: 6px 12px; font-weight: 800; font-size: 14.5px; white-space: nowrap;
+        padding: 5px 10px; font-weight: 800; font-size: 13.5px; white-space: nowrap;
       }
-      .pill b { font-size: 19px; }
+      .pill b { font-size: 17px; }
       .pill .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #12312e; margin-right: 6px; vertical-align: -1px; }
       .progress {
-        margin-top: 10px; height: 13px; background: #fff;
+        flex: none; height: 11px; background: #fff;
         border: 3px solid #12312e; border-radius: 999px; overflow: hidden;
       }
       .progress > div {
@@ -48,16 +62,15 @@
         transition: width .45s ease;
       }
 
-      /* ---------- Death-mode ---------- */
+      /* ---------- Death-mode: bộ đếm ly gọn một hàng ---------- */
       .death-panel {
-        margin-top: 12px; background: #fff; border: 3px solid #12312e;
-        border-radius: 20px; box-shadow: 6px 6px 0 #12312e; padding: 12px 14px;
-        transition: background .25s ease;
+        flex: none; display: flex; align-items: center; gap: 10px;
+        background: #2a1454; color: #fff; border: 3px solid #12312e;
+        border-radius: 18px; box-shadow: 5px 5px 0 #12312e; padding: 8px 12px;
       }
-      .death-panel.on { background: #2a1454; color: #fff; }
-      .death-row { display: flex; align-items: center; gap: 12px; }
-      .death-title { font-weight: 900; font-size: 19px; letter-spacing: .4px; }
-      .death-sub { font-size: 13.5px; font-weight: 600; opacity: .85; margin-top: 2px; line-height: 1.45; }
+      .death-panel[hidden] { display: none; }
+      .vessel-title { font-weight: 900; font-size: 13px; letter-spacing: .5px; line-height: 1.3; white-space: nowrap; }
+      .vessel-title span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0; opacity: .85; }
       .switch {
         margin-left: auto; flex: 0 0 auto; width: 72px; height: 40px; min-height: 40px;
         border: 3px solid #12312e; border-radius: 999px; background: #d7e8e5;
@@ -70,24 +83,18 @@
       }
       .switch[aria-checked="true"] { background: #ffd23f; }
       .switch[aria-checked="true"]::after { left: 34px; background: #f2542d; }
-      .vessel-row {
-        display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px;
-        padding-top: 10px; border-top: 3px dashed rgba(18, 49, 46, .35);
-      }
-      .death-panel.on .vessel-row { border-top-color: rgba(255,255,255,.4); }
-      .vessel-label { font-weight: 800; font-size: 15px; line-height: 1.35; flex: 1 1 130px; }
-      .vessel-controls { display: flex; gap: 8px; margin-left: auto; }
       .vessel-count {
-        font-weight: 900; font-size: 30px; line-height: 1; flex: 0 0 auto;
+        font-weight: 900; font-size: 26px; line-height: 1; flex: 0 0 auto;
         background: #ffd23f; color: #12312e; border: 3px solid #12312e;
-        border-radius: 14px; padding: 6px 14px; box-shadow: 3px 3px 0 #12312e;
-        min-width: 86px; text-align: center;
+        border-radius: 14px; padding: 6px 12px; box-shadow: 3px 3px 0 #12312e;
+        min-width: 80px; text-align: center; white-space: nowrap;
       }
       .vessel-count small { font-size: 14px; font-weight: 800; }
-      .vessel-count.pop { animation: pop .35s ease; }
+      .vessel-count.pop, .fs-vessel-count.pop { animation: pop .35s ease; }
       @keyframes pop { 40% { transform: scale(1.18) rotate(-2deg); } }
+      .vessel-controls { display: flex; gap: 6px; margin-left: auto; }
       .mini-btn {
-        min-width: 42px; height: 42px; min-height: 42px; padding: 0 12px; flex: 0 0 auto; white-space: nowrap;
+        min-width: 40px; height: 40px; min-height: 40px; padding: 0 10px; flex: 0 0 auto; white-space: nowrap;
         background: #fff; color: #12312e; border: 3px solid #12312e; border-radius: 12px;
         font-weight: 900; font-size: 18px; box-shadow: 3px 3px 0 #12312e;
       }
@@ -96,39 +103,88 @@
 
       /* ---------- Banner hiệu ứng ---------- */
       .banner {
-        margin-top: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center;
-        text-align: center; padding: 8px 14px; border-radius: 18px;
+        flex: none; min-height: 44px; display: flex; align-items: center; justify-content: center;
+        text-align: center; padding: 6px 12px; border-radius: 16px;
         border: 3px solid #12312e; background: #fff; box-shadow: 5px 5px 0 #12312e;
-        font-weight: 800; font-size: 16.5px; line-height: 1.45;
+        font-weight: 800; font-size: 14.5px; line-height: 1.4;
       }
       .banner.kich { background: #ffd23f; }
-      .banner.boc { background: #f2542d; color: #fff; font-size: 19px; }
+      .banner.boc { background: #f2542d; color: #fff; font-size: 16.5px; }
       .banner.empty { background: #7fc8c8; }
-      .banner .big { font-size: 26px; font-weight: 900; }
+      .banner .big { font-size: 21px; font-weight: 900; }
 
       /* ---------- Lá bài ---------- */
-      .stage-tools { display: flex; justify-content: flex-end; margin-top: 12px; }
+      .stage-tools { flex: none; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      body:not(.death-on) .mark-badge { display: none; }
+
+      /* ---------- Popup + Cài đặt ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 90; background: rgba(18, 49, 46, .55);
+        display: flex; align-items: center; justify-content: center; padding: 18px;
+      }
+      .modal-backdrop[hidden] { display: none; }
+      .modal-card {
+        width: min(92vw, 420px); max-height: calc(100dvh - 40px); overflow-y: auto;
+        background: #fff; color: #12312e; border: 4px solid #12312e; border-radius: 24px;
+        box-shadow: 8px 8px 0 #12312e; padding: 22px 20px;
+        text-align: center; animation: modalPop .3s cubic-bezier(.34, 1.4, .5, 1);
+      }
+      @keyframes modalPop { from { transform: scale(.85) rotate(-2deg); opacity: 0; } }
+      .modal-emoji { font-size: 52px; line-height: 1.1; }
+      .modal-card h2 { margin: 6px 0 8px; font-size: 28px; font-weight: 900; }
+      .modal-card p { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.55; }
+      .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+      .modal-primary {
+        min-height: 58px; border: 4px solid #12312e; border-radius: 18px;
+        background: #ffd23f; color: #12312e; font-size: 19px; font-weight: 900;
+        box-shadow: 5px 5px 0 #12312e;
+      }
+      .modal-primary:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #12312e; }
+      .modal-secondary {
+        min-height: 48px; border: 3px solid #12312e; border-radius: 16px;
+        background: #fff; color: #12312e; font-size: 15.5px; font-weight: 800;
+        box-shadow: 4px 4px 0 #12312e;
+      }
+      .modal-secondary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #12312e; }
+      .settings-card { text-align: left; }
+      .settings-card h2 { text-align: center; }
+      .setting-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 14px 0; border-top: 3px dashed rgba(18, 49, 46, .3);
+      }
+      .setting-row:first-of-type { border-top: none; }
+      .setting-name { font-weight: 900; font-size: 17px; }
+      .setting-desc { font-size: 13.5px; font-weight: 600; opacity: .85; margin-top: 2px; line-height: 1.45; }
+      .settings-card .modal-actions { margin-top: 14px; }
       .fs-btn {
         display: inline-flex; align-items: center; gap: 8px;
-        min-height: 44px; padding: 0 18px;
+        min-height: 40px; padding: 0 14px;
         background: #fff; color: #12312e; border: 3px solid #12312e; border-radius: 999px;
-        font-weight: 900; font-size: 15px; box-shadow: 4px 4px 0 #12312e;
+        font-weight: 900; font-size: 14px; box-shadow: 4px 4px 0 #12312e;
       }
       .fs-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #12312e; }
       .fs-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
-      .stage { position: relative; margin: 10px auto 6px; width: min(84vw, 360px); }
-      .stage::before, .stage::after {
-        content: ""; position: absolute; inset: 0; border-radius: 26px;
-        border: 3px solid #12312e; background: #fff;
+      .stage {
+        position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+        display: flex; align-items: center; justify-content: center;
+        container-type: size;
       }
-      .stage::before { transform: rotate(-2.4deg) translate(-6px, 5px); background: #ffd23f; }
-      .stage::after { transform: rotate(1.8deg) translate(6px, 4px); background: #7fc8c8; }
       .card-scene {
-        position: relative; z-index: 1; width: 100%; aspect-ratio: 5 / 7.1;
+        position: relative; z-index: 1;
+        width: min(84vw, 360px);
+        width: min(100cqw, 70.42cqh, 440px);
+        aspect-ratio: 5 / 7.1;
         perspective: 1200px; cursor: pointer; border-radius: 26px;
+        container-type: inline-size;
       }
+      .card-scene::before, .card-scene::after {
+        content: ""; position: absolute; inset: 0; border-radius: 26px;
+        border: 3px solid #12312e; background: #fff; z-index: 0;
+      }
+      .card-scene::before { transform: rotate(-2.4deg) translate(-6px, 5px); background: #ffd23f; }
+      .card-scene::after { transform: rotate(1.8deg) translate(6px, 4px); background: #7fc8c8; }
       .card-inner {
-        position: relative; width: 100%; height: 100%;
+        position: relative; z-index: 1; width: 100%; height: 100%;
         transform-style: preserve-3d;
         transition: transform .55s cubic-bezier(.34, 1.3, .5, 1);
       }
@@ -144,71 +200,67 @@
         border: 4px solid #12312e; box-shadow: 8px 10px 0 rgba(18, 49, 46, .9);
         backface-visibility: hidden; -webkit-backface-visibility: hidden;
         display: flex; flex-direction: column; align-items: center; text-align: center;
-        padding: 22px 24px;
+        padding: 6cqw 6.5cqw;
       }
       .face.back {
         background-color: #175e5e;
         background-image: radial-gradient(rgba(255,255,255,.16) 2px, transparent 2.4px);
         background-size: 24px 24px;
-        color: #fff; justify-content: center; gap: 14px;
+        color: #fff; justify-content: center; gap: 3.5cqw;
       }
       .back-oval {
         background: #ffd23f; color: #12312e; border: 4px solid #12312e;
-        border-radius: 50%; padding: 26px 34px; transform: rotate(-6deg);
+        border-radius: 50%; padding: 7cqw 9.5cqw; transform: rotate(-6deg);
         box-shadow: 5px 6px 0 rgba(0,0,0,.35);
       }
-      .back-logo { font-size: 52px; font-weight: 900; letter-spacing: .5px; line-height: 1.05; }
+      .back-logo { font-size: 14.5cqw; font-weight: 900; letter-spacing: .5px; line-height: 1.05; }
       .back-hint {
-        font-weight: 700; font-size: 15px; background: #fff; color: #12312e;
-        border: 3px solid #12312e; border-radius: 999px; padding: 8px 18px;
+        font-weight: 700; font-size: 4.2cqw; background: #fff; color: #12312e;
+        border: 3px solid #12312e; border-radius: 999px; padding: 2.2cqw 5cqw;
         box-shadow: 4px 4px 0 #12312e; animation: bob 1.6s ease-in-out infinite;
       }
       @keyframes bob { 50% { transform: translateY(-5px); } }
       .back-hint[hidden] { display: none; }
       .back-types { display: flex; gap: 8px; }
-      .back-types span { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #12312e; }
+      .back-types span { width: 5cqw; height: 5cqw; border-radius: 50%; border: 3px solid #12312e; }
 
       .face.front { transform: rotateY(180deg); }
       .front-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       .type-badge {
-        font-weight: 900; font-size: 15px; letter-spacing: 1.2px; text-transform: uppercase;
-        border: 3px solid #12312e; border-radius: 999px; padding: 5px 14px;
+        font-weight: 900; font-size: 4.2cqw; letter-spacing: 1.2px; text-transform: uppercase;
+        border: 3px solid #12312e; border-radius: 999px; padding: 1.4cqw 3.8cqw;
         background: #fff; color: #12312e; box-shadow: 3px 3px 0 #12312e;
       }
       .mark-badge {
-        font-weight: 900; font-size: 14px; border: 3px solid #12312e; border-radius: 999px;
-        padding: 5px 12px; background: #12312e; color: #ffd23f; white-space: nowrap;
+        font-weight: 900; font-size: 3.9cqw; border: 3px solid #12312e; border-radius: 999px;
+        padding: 1.4cqw 3.4cqw; background: #12312e; color: #ffd23f; white-space: nowrap;
       }
       .mark-badge.boc { background: #ffd23f; color: #12312e; }
       .card-oval {
-        margin-top: 30px; width: 168px; height: 104px; border-radius: 50%;
+        margin-top: 8cqw; width: 46cqw; height: 28.5cqw; border-radius: 50%;
         transform: rotate(-7deg); display: flex; align-items: center; justify-content: center;
         border: 4px solid rgba(18, 49, 46, .55);
       }
-      .card-oval svg { width: 62px; height: 62px; }
-      .card-oval .glyph { font-size: 64px; font-weight: 900; line-height: 1; }
-      .card-name { margin: 26px 0 0; font-size: clamp(30px, 8.6vw, 40px); font-weight: 900; line-height: 1.18; }
-      .card-divider { width: 64px; height: 6px; border-radius: 3px; background: currentColor; opacity: .55; margin: 16px 0 14px; }
-      .card-task { margin: 0; font-size: clamp(18px, 5.2vw, 22px); font-weight: 700; line-height: 1.5; }
-      .card-foot { margin-top: auto; font-size: 13.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .8; }
+      .card-oval svg { width: 17cqw; height: 17cqw; }
+      .card-oval .glyph { font-size: 17.5cqw; font-weight: 900; line-height: 1; }
+      .card-name { margin: 7cqw 0 0; font-size: 11cqw; font-weight: 900; line-height: 1.18; }
+      .card-divider { width: 18cqw; height: 6px; border-radius: 3px; background: currentColor; opacity: .55; margin: 4.5cqw 0 4cqw; }
+      .card-task { margin: 0; font-size: 6.1cqw; font-weight: 700; line-height: 1.45; }
+      .card-foot { margin-top: auto; font-size: 3.8cqw; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .8; }
 
       .confetti { position: absolute; z-index: 3; width: 10px; height: 16px; pointer-events: none; border: 2px solid rgba(18,49,46,.6); }
 
       /* ---------- Nút hành động ---------- */
-      .actions {
-        position: sticky; bottom: 0; z-index: 5;
-        display: flex; gap: 12px; margin-top: 20px; padding: 12px 0 calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        background: linear-gradient(transparent, #e8f4f2 34%);
-      }
+      .actions { flex: none; display: flex; gap: 10px; }
       .draw-btn {
-        flex: 1; min-height: 64px; border: 4px solid #12312e; border-radius: 20px;
+        flex: 1; min-height: 60px; border: 4px solid #12312e; border-radius: 20px;
         background: #ffd23f; color: #12312e; font-size: 22px; font-weight: 900;
         box-shadow: 6px 6px 0 #12312e; letter-spacing: .3px;
       }
       .draw-btn:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #12312e; }
       .draw-btn:disabled { opacity: .55; }
       .shuffle-btn {
-        min-height: 64px; padding: 0 18px; border: 4px solid #12312e; border-radius: 20px;
+        min-height: 60px; padding: 0 18px; border: 4px solid #12312e; border-radius: 20px;
         background: #7fc8c8; color: #12312e; font-size: 16.5px; font-weight: 900;
         box-shadow: 6px 6px 0 #12312e;
       }
@@ -216,7 +268,7 @@
 
       /* ---------- Lịch sử + thông tin ---------- */
       .history { margin-top: 6px; }
-      .history h2, .info h2 { font-size: 17px; font-weight: 900; margin: 18px 0 10px; }
+      .history h2, .info h2 { font-size: 17px; font-weight: 900; margin: 12px 0 10px; }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; }
       .chip {
         border: 3px solid #12312e; border-radius: 999px; padding: 5px 12px;
@@ -249,7 +301,7 @@
       .footer { text-align: center; font-size: 13px; font-weight: 700; opacity: .7; padding: 22px 8px 14px; line-height: 1.6; }
 
 
-      /* ---------- Hồi hộp lật bài ---------- */
+      /* ---------- Đang xáo bài rồi lật ---------- */
       .card-scene.suspense .card-inner { animation: suspenseShake .5s ease-in-out infinite; }
       .card-scene.suspense.intense .card-inner { animation-duration: .26s; }
       @keyframes suspenseShake {
@@ -259,11 +311,11 @@
         75% { transform: rotate(-1.5deg) translate(-3px, -2px); }
       }
       .suspense-badge {
-        position: absolute; top: 16px; right: 16px; z-index: 2;
-        width: 66px; height: 66px; border-radius: 50%;
+        position: absolute; top: 4.5cqw; right: 4.5cqw; z-index: 2;
+        width: 18cqw; height: 18cqw; border-radius: 50%;
         background: #f2542d; color: #fff; border: 4px solid #12312e;
         box-shadow: 4px 4px 0 #12312e;
-        font-size: 34px; font-weight: 900;
+        font-size: 9.5cqw; font-weight: 900;
         display: flex; align-items: center; justify-content: center;
       }
       .suspense-badge[hidden] { display: none; }
@@ -271,78 +323,81 @@
       @keyframes badgePop { 40% { transform: scale(1.24) rotate(-5deg); } }
 
       /* ---------- Logo thương hiệu ---------- */
-      .logo-panel { margin-top: 10px; width: 100%; }
+      .logo-panel { margin-top: 3cqw; width: 100%; }
       .logo-panel[hidden] { display: none; }
-      .face.front.brand-mode { padding: 14px 20px; }
+      .face.front.brand-mode { padding: 4cqw 5.5cqw; }
       .face.front.brand-mode .card-oval { display: none; }
-      .face.front.brand-mode .card-name { margin-top: 12px; font-size: 28px; line-height: 1.15; }
-      .face.front.brand-mode .card-divider { margin: 10px 0 8px; }
-      .face.front.brand-mode .card-task { font-size: 17.5px; line-height: 1.4; }
+      .face.front.brand-mode .card-name { margin-top: 3.5cqw; font-size: 7.8cqw; line-height: 1.15; }
+      .face.front.brand-mode .card-divider { margin: 3cqw 0 2.5cqw; }
+      .face.front.brand-mode .card-task { font-size: 4.9cqw; line-height: 1.4; }
       .face.front.brand-mode .card-foot { display: none; }
       .logo-box {
         background: #fff; border: 4px solid #12312e; border-radius: 20px;
         box-shadow: 5px 5px 0 rgba(18, 49, 46, .85);
-        height: 96px; display: flex; align-items: center; justify-content: center;
+        height: 27cqw; display: flex; align-items: center; justify-content: center;
         padding: 8px;
       }
-      .logo-box svg { height: 78px; width: auto; max-width: 94%; }
-      .logo-hint { margin-top: 7px; font-weight: 800; font-size: 14px; }
+      .logo-box svg { height: 22cqw; width: auto; max-width: 94%; }
+      .logo-hint { margin-top: 2cqw; font-weight: 800; font-size: 3.9cqw; }
       .reveal-btn {
-        margin-top: 7px; min-height: 44px; padding: 0 24px;
+        margin-top: 2cqw; min-height: max(40px, 12cqw); padding: 0 6.5cqw;
         border: 3px solid #12312e; border-radius: 999px;
         background: #12312e; color: #ffd23f;
-        font-weight: 900; font-size: 16px; box-shadow: 4px 4px 0 rgba(18, 49, 46, .55);
+        font-weight: 900; font-size: 4.5cqw; box-shadow: 4px 4px 0 rgba(18, 49, 46, .55);
       }
       .reveal-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(18, 49, 46, .55); }
       .reveal-btn[hidden] { display: none; }
       .logo-answer {
-        margin-top: 7px; display: inline-block;
-        font-weight: 900; font-size: 21px;
+        margin-top: 2cqw; display: inline-block;
+        font-weight: 900; font-size: 5.8cqw;
         background: #fff; color: #12312e;
         border: 3px solid #12312e; border-radius: 999px;
-        padding: 8px 20px; box-shadow: 4px 4px 0 #12312e;
+        padding: 2.2cqw 5.5cqw; box-shadow: 4px 4px 0 #12312e;
       }
       .logo-answer[hidden] { display: none; }
 
-      /* ---------- Toàn màn hình: chỉ hiện lá bài ---------- */
+      /* ---------- Toàn màn hình: lá bài + bộ đếm ly khi death-mode bật ---------- */
       body.fs-mode { overflow: hidden; }
-      body.fs-mode .wrap {
-        max-width: none; height: 100vh; height: 100dvh;
-        padding: 62px 8px 104px;
-        display: flex; align-items: center; justify-content: center;
+      body.fs-mode .play {
+        height: 100vh; height: 100dvh;
+        padding: 18px 10px calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transition: padding .25s ease;
       }
-      body.fs-mode .wrap > *:not(.stage) { display: none !important; }
-      body.fs-mode .stage {
-        margin: 0 auto;
-        width: min(92vw, calc((100vh - 188px) * 0.7042), 600px);
-        width: min(92vw, calc((100dvh - 188px) * 0.7042), 600px);
+      body.fs-mode.death-on .play { padding-top: 86px; }
+      body.fs-mode.fs-has-notice .play { padding-top: 78px; }
+      body.fs-mode.death-on.fs-has-notice .play { padding-top: 142px; }
+      body.fs-mode .play > *:not(.stage) { display: none !important; }
+      body.fs-mode .below { display: none !important; }
+      body.fs-mode .card-scene {
+        width: min(94vw, 600px);
+        width: min(100cqw, 70.42cqh, 600px);
       }
-      body.fs-mode .face { padding: 26px 28px; }
-      body.fs-mode .card-name { font-size: clamp(34px, 9.5vw, 52px); }
-      body.fs-mode .card-task { font-size: clamp(20px, 5.6vw, 27px); }
-      body.fs-mode .card-oval { width: 196px; height: 122px; margin-top: 34px; }
-      body.fs-mode .card-oval svg { width: 74px; height: 74px; }
-      body.fs-mode .card-oval .glyph { font-size: 76px; }
-      body.fs-mode .back-logo { font-size: clamp(58px, 15vw, 86px); }
-      body.fs-mode .back-hint { font-size: 17px; padding: 10px 22px; }
-      body.fs-mode .suspense-badge { width: 78px; height: 78px; font-size: 40px; }
-      body.fs-mode .face.front.brand-mode .card-name { font-size: clamp(30px, 8vw, 40px); }
-      body.fs-mode .face.front.brand-mode .card-task { font-size: clamp(18px, 5vw, 23px); }
-      body.fs-mode .logo-box { height: 148px; }
-      body.fs-mode .logo-box svg { height: 128px; }
-      body.fs-mode .logo-hint { font-size: 16px; }
-      body.fs-mode .reveal-btn { min-height: 50px; font-size: 18px; padding: 0 30px; }
-      body.fs-mode .logo-answer { font-size: 24px; }
 
       .fs-hud {
         position: fixed; z-index: 60; inset: 0;
         pointer-events: none;
       }
       .fs-hud[hidden] { display: none; }
-      .fs-status {
+      .fs-top {
         position: absolute;
         top: max(10px, env(safe-area-inset-top, 0px)); left: 10px; right: 10px;
-        max-width: 560px; margin: 0 auto; text-align: center;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+      }
+      .fs-vessel {
+        display: flex; align-items: center; gap: 8px; white-space: nowrap;
+        background: #2a1454; color: #fff; border: 3px solid #12312e; border-radius: 999px;
+        box-shadow: 4px 4px 0 #12312e; padding: 6px 8px 6px 16px;
+        font-weight: 900; font-size: 14.5px; pointer-events: auto;
+      }
+      .fs-vessel[hidden] { display: none; }
+      .fs-vessel-count {
+        background: #ffd23f; color: #12312e; border: 3px solid #12312e; border-radius: 999px;
+        padding: 1px 14px; font-size: 25px; line-height: 1.2; min-width: 84px; text-align: center;
+      }
+      .fs-vessel-count small { font-size: 13px; font-weight: 800; }
+      .fs-vessel .mini-btn { min-width: 38px; height: 38px; min-height: 38px; border-radius: 999px; padding: 0; }
+      .fs-status {
+        max-width: 560px; text-align: center;
         background: #fff; color: #12312e; border: 3px solid #12312e; border-radius: 16px;
         box-shadow: 4px 4px 0 #12312e; padding: 8px 14px;
         font-weight: 900; font-size: 15px; line-height: 1.4;
@@ -362,48 +417,32 @@
       }
       .fs-exit:active { transform: translateX(-50%) translate(3px, 3px); box-shadow: 2px 2px 0 #12312e; }
 
-      /* Màn hình thấp (xoay ngang): thu gọn nội dung lá bài để không bị cắt */
+      /* Màn hình thấp (xoay ngang): màn chơi được cuộn, lá bài vẫn vừa chiều cao */
       @media (max-height: 560px) {
-        body.fs-mode .wrap { padding: 56px 8px 14px; }
-        body.fs-mode .stage {
-          width: min(92vw, calc((100vh - 92px) * 0.7042), 600px);
-          width: min(92vw, calc((100dvh - 92px) * 0.7042), 600px);
+        .play { height: auto; min-height: 100dvh; }
+        .stage { flex: none; height: 74dvh; }
+        body.fs-mode .play {
+          height: 100vh; height: 100dvh;
+          padding: 56px 8px 14px;
         }
+        body.fs-mode.death-on .play { padding-top: 76px; }
+        body.fs-mode.fs-has-notice .play { padding-top: 56px; }
+        body.fs-mode.death-on.fs-has-notice .play { padding-top: 122px; }
+        body.fs-mode .stage { flex: 1 1 auto; height: auto; }
         .fs-exit {
           left: auto; right: 12px; transform: none;
           bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
           min-height: 48px; padding: 0 22px; font-size: 16px;
         }
         .fs-exit:active { transform: translate(3px, 3px); }
-        body.fs-mode .face { padding: 14px 18px; }
-        body.fs-mode .card-oval { width: 96px; height: 58px; margin-top: 10px; }
-        body.fs-mode .card-oval svg { width: 36px; height: 36px; }
-        body.fs-mode .card-oval .glyph { font-size: 36px; }
-        body.fs-mode .card-name { font-size: 24px; margin-top: 10px; }
-        body.fs-mode .card-divider { margin: 8px 0; }
-        body.fs-mode .card-task { font-size: 15.5px; line-height: 1.35; }
-        body.fs-mode .card-foot { display: none; }
-        body.fs-mode .face.front.brand-mode .card-name { font-size: 22px; margin-top: 6px; }
-        body.fs-mode .face.front.brand-mode .card-task { font-size: 15px; }
-        body.fs-mode .face.front.brand-mode .logo-box { height: 62px; }
-        body.fs-mode .face.front.brand-mode .logo-box svg { height: 52px; }
-        body.fs-mode .logo-hint { font-size: 12.5px; margin-top: 4px; }
-        body.fs-mode .reveal-btn { min-height: 38px; font-size: 14.5px; margin-top: 4px; }
-        body.fs-mode .logo-answer { font-size: 17px; padding: 5px 14px; margin-top: 4px; }
-        body.fs-mode .face.back { gap: 8px; }
-        body.fs-mode .back-oval { padding: 14px 22px; }
-        body.fs-mode .back-logo { font-size: 40px; }
-        body.fs-mode .back-hint { font-size: 14px; padding: 7px 16px; }
-        body.fs-mode .suspense-badge { width: 56px; height: 56px; font-size: 28px; }
       }
 
       @media (min-width: 720px) {
-        .wrap { padding-top: 28px; }
-        .stage { width: 400px; }
+        .play { padding-left: 20px; padding-right: 20px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .card-inner, .progress > div { transition: none; }
-        .back-hint, .card-scene.shuffling .card-inner, .vessel-count.pop,
+        .back-hint, .card-scene.shuffling .card-inner, .vessel-count.pop, .fs-vessel-count.pop, .modal-card,
         .card-scene.suspense .card-inner, .suspense-badge.tick { animation: none; }
         html { scroll-behavior: auto; }
       }
@@ -411,34 +450,30 @@
   </head>
   <body>
     <main class="wrap">
+     <section class="play" id="playScreen" aria-label="Màn chơi">
       <div class="stats" aria-label="Trạng thái bộ bài">
         <div class="pill">Còn <b id="remainCount">65</b>/65 lá</div>
         <div class="pill">Đã rút <b id="drawnCount">0</b> lá</div>
       </div>
       <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
 
-      <section class="death-panel" id="deathPanel" aria-label="Death-mode">
-        <div class="death-row">
-          <div>
-            <div class="death-title">DEATH-MODE</div>
-            <div class="death-sub">Dấu <b>+</b> kích: rót thêm 1 ly vào vật chứa. Dấu <b>sao</b> bộc: uống cạn vật chứa.</div>
-          </div>
-          <button class="switch" id="deathSwitch" role="switch" aria-checked="false" aria-label="Bật tắt death-mode"></button>
-        </div>
-        <div class="vessel-row">
-          <div class="vessel-label">Vật chứa chung đang tích trữ</div>
-          <div class="vessel-count" id="vesselCount">0 <small>ly</small></div>
-          <div class="vessel-controls">
-            <button class="mini-btn" id="vesselMinus" aria-label="Giảm vật chứa 1 ly">−</button>
-            <button class="mini-btn" id="vesselPlus" aria-label="Tăng vật chứa 1 ly">+</button>
-            <button class="mini-btn reset" id="vesselReset" aria-label="Đặt lại vật chứa về 0 ly">Về 0</button>
-          </div>
+      <section class="death-panel" id="deathPanel" aria-label="Vật chứa death-mode" hidden>
+        <div class="vessel-title">DEATH-MODE<span>Vật chứa chung</span></div>
+        <div class="vessel-count" id="vesselCount">0 <small>ly</small></div>
+        <div class="vessel-controls">
+          <button class="mini-btn" id="vesselMinus" aria-label="Giảm vật chứa 1 ly">−</button>
+          <button class="mini-btn" id="vesselPlus" aria-label="Tăng vật chứa 1 ly">+</button>
+          <button class="mini-btn reset" id="vesselReset" aria-label="Đặt lại vật chứa về 0 ly">Về 0</button>
         </div>
       </section>
 
-      <div class="banner" id="banner" role="status" aria-live="polite"><span>Xáo bài xong rồi. Bấm <b>RÚT THẺ</b>, lá bài úp rung hồi hộp vài giây rồi mới lật!</span></div>
+      <div class="banner" id="banner" role="status" aria-live="polite"><span>Xáo bài xong! Bấm <b>RÚT THẺ</b> — chờ xáo vài giây rồi lá lật.</span></div>
 
       <div class="stage-tools">
+        <button class="fs-btn" id="settingsBtn" type="button" aria-label="Mở cài đặt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.8 v3 M12 18.2 v3 M2.8 12 h3 M18.2 12 h3 M5.5 5.5 l2.1 2.1 M16.4 16.4 l2.1 2.1 M18.5 5.5 l-2.1 2.1 M7.6 16.4 l-2.1 2.1" /></svg>
+          Cài đặt
+        </button>
         <button class="fs-btn" id="fsBtn" type="button" aria-label="Bật toàn màn hình, chỉ hiện lá bài">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15" /></svg>
           Toàn màn hình
@@ -482,6 +517,10 @@
         <button class="shuffle-btn" id="shuffleBtn">Xáo lại</button>
       </div>
 
+      <button class="more-link" id="moreLink" type="button">⌄ Lịch sử · Luật chơi · Toàn bộ 65 lá</button>
+     </section>
+
+     <section class="below" id="belowSection">
       <section class="history" aria-label="Các lá vừa rút">
         <h2>Vừa rút</h2>
         <div class="chips" id="historyChips"><span class="history-empty">Chưa rút lá nào, cả bàn đang chờ đó.</span></div>
@@ -493,7 +532,7 @@
         <div class="rule-row"><span class="rule-dot" style="background:#128a40"></span><p><b>Trợ — xanh lá (11 lá):</b> trợ giúp đặc biệt, giữ lại dùng đúng lúc.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#2f3fc0"></span><p><b>Chiến — xanh dương (21 lá):</b> thử thách khó nhằn, làm được thì thoát, không thì uống.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#ffd23f"></span><p><b>Thức — vàng (10 lá):</b> câu hỏi hóc búa, kể nối tiếp nhau, ai bí người đó uống. Riêng lá <b>Vị khách đặc biệt</b> web sẽ hiện một logo thương hiệu ngẫu nhiên để cả bàn đoán, bấm <b>Hiện đáp án</b> mới lộ tên.</p></div>
-        <div class="rule-row"><span class="rule-dot" style="background:#2a1454"></span><p><b>Death-mode:</b> chuẩn bị một vật chứa chung. Lá dấu <b>+</b> là <b>kích</b> — rót thêm 1 ly vào vật chứa. Lá dấu <b>sao</b> là <b>bộc</b> — người rút uống cạn toàn bộ vật chứa đang tích trữ, bộ đếm về 0.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#2a1454"></span><p><b>Death-mode</b> (bật trong <b>Cài đặt</b>): chuẩn bị một vật chứa chung. Lá dấu <b>+</b> là <b>kích</b> — rót thêm 1 ly vào vật chứa. Lá dấu <b>sao</b> là <b>bộc</b> — người rút uống cạn toàn bộ vật chứa đang tích trữ, bộ đếm về 0.</p></div>
         <p class="note">Chơi vui là chính: ai không uống được thì đổi sang nước ngọt, trà đá hay nước lọc cũng zô như thường. Đã uống thì không lái xe về nhé.</p>
       </details>
 
@@ -503,10 +542,61 @@
       </details>
 
       <p class="footer">Zô đi — bộ bài party 65 lá, chơi ngay trên điện thoại.<br />Cưỡng 23 · Chiến 21 · Trợ 11 · Thức 10</p>
+     </section>
     </main>
 
+    <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card settings-card">
+        <h2 id="settingsTitle">Cài đặt</h2>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Nhạc hiệu ứng</div>
+            <div class="setting-desc">Tiếng xáo bài, lật bài, kích, bộc và thông báo.</div>
+          </div>
+          <button class="switch" id="soundSwitch" role="switch" aria-checked="true" aria-label="Bật tắt nhạc hiệu ứng"></button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Rung điện thoại</div>
+            <div class="setting-desc">Rung nhẹ lúc đang xáo bài, lật bài và khi bộc.</div>
+          </div>
+          <button class="switch" id="vibrateSwitch" role="switch" aria-checked="true" aria-label="Bật tắt rung điện thoại"></button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Death-mode</div>
+            <div class="setting-desc">Bật mới hiện bộ đếm ly vật chứa ở màn chơi và trong toàn màn hình. Dấu <b>+</b> kích: rót thêm 1 ly. Dấu <b>sao</b> bộc: uống cạn vật chứa.</div>
+          </div>
+          <button class="switch" id="deathSwitch" role="switch" aria-checked="false" aria-label="Bật tắt death-mode"></button>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-primary" id="settingsClose" type="button">Xong</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="emptyModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="emptyTitle">
+      <div class="modal-card">
+        <div class="modal-emoji" aria-hidden="true">🃏</div>
+        <h2 id="emptyTitle">Hết bài rồi!</h2>
+        <p>Cả bộ <b>65 lá</b> đã rút sạch. Xáo lại bộ bài để chơi vòng mới nhé!</p>
+        <div class="modal-actions">
+          <button class="modal-primary" id="emptyShuffleBtn" type="button">Xáo lại chơi tiếp</button>
+          <button class="modal-secondary" id="emptyCloseBtn" type="button">Để lá cuối thêm chút</button>
+        </div>
+      </div>
+    </div>
+
     <div class="fs-hud" id="fsHud" hidden>
-      <div class="fs-status" id="fsStatus" role="status" aria-live="polite" hidden></div>
+      <div class="fs-top">
+        <div class="fs-vessel" id="fsVessel" hidden aria-label="Bộ đếm ly vật chứa death-mode">
+          <span>Vật chứa</span>
+          <span class="fs-vessel-count" id="fsVesselCount">0 <small>ly</small></span>
+          <button class="mini-btn" id="fsVesselMinus" type="button" aria-label="Giảm vật chứa 1 ly">−</button>
+          <button class="mini-btn" id="fsVesselPlus" type="button" aria-label="Tăng vật chứa 1 ly">+</button>
+        </div>
+        <div class="fs-status" id="fsStatus" role="status" aria-live="polite" hidden></div>
+      </div>
       <button class="fs-exit" id="fsExit" type="button" aria-label="Thoát toàn màn hình">✕ Thoát toàn màn hình</button>
     </div>
 
@@ -654,7 +744,19 @@
       var deck = [];
       var current = null;
       var drawnHistory = [];
-      var deathOn = false;
+      var settings = { sound: true, vibrate: true, death: false };
+      try {
+        var savedSettings = JSON.parse(localStorage.getItem("zo-di-settings") || "null");
+        if (savedSettings) {
+          settings.sound = savedSettings.sound !== false;
+          settings.vibrate = savedSettings.vibrate !== false;
+          settings.death = savedSettings.death === true;
+        }
+      } catch (e) {}
+      function saveSettings() {
+        try { localStorage.setItem("zo-di-settings", JSON.stringify(settings)); } catch (e) {}
+      }
+      var deathOn = settings.death;
       var vessel = 0;
       var deathApplied = false;
       var animating = false;
@@ -674,7 +776,8 @@
        "stage","cardScene","backHint","cardFront","typeBadge","markBadge","cardOval",
        "cardName","cardTask","cardFoot","drawBtn","shuffleBtn","historyChips","library",
        "vesselMinus","vesselPlus","vesselReset","suspenseBadge","logoPanel","logoBox","logoHint","revealBtn","logoAnswer",
-       "fsBtn","fsHud","fsStatus","fsExit"].forEach(function (id) { el[id] = document.getElementById(id); });
+       "fsBtn","fsHud","fsStatus","fsExit","fsVessel","fsVesselCount","fsVesselMinus","fsVesselPlus","moreLink","belowSection","settingsBtn","settingsModal","settingsClose",
+       "soundSwitch","vibrateSwitch","emptyModal","emptyShuffleBtn","emptyCloseBtn"].forEach(function (id) { el[id] = document.getElementById(id); });
 
       function shuffled(arr) {
         var a = arr.slice();
@@ -684,7 +787,81 @@
         }
         return a;
       }
-      function vibrate(pattern) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} } }
+      function vibrate(pattern) {
+        if (!settings.vibrate) return;
+        if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
+      }
+
+      /* Nhạc hiệu ứng tự tạo bằng Web Audio, không tải file ngoài.
+         AudioContext chỉ khởi tạo/resume sau chạm đầu tiên của người chơi. */
+      var audioCtx = null;
+      function ensureAudio() {
+        if (!settings.sound) return null;
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      document.addEventListener("pointerdown", function () { ensureAudio(); }, true);
+      function tone(freq, dur, type, vol, delay, slideTo) {
+        var ctx = ensureAudio(); if (!ctx) return;
+        var t0 = ctx.currentTime + (delay || 0);
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + dur + 0.05);
+      }
+      function noiseBurst(dur, vol, delay, freqFrom, freqTo) {
+        var ctx = ensureAudio(); if (!ctx) return;
+        var t0 = ctx.currentTime + (delay || 0);
+        var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buffer.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var src = ctx.createBufferSource(); src.buffer = buffer;
+        var filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.Q.value = 0.9;
+        filter.frequency.setValueAtTime(freqFrom || 900, t0);
+        filter.frequency.exponentialRampToValueAtTime(freqTo || 2400, t0 + dur);
+        var gain = ctx.createGain();
+        gain.gain.setValueAtTime(vol || 0.14, t0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        src.start(t0);
+      }
+      function sfxShuffle() {
+        noiseBurst(0.22, 0.16, 0, 700, 2600);
+        noiseBurst(0.2, 0.14, 0.16, 2400, 800);
+        noiseBurst(0.24, 0.16, 0.32, 800, 2800);
+      }
+      function sfxTick() { noiseBurst(0.12, 0.07, 0, 1200, 2200); }
+      function sfxFlip() {
+        noiseBurst(0.28, 0.18, 0, 500, 3200);
+        tone(520, 0.16, "triangle", 0.1, 0.08, 880);
+      }
+      function sfxKich() {
+        tone(880, 0.18, "sine", 0.14, 0.15);
+        tone(1318, 0.3, "sine", 0.14, 0.3);
+      }
+      function sfxBoc() {
+        [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.34, "triangle", 0.16, 0.12 + i * 0.13); });
+        tone(1568, 0.55, "sine", 0.13, 0.66);
+        noiseBurst(0.5, 0.1, 0.55, 1800, 4200);
+      }
+      function sfxPopup() {
+        tone(659, 0.16, "triangle", 0.14, 0);
+        tone(440, 0.28, "triangle", 0.14, 0.16);
+      }
 
       function setBanner(html, cls) {
         el.banner.className = "banner" + (cls ? " " + cls : "");
@@ -692,20 +869,21 @@
       }
       function updateVessel(pop) {
         el.vesselCount.innerHTML = vessel + " <small>ly</small>";
+        el.fsVesselCount.innerHTML = vessel + " <small>ly</small>";
         syncFsHud();
         if (pop && !reducedMotion) {
-          el.vesselCount.classList.remove("pop");
-          void el.vesselCount.offsetWidth;
-          el.vesselCount.classList.add("pop");
+          [el.vesselCount, el.fsVesselCount].forEach(function (node) {
+            node.classList.remove("pop");
+            void node.offsetWidth;
+            node.classList.add("pop");
+          });
         }
       }
       function updateStats() {
         el.remainCount.textContent = deck.length;
         el.drawnCount.textContent = TOTAL - deck.length;
         el.progressBar.style.width = ((TOTAL - deck.length) / TOTAL * 100) + "%";
-        if (deck.length === 0 && current) {
-          el.drawBtn.textContent = "XÁO LẠI CHƠI TIẾP";
-        } else if (current) {
+        if (current) {
           el.drawBtn.textContent = "RÚT LÁ TIẾP";
         } else {
           el.drawBtn.textContent = "RÚT THẺ";
@@ -718,7 +896,7 @@
         }
         el.historyChips.innerHTML = drawnHistory.slice(-8).reverse().map(function (c) {
           return '<span class="chip"><span class="dot" style="background:' + TYPES[c.t].dot + '"></span>' +
-            c.n + (c.chosenSurname ? " (họ " + c.chosenSurname + ")" : "") + (c.m === "boc" ? " ✳" : " +") + "</span>";
+            c.n + (c.chosenSurname ? " (họ " + c.chosenSurname + ")" : "") + (deathOn ? (c.m === "boc" ? " ✳" : " +") : "") + "</span>";
         }).join("");
       }
       function renderCard(card) {
@@ -782,10 +960,11 @@
         deathApplied = true;
         if (card.m === "kich") {
           vessel += 1;
-          fsNotice = "+ KÍCH! Vật chứa: " + vessel + " ly";
+          fsNotice = "+ KÍCH! Rót thêm 1 ly vào vật chứa";
           fsNoticeCls = "kich";
           updateVessel(true);
-          setBanner('<span><span class="big">+ KÍCH!</span> Rót thêm 1 ly vào vật chứa chung — đang tích trữ <b>' + vessel + " ly</b>.</span>", "kich");
+          setBanner('<span><span class="big">+ KÍCH!</span> Rót thêm 1 ly — vật chứa đang có <b>' + vessel + " ly</b>.</span>", "kich");
+          sfxKich();
           vibrate(60);
         } else {
           var amount = vessel;
@@ -794,13 +973,15 @@
           if (amount > 0) {
             fsNotice = "✳ BỘC! Uống cạn " + amount + " ly";
             updateVessel(true);
-            setBanner('<span><span class="big">✳ BỘC!</span> Uống cạn vật chứa: <span class="big">' + amount + " ly</span> — zô đi, không chừa giọt nào!</span>", "boc");
+            setBanner('<span><span class="big">✳ BỘC!</span> Uống cạn vật chứa <span class="big">' + amount + " ly</span> — zô đi!</span>", "boc");
+            sfxBoc();
             confettiBurst();
             vibrate([90, 60, 160]);
           } else {
             fsNotice = "✳ BỘC! Vật chứa trống (0 ly)";
             updateVessel(true);
-            setBanner('<span><span class="big">✳ BỘC!</span> Nhưng vật chứa đang trống trơn (0 ly) — thoát nạn trong gang tấc!</span>', "boc");
+            setBanner('<span><span class="big">✳ BỘC!</span> Vật chứa trống trơn (0 ly) — thoát nạn!</span>', "boc");
+            sfxBoc();
             vibrate([60, 40, 60]);
           }
         }
@@ -814,22 +995,23 @@
           applyDeath(card);
         } else {
           deathApplied = false;
-          var markText = card.m === "boc" ? "dấu sao (bộc)" : "dấu + (kích)";
+          fsNotice = "";
+          fsNoticeCls = "";
           if (deck.length === 0) {
             fsNotice = "Hết bài! Chạm lá bài để xáo lại chơi tiếp.";
             fsNoticeCls = "empty";
-            setBanner("<span>Lá cuối cùng rồi — <b>hết bài!</b> Bấm <b>XÁO LẠI CHƠI TIẾP</b> để làm vòng mới.</span>", "empty");
+            setBanner("<span>Lá cuối rồi — <b>hết bài!</b> Bấm rút tiếp để xáo lại.</span>", "empty");
           } else {
-            setBanner("<span>Lá này mang " + markText + ". Bật <b>death-mode</b> nếu cả bàn muốn chơi tới bến.</span>");
+            setBanner("<span>Xong lá này, bấm <b>RÚT LÁ TIẾP</b> cho người kế tiếp.</span>");
           }
         }
         if (deathOn && deck.length === 0) {
-          el.banner.innerHTML += "<br /><b>Hết bài rồi!</b> Xáo lại để chơi tiếp nhé.";
+          el.banner.innerHTML += "<br /><b>Hết bài rồi!</b> Bấm rút tiếp để xáo lại nhé.";
           fsNotice += " · Hết bài, chạm lá để xáo lại.";
         }
         syncFsHud();
       }
-      /* Hồi hộp: lá úp rung + đếm ngược ngẫu nhiên 3-8 giây rồi mới lật.
+      /* Đang xáo bài: lá úp rung + đếm ngược ngẫu nhiên 3-8 giây rồi mới lật.
          Chạm vào lá bài (hoặc bấm RÚT THẺ) trong lúc chờ để lật ngay. */
       function startSuspense(card) {
         pendingCard = card;
@@ -839,15 +1021,16 @@
         animating = true;
         el.drawBtn.disabled = true;
         el.shuffleBtn.disabled = true;
-        el.drawBtn.textContent = "ĐANG HỒI HỘP…";
+        el.drawBtn.textContent = "ĐANG XÁO BÀI…";
         el.cardScene.classList.add("suspense");
         el.cardScene.classList.remove("intense");
         el.suspenseBadge.hidden = false;
         hasStartedFirstDraw = true;
         el.backHint.hidden = false;
         el.backHint.textContent = "Chạm vào lá bài để lật ngay!";
-        el.cardScene.setAttribute("aria-label", "Lá bài đang úp, sắp lật. Chạm để lật ngay.");
-        setBanner("<span>Hồi hộp chưa? Lá bài sẽ lật trong <b>vài giây</b> nữa — chạm vào lá bài nếu không muốn chờ.</span>", "kich");
+        el.cardScene.setAttribute("aria-label", "Đang xáo bài, lá bài sắp lật. Chạm để lật ngay.");
+        setBanner("<span><b>Đang xáo bài…</b> Chạm lá bài để lật ngay, khỏi chờ!</span>", "kich");
+        sfxShuffle();
         suspenseEnd = Date.now() + 3000 + Math.random() * 5000;
         lastSecondShown = null;
         suspenseTick();
@@ -866,6 +1049,7 @@
             el.suspenseBadge.classList.add("tick");
           }
           if (s <= 2) el.cardScene.classList.add("intense");
+          sfxTick();
           vibrate(18);
         }
       }
@@ -884,13 +1068,22 @@
         animating = false;
         el.drawBtn.disabled = false;
         el.shuffleBtn.disabled = false;
+        sfxFlip();
         afterDraw(card);
         vibrate(35);
       }
+      function showEmptyPopup() {
+        el.emptyModal.hidden = false;
+        sfxPopup();
+        vibrate([70, 50, 70]);
+        el.emptyShuffleBtn.focus();
+      }
+      function hideEmptyPopup() { el.emptyModal.hidden = true; }
       function draw() {
+        if (!el.emptyModal.hidden || !el.settingsModal.hidden) return;
         if (pendingCard) { revealPending(); return; }
         if (animating) return;
-        if (deck.length === 0) { reshuffle(true); return; }
+        if (deck.length === 0) { showEmptyPopup(); return; }
         var card = deck.pop();
         if (el.cardScene.classList.contains("flipped")) {
           animating = true;
@@ -904,6 +1097,8 @@
       }
       function reshuffle(fromEmpty) {
         if (animating) return;
+        hideEmptyPopup();
+        sfxShuffle();
         fsNotice = "";
         fsNoticeCls = "";
         syncFsHud();
@@ -929,22 +1124,19 @@
         updateStats();
         setBanner(fromEmpty
           ? "<span>Đã xáo lại đủ <b>" + TOTAL + " lá</b>. Vòng mới bắt đầu, zô đi!</span>"
-          : "<span>Đã xáo lại bộ bài <b>" + TOTAL + " lá</b>" + (deathOn ? ", vật chứa vẫn giữ nguyên <b>" + vessel + " ly</b>" : "") + ". Rút lá đầu tiên nào!</span>");
+          : "<span>Đã xáo lại <b>" + TOTAL + " lá</b>" + (deathOn ? ", vật chứa giữ nguyên <b>" + vessel + " ly</b>" : "") + ". Rút nào!</span>");
         vibrate(40);
       }
 
       /* Toàn màn hình chỉ hiện lá bài: dùng Fullscreen API nếu được,
          không được (iframe chặn, iPhone Safari) thì vẫn phóng to lá bài và ẩn UI. */
       function syncFsHud() {
-        if (!fsMode) return;
-        var parts = [];
-        if (fsNotice) parts.push(fsNotice);
-        if (deathOn && fsNoticeCls !== "kich" && fsNoticeCls !== "boc") {
-          parts.push("Vật chứa: " + vessel + " ly");
-        }
-        if (!parts.length) { el.fsStatus.hidden = true; return; }
+        /* Death-mode bật thì toàn màn hình luôn hiện pill bộ đếm ly vật chứa */
+        el.fsVessel.hidden = !(fsMode && deathOn);
+        document.body.classList.toggle("fs-has-notice", fsMode && !!fsNotice);
+        if (!fsMode || !fsNotice) { el.fsStatus.hidden = true; return; }
         el.fsStatus.hidden = false;
-        el.fsStatus.textContent = parts.join(" · ");
+        el.fsStatus.textContent = fsNotice;
         el.fsStatus.className = "fs-status" + (fsNoticeCls ? " " + fsNoticeCls : "");
       }
       function enterFs() {
@@ -975,6 +1167,7 @@
         nativeFs = false;
         document.body.classList.remove("fs-mode");
         el.fsHud.hidden = true;
+        syncFsHud();
         try {
           if (document.fullscreenElement && document.exitFullscreen) {
             var p = document.exitFullscreen();
@@ -993,6 +1186,7 @@
           nativeFs = false;
           document.body.classList.remove("fs-mode");
           el.fsHud.hidden = true;
+          syncFsHud();
         }
       }
       el.fsBtn.addEventListener("click", enterFs);
@@ -1000,19 +1194,23 @@
       /* Chạm ra ngoài lá bài cũng thoát toàn màn hình, khỏi bị kẹt không thấy nút */
       document.addEventListener("click", function (e) {
         if (!fsMode) return;
-        if (e.target.closest && e.target.closest(".card-scene, .fs-exit, .fs-btn")) return;
+        if (e.target.closest && e.target.closest(".card-scene, .fs-exit, .fs-vessel, .fs-btn, .modal-backdrop")) return;
         exitFs();
       });
       document.addEventListener("fullscreenchange", onNativeFsChange);
       document.addEventListener("webkitfullscreenchange", onNativeFsChange);
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && fsMode && !nativeFs) exitFs();
+        if (e.key !== "Escape") return;
+        if (!el.emptyModal.hidden) { hideEmptyPopup(); return; }
+        if (!el.settingsModal.hidden) { el.settingsModal.hidden = true; return; }
+        if (fsMode && !nativeFs) exitFs();
       });
 
       el.revealBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         el.revealBtn.hidden = true;
         el.logoAnswer.hidden = false;
+        sfxKich();
         vibrate(40);
       });
       el.drawBtn.addEventListener("click", draw);
@@ -1022,28 +1220,68 @@
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); }
       });
 
+      function applySettingsUI() {
+        el.soundSwitch.setAttribute("aria-checked", settings.sound ? "true" : "false");
+        el.vibrateSwitch.setAttribute("aria-checked", settings.vibrate ? "true" : "false");
+        el.deathSwitch.setAttribute("aria-checked", deathOn ? "true" : "false");
+        el.deathPanel.hidden = !deathOn;
+        document.body.classList.toggle("death-on", deathOn);
+        renderHistory();
+        syncFsHud();
+      }
+      el.settingsBtn.addEventListener("click", function () {
+        el.settingsModal.hidden = false;
+        el.settingsClose.focus();
+      });
+      el.settingsClose.addEventListener("click", function () { el.settingsModal.hidden = true; });
+      el.settingsModal.addEventListener("click", function (e) {
+        if (e.target === el.settingsModal) el.settingsModal.hidden = true;
+      });
+      el.emptyCloseBtn.addEventListener("click", hideEmptyPopup);
+      el.emptyModal.addEventListener("click", function (e) {
+        if (e.target === el.emptyModal) hideEmptyPopup();
+      });
+      el.emptyShuffleBtn.addEventListener("click", function () { reshuffle(true); });
+      el.soundSwitch.addEventListener("click", function () {
+        settings.sound = !settings.sound;
+        saveSettings();
+        applySettingsUI();
+        if (settings.sound) sfxKich();
+      });
+      el.vibrateSwitch.addEventListener("click", function () {
+        settings.vibrate = !settings.vibrate;
+        saveSettings();
+        applySettingsUI();
+        if (settings.vibrate) vibrate(50);
+      });
       el.deathSwitch.addEventListener("click", function () {
         deathOn = !deathOn;
-        el.deathSwitch.setAttribute("aria-checked", deathOn ? "true" : "false");
-        el.deathPanel.classList.toggle("on", deathOn);
+        settings.death = deathOn;
+        saveSettings();
+        applySettingsUI();
         if (deathOn) {
           if (current && !deathApplied) {
             applyDeath(current);
           } else {
             fsNotice = "";
             fsNoticeCls = "";
-            setBanner("<span><b>Death-mode đã bật!</b> Chuẩn bị vật chứa chung — lá dấu <b>+</b> rót thêm 1 ly, lá dấu <b>sao</b> uống cạn.</span>", "kich");
+            setBanner("<span><b>Death-mode đã bật!</b> Dấu <b>+</b> rót thêm 1 ly, dấu <b>sao</b> uống cạn vật chứa.</span>", "kich");
           }
           vibrate([50, 40, 90]);
         } else {
           fsNotice = "";
           fsNoticeCls = "";
-          setBanner("<span>Đã tắt death-mode. Vật chứa đang có <b>" + vessel + " ly</b>, bật lại lúc nào cũng được.</span>");
+          setBanner("<span>Đã tắt death-mode, bộ đếm ly đã ẩn.</span>");
         }
         syncFsHud();
       });
       el.vesselPlus.addEventListener("click", function () { vessel += 1; updateVessel(true); });
       el.vesselMinus.addEventListener("click", function () { vessel = Math.max(0, vessel - 1); updateVessel(true); });
+      el.fsVesselPlus.addEventListener("click", function (e) { e.stopPropagation(); vessel += 1; updateVessel(true); vibrate(25); });
+      el.fsVesselMinus.addEventListener("click", function (e) { e.stopPropagation(); vessel = Math.max(0, vessel - 1); updateVessel(true); vibrate(25); });
+      el.moreLink.addEventListener("click", function () {
+        el.belowSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      });
       el.vesselReset.addEventListener("click", function () { vessel = 0; updateVessel(true); });
 
       /* Thư viện toàn bộ bài, gom theo loại */
@@ -1065,6 +1303,7 @@
       updateStats();
       updateVessel(false);
       renderHistory();
+      applySettingsUI();
     </script>
   </body>
 </html>
