@@ -412,7 +412,7 @@
   <body>
     <main class="wrap">
       <div class="stats" aria-label="Trạng thái bộ bài">
-        <div class="pill">Còn <b id="remainCount">66</b>/66 lá</div>
+        <div class="pill">Còn <b id="remainCount">65</b>/65 lá</div>
         <div class="pill">Đã rút <b id="drawnCount">0</b> lá</div>
       </div>
       <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
@@ -489,7 +489,7 @@
 
       <details class="info-card">
         <summary>Luật chơi nhanh</summary>
-        <div class="rule-row"><span class="rule-dot" style="background:#f2542d"></span><p><b>Cưỡng — cam đỏ (24 lá):</b> nhiệm vụ bắt buộc, trúng ai người đó làm.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#f2542d"></span><p><b>Cưỡng — cam đỏ (23 lá):</b> nhiệm vụ bắt buộc, trúng ai người đó làm. Riêng lá <b>Đồng tộc cất tiếng</b> sẽ chọn ngẫu nhiên một nhóm trong 10 nhóm họ phổ biến nhất Việt Nam (Nguyễn, Trần, Lê, Phạm, Hoàng/Huỳnh, Phan, Vũ/Võ, Đặng, Bùi, Đỗ) mỗi lần rút, trong đó Hoàng/Huỳnh tính chung một nhóm và Vũ/Võ tính chung một nhóm.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#128a40"></span><p><b>Trợ — xanh lá (11 lá):</b> trợ giúp đặc biệt, giữ lại dùng đúng lúc.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#2f3fc0"></span><p><b>Chiến — xanh dương (21 lá):</b> thử thách khó nhằn, làm được thì thoát, không thì uống.</p></div>
         <div class="rule-row"><span class="rule-dot" style="background:#ffd23f"></span><p><b>Thức — vàng (10 lá):</b> câu hỏi hóc búa, kể nối tiếp nhau, ai bí người đó uống. Riêng lá <b>Vị khách đặc biệt</b> web sẽ hiện một logo thương hiệu ngẫu nhiên để cả bàn đoán, bấm <b>Hiện đáp án</b> mới lộ tên.</p></div>
@@ -498,11 +498,11 @@
       </details>
 
       <details class="info-card">
-        <summary>Xem toàn bộ 66 lá</summary>
+        <summary>Xem toàn bộ 65 lá</summary>
         <div id="library"></div>
       </details>
 
-      <p class="footer">Zô đi — bộ bài party 66 lá, chơi ngay trên điện thoại.<br />Cưỡng 24 · Chiến 21 · Trợ 11 · Thức 10</p>
+      <p class="footer">Zô đi — bộ bài party 65 lá, chơi ngay trên điện thoại.<br />Cưỡng 23 · Chiến 21 · Trợ 11 · Thức 10</p>
     </main>
 
     <div class="fs-hud" id="fsHud" hidden>
@@ -522,7 +522,7 @@
         chien: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 3 L13 37 H29 L25 61 L51 25 H35 Z" fill="#ffffff" stroke="#12312e" stroke-width="3" stroke-linejoin="round"/></svg>'
       };
 
-      /* Dữ liệu 66 lá: 49 lá tách từ bộ bài của A Kòi + 17 lá mới A Kòi chốt thêm. m: "kich" = dấu +, "boc" = dấu sao. */
+      /* Dữ liệu 65 lá: bộ bài gốc của A Kòi + 17 lá mới chốt thêm, đã bỏ lá chủ nhân bộ bài. m: "kich" = dấu +, "boc" = dấu sao. */
       var CARDS = [
         /* Thức — vàng (10) */
         { t: "thuc", n: "Vị khách đặc biệt", d: "uống một ly nếu không biết đây là thương hiệu nào", m: "boc", brand: true },
@@ -569,7 +569,7 @@
         { t: "chien", n: "Người mẫu thời trang", d: "catwalk quanh bàn một vòng, vấp hoặc cười uống một ly", m: "kich" },
         { t: "chien", n: "Thử thách thăng bằng", d: "đứng một chân nhắm mắt 30 giây, ngã uống hai ly", m: "kich" },
         { t: "chien", n: "Bắt chước thần thánh", d: "bắt chước một người trong bàn cho đến khi hội đồng đoán ra, không ai đoán được uống hai ly", m: "kich" },
-        /* Cưỡng — cam đỏ (24) */
+        /* Cưỡng — cam đỏ (23) */
         { t: "cuong", n: "Bốn phương lạ quá!", d: "mù đường giai đoạn nào cũng lên một chén", m: "boc" },
         { t: "cuong", n: "Nổi tiếng nổ súng", d: "ai có avatar like nhiều nhất tự hào uống một chén", m: "kich" },
         { t: "cuong", n: "Ấn chi thuật sư", d: "tất cả cùng uống mà không dùng tay", m: "kich" },
@@ -584,12 +584,11 @@
         { t: "cuong", n: "Bền bỉ hoan hỉ", d: "ai sở hữu mối tình dài nhất bao nhiêu năm thì bấy nhiêu chén", m: "boc" },
         { t: "cuong", n: "Độc thân vui vẻ", d: "FA cụng một ly giải vận triền miên", m: "kich" },
         { t: "cuong", n: "Ngư sỹ nửa mùa", d: "ai lỡ crush hai người cùng lúc thì uống một ly", m: "boc" },
-        { t: "cuong", n: "Trưởng ban mẫu mực", d: "chủ nhân bộ bài uống một ly", m: "kich" },
         { t: "cuong", n: "Thực ảo lẫn lộn", d: "biểu quyết chọn ra người sống ảo nhất nhận một ly", m: "kich" },
         { t: "cuong", n: "Khí khái hiền nhân", d: "Ai đeo kính uống một ly", m: "kich" },
         { t: "cuong", n: "Lễ nghĩa hậu bồi", d: "những ai nhỏ tuổi nhất thì kính ba ly", m: "boc" },
         { t: "cuong", n: "Nét duyên thu hút", d: "uống một ly nếu bạn sở hữu má lúm hoặc răng khểnh", m: "kich" },
-        { t: "cuong", n: "Đồng tộc cất tiếng", d: "những người họ \"Nguyễn\" nâng ly cùng nhau", m: "kich" },
+        { t: "cuong", n: "Đồng tộc cất tiếng", d: "những người mang một họ ngẫu nhiên trong 10 nhóm họ phổ biến nhất Việt Nam (Nguyễn, Trần, Lê, Phạm, Hoàng/Huỳnh, Phan, Vũ/Võ, Đặng, Bùi, Đỗ; Hoàng/Huỳnh tính chung, Vũ/Võ tính chung) nâng ly cùng nhau", m: "kich", surname: true },
         { t: "cuong", n: "Public kích thích", d: "nếu đã thử kiss ở rạp phim thì uống một ly thôi", m: "kich" },
         { t: "cuong", n: "Ứng dụng may mắn", d: "ai có dating app thì xác định uống một ly", m: "kich" },
         { t: "cuong", n: "Khải hoàn hoan ca", d: "chờ mấy dịp gặp nhau, mọi người đồng khởi nào", m: "kich" },
@@ -637,6 +636,17 @@
         do { i = Math.floor(Math.random() * BRANDS.length); } while (BRANDS.length > 1 && i === lastBrandIdx);
         lastBrandIdx = i;
         return BRANDS[i];
+      }
+
+      /* 10 nhóm họ phổ biến nhất Việt Nam cho lá "Đồng tộc cất tiếng":
+         Hoàng/Huỳnh tính chung một nhóm, Vũ/Võ tính chung một nhóm. */
+      var SURNAMES = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng/Huỳnh", "Phan", "Vũ/Võ", "Đặng", "Bùi", "Đỗ"];
+      var lastSurnameIdx = -1;
+      function pickSurname() {
+        var i;
+        do { i = Math.floor(Math.random() * SURNAMES.length); } while (SURNAMES.length > 1 && i === lastSurnameIdx);
+        lastSurnameIdx = i;
+        return SURNAMES[i];
       }
 
       var TOTAL = CARDS.length;
@@ -708,7 +718,7 @@
         }
         el.historyChips.innerHTML = drawnHistory.slice(-8).reverse().map(function (c) {
           return '<span class="chip"><span class="dot" style="background:' + TYPES[c.t].dot + '"></span>' +
-            c.n + (c.m === "boc" ? " ✳" : " +") + "</span>";
+            c.n + (c.chosenSurname ? " (họ " + c.chosenSurname + ")" : "") + (c.m === "boc" ? " ✳" : " +") + "</span>";
         }).join("");
       }
       function renderCard(card) {
@@ -721,8 +731,16 @@
         el.cardOval.style.background = meta.oval;
         el.cardOval.innerHTML = ICONS[card.t] ||
           '<span class="glyph" style="color:' + meta.glyphColor + '">' + meta.glyph + "</span>";
-        el.cardName.textContent = card.n;
-        el.cardTask.textContent = "→ " + card.d;
+        var displayName = card.n;
+        var displayTask = card.d;
+        if (card.surname) {
+          var surname = pickSurname();
+          card.chosenSurname = surname;
+          displayName = card.n + ": họ " + surname;
+          displayTask = "những người họ " + surname.replace("/", " hoặc ") + " nâng ly cùng nhau";
+        }
+        el.cardName.textContent = displayName;
+        el.cardTask.textContent = "→ " + displayTask;
         el.cardFoot.textContent = meta.label + " · " + meta.desc;
         var isBrand = !!card.brand;
         el.cardFront.classList.toggle("brand-mode", isBrand);
@@ -737,7 +755,7 @@
         } else {
           el.logoPanel.hidden = true;
         }
-        el.cardScene.setAttribute("aria-label", "Lá " + meta.label + ": " + card.n + ". " + card.d + ". Chạm để rút lá tiếp.");
+        el.cardScene.setAttribute("aria-label", "Lá " + meta.label + ": " + displayName + ". " + displayTask + ". Chạm để rút lá tiếp.");
       }
       function confettiBurst() {
         if (reducedMotion) return;

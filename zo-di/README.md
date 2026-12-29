@@ -10,6 +10,6 @@ Game thẻ bài party số hoá từ bộ bài giấy của A Kòi, chơi trên 
 - Lá Thức "Vị khách đặc biệt" hiện ngẫu nhiên 1 trong 31 logo thương hiệu nổi tiếng để đoán, bấm **Hiện đáp án** mới lộ tên.
 - Nút **Toàn màn hình** chỉ hiện lá bài phóng to, chạm lá bài rút tiếp, nút thoát ở đáy màn hình.
 
-Bộ bài hiện có 66 lá: Cưỡng 24, Chiến 21, Trợ 11, Thức 10 (49 lá gốc từ bộ bài giấy + 17 lá bổ sung A Kòi đã chốt).
+Bộ bài hiện có 65 lá: Cưỡng 23, Chiến 21, Trợ 11, Thức 10 (49 lá gốc từ bộ bài giấy + 17 lá bổ sung A Kòi đã chốt, bỏ lá chủ nhân bộ bài). Lá họ ngẫu nhiên trong 10 nhóm họ phổ biến nhất Việt Nam.
 
 Mở `index.html` trong trình duyệt là chơi, không cần cài đặt.
