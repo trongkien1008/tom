@@ -13,6 +13,7 @@ Repo lưu các project web do A Kòi (Nguyễn Trọng Kiên) và trợ lý Tôm
 | `chon-anh-goc-nho/` | Chọn ảnh Góc nhỏ | Tạo album từ Drive, khách bấm tim chọn ảnh, lọc chép file RAW/JPG local (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 | `chia-tien-chuyen-di/` | Chia tiền chuyến đi | Ghi thu chi nhóm, chia tiền, VietQR (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
 | `huan-luyen-vien-gym/` | Huấn luyện viên gym | Giáo án cá nhân, log từng set, thư viện bài tập (bản đầy đủ chạy trên Muse, thư mục này giữ README) |
+| `zo-di/` | Zô đi | Game thẻ bài party 66 lá chơi trên điện thoại, death-mode đếm ly vật chứa, đoán logo thương hiệu, toàn màn hình |
 
 Phong cách chung: neo-brutalist mint/teal/vàng, viền đen bóng cứng, font Be Vietnam Pro, ưu tiên điện thoại.
 

@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Zô đi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background-color: #e8f4f2;
+        background-image: radial-gradient(rgba(23, 94, 94, 0.13) 1.6px, transparent 1.7px);
+        background-size: 22px 22px;
+        color: #12312e;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font-family: inherit; cursor: pointer; }
+      button:focus-visible, summary:focus-visible, .card-scene:focus-visible {
+        outline: 3px solid #12312e; outline-offset: 3px;
+      }
+
+      .wrap { max-width: 600px; margin: 0 auto; padding: 12px 16px 8px; }
+
+      /* ---------- Thanh trạng thái ---------- */
+      .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+      .pill {
+        flex: 1 1 auto; text-align: center;
+        background: #fff; border: 3px solid #12312e; border-radius: 999px;
+        box-shadow: 4px 4px 0 #12312e;
+        padding: 6px 12px; font-weight: 800; font-size: 14.5px; white-space: nowrap;
+      }
+      .pill b { font-size: 19px; }
+      .pill .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #12312e; margin-right: 6px; vertical-align: -1px; }
+      .progress {
+        margin-top: 10px; height: 13px; background: #fff;
+        border: 3px solid #12312e; border-radius: 999px; overflow: hidden;
+      }
+      .progress > div {
+        height: 100%; width: 0%;
+        background: repeating-linear-gradient(45deg, #7fc8c8 0 12px, #5fb3b3 12px 24px);
+        transition: width .45s ease;
+      }
+
+      /* ---------- Death-mode ---------- */
+      .death-panel {
+        margin-top: 12px; background: #fff; border: 3px solid #12312e;
+        border-radius: 20px; box-shadow: 6px 6px 0 #12312e; padding: 12px 14px;
+        transition: background .25s ease;
+      }
+      .death-panel.on { background: #2a1454; color: #fff; }
+      .death-row { display: flex; align-items: center; gap: 12px; }
+      .death-title { font-weight: 900; font-size: 19px; letter-spacing: .4px; }
+      .death-sub { font-size: 13.5px; font-weight: 600; opacity: .85; margin-top: 2px; line-height: 1.45; }
+      .switch {
+        margin-left: auto; flex: 0 0 auto; width: 72px; height: 40px; min-height: 40px;
+        border: 3px solid #12312e; border-radius: 999px; background: #d7e8e5;
+        position: relative; padding: 0; transition: background .2s ease;
+      }
+      .switch::after {
+        content: ""; position: absolute; top: 3px; left: 4px; width: 28px; height: 28px;
+        border-radius: 50%; background: #fff; border: 3px solid #12312e;
+        transition: left .2s ease, background .2s ease;
+      }
+      .switch[aria-checked="true"] { background: #ffd23f; }
+      .switch[aria-checked="true"]::after { left: 34px; background: #f2542d; }
+      .vessel-row {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px;
+        padding-top: 10px; border-top: 3px dashed rgba(18, 49, 46, .35);
+      }
+      .death-panel.on .vessel-row { border-top-color: rgba(255,255,255,.4); }
+      .vessel-label { font-weight: 800; font-size: 15px; line-height: 1.35; flex: 1 1 130px; }
+      .vessel-controls { display: flex; gap: 8px; margin-left: auto; }
+      .vessel-count {
+        font-weight: 900; font-size: 30px; line-height: 1; flex: 0 0 auto;
+        background: #ffd23f; color: #12312e; border: 3px solid #12312e;
+        border-radius: 14px; padding: 6px 14px; box-shadow: 3px 3px 0 #12312e;
+        min-width: 86px; text-align: center;
+      }
+      .vessel-count small { font-size: 14px; font-weight: 800; }
+      .vessel-count.pop { animation: pop .35s ease; }
+      @keyframes pop { 40% { transform: scale(1.18) rotate(-2deg); } }
+      .mini-btn {
+        min-width: 42px; height: 42px; min-height: 42px; padding: 0 12px; flex: 0 0 auto; white-space: nowrap;
+        background: #fff; color: #12312e; border: 3px solid #12312e; border-radius: 12px;
+        font-weight: 900; font-size: 18px; box-shadow: 3px 3px 0 #12312e;
+      }
+      .mini-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #12312e; }
+      .mini-btn.reset { font-size: 13px; }
+
+      /* ---------- Banner hiệu ứng ---------- */
+      .banner {
+        margin-top: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center;
+        text-align: center; padding: 8px 14px; border-radius: 18px;
+        border: 3px solid #12312e; background: #fff; box-shadow: 5px 5px 0 #12312e;
+        font-weight: 800; font-size: 16.5px; line-height: 1.45;
+      }
+      .banner.kich { background: #ffd23f; }
+      .banner.boc { background: #f2542d; color: #fff; font-size: 19px; }
+      .banner.empty { background: #7fc8c8; }
+      .banner .big { font-size: 26px; font-weight: 900; }
+
+      /* ---------- Lá bài ---------- */
+      .stage-tools { display: flex; justify-content: flex-end; margin-top: 12px; }
+      .fs-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 0 18px;
+        background: #fff; color: #12312e; border: 3px solid #12312e; border-radius: 999px;
+        font-weight: 900; font-size: 15px; box-shadow: 4px 4px 0 #12312e;
+      }
+      .fs-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #12312e; }
+      .fs-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .stage { position: relative; margin: 10px auto 6px; width: min(84vw, 360px); }
+      .stage::before, .stage::after {
+        content: ""; position: absolute; inset: 0; border-radius: 26px;
+        border: 3px solid #12312e; background: #fff;
+      }
+      .stage::before { transform: rotate(-2.4deg) translate(-6px, 5px); background: #ffd23f; }
+      .stage::after { transform: rotate(1.8deg) translate(6px, 4px); background: #7fc8c8; }
+      .card-scene {
+        position: relative; z-index: 1; width: 100%; aspect-ratio: 5 / 7.1;
+        perspective: 1200px; cursor: pointer; border-radius: 26px;
+      }
+      .card-inner {
+        position: relative; width: 100%; height: 100%;
+        transform-style: preserve-3d;
+        transition: transform .55s cubic-bezier(.34, 1.3, .5, 1);
+      }
+      .card-scene.flipped .card-inner { transform: rotateY(180deg); }
+      .card-scene.shuffling .card-inner { animation: wiggle .45s ease; }
+      @keyframes wiggle {
+        20% { transform: rotate(-3deg) translateX(-8px); }
+        45% { transform: rotate(3deg) translateX(8px); }
+        70% { transform: rotate(-2deg) translateX(-5px); }
+      }
+      .face {
+        position: absolute; inset: 0; border-radius: 26px; overflow: hidden;
+        border: 4px solid #12312e; box-shadow: 8px 10px 0 rgba(18, 49, 46, .9);
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        padding: 22px 24px;
+      }
+      .face.back {
+        background-color: #175e5e;
+        background-image: radial-gradient(rgba(255,255,255,.16) 2px, transparent 2.4px);
+        background-size: 24px 24px;
+        color: #fff; justify-content: center; gap: 14px;
+      }
+      .back-oval {
+        background: #ffd23f; color: #12312e; border: 4px solid #12312e;
+        border-radius: 50%; padding: 26px 34px; transform: rotate(-6deg);
+        box-shadow: 5px 6px 0 rgba(0,0,0,.35);
+      }
+      .back-logo { font-size: 52px; font-weight: 900; letter-spacing: .5px; line-height: 1.05; }
+      .back-hint {
+        font-weight: 700; font-size: 15px; background: #fff; color: #12312e;
+        border: 3px solid #12312e; border-radius: 999px; padding: 8px 18px;
+        box-shadow: 4px 4px 0 #12312e; animation: bob 1.6s ease-in-out infinite;
+      }
+      @keyframes bob { 50% { transform: translateY(-5px); } }
+      .back-hint[hidden] { display: none; }
+      .back-types { display: flex; gap: 8px; }
+      .back-types span { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #12312e; }
+
+      .face.front { transform: rotateY(180deg); }
+      .front-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .type-badge {
+        font-weight: 900; font-size: 15px; letter-spacing: 1.2px; text-transform: uppercase;
+        border: 3px solid #12312e; border-radius: 999px; padding: 5px 14px;
+        background: #fff; color: #12312e; box-shadow: 3px 3px 0 #12312e;
+      }
+      .mark-badge {
+        font-weight: 900; font-size: 14px; border: 3px solid #12312e; border-radius: 999px;
+        padding: 5px 12px; background: #12312e; color: #ffd23f; white-space: nowrap;
+      }
+      .mark-badge.boc { background: #ffd23f; color: #12312e; }
+      .card-oval {
+        margin-top: 30px; width: 168px; height: 104px; border-radius: 50%;
+        transform: rotate(-7deg); display: flex; align-items: center; justify-content: center;
+        border: 4px solid rgba(18, 49, 46, .55);
+      }
+      .card-oval svg { width: 62px; height: 62px; }
+      .card-oval .glyph { font-size: 64px; font-weight: 900; line-height: 1; }
+      .card-name { margin: 26px 0 0; font-size: clamp(30px, 8.6vw, 40px); font-weight: 900; line-height: 1.18; }
+      .card-divider { width: 64px; height: 6px; border-radius: 3px; background: currentColor; opacity: .55; margin: 16px 0 14px; }
+      .card-task { margin: 0; font-size: clamp(18px, 5.2vw, 22px); font-weight: 700; line-height: 1.5; }
+      .card-foot { margin-top: auto; font-size: 13.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .8; }
+
+      .confetti { position: absolute; z-index: 3; width: 10px; height: 16px; pointer-events: none; border: 2px solid rgba(18,49,46,.6); }
+
+      /* ---------- Nút hành động ---------- */
+      .actions {
+        position: sticky; bottom: 0; z-index: 5;
+        display: flex; gap: 12px; margin-top: 20px; padding: 12px 0 calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: linear-gradient(transparent, #e8f4f2 34%);
+      }
+      .draw-btn {
+        flex: 1; min-height: 64px; border: 4px solid #12312e; border-radius: 20px;
+        background: #ffd23f; color: #12312e; font-size: 22px; font-weight: 900;
+        box-shadow: 6px 6px 0 #12312e; letter-spacing: .3px;
+      }
+      .draw-btn:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #12312e; }
+      .draw-btn:disabled { opacity: .55; }
+      .shuffle-btn {
+        min-height: 64px; padding: 0 18px; border: 4px solid #12312e; border-radius: 20px;
+        background: #7fc8c8; color: #12312e; font-size: 16.5px; font-weight: 900;
+        box-shadow: 6px 6px 0 #12312e;
+      }
+      .shuffle-btn:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #12312e; }
+
+      /* ---------- Lịch sử + thông tin ---------- */
+      .history { margin-top: 6px; }
+      .history h2, .info h2 { font-size: 17px; font-weight: 900; margin: 18px 0 10px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 3px solid #12312e; border-radius: 999px; padding: 5px 12px;
+        font-size: 13.5px; font-weight: 800; background: #fff; box-shadow: 3px 3px 0 #12312e;
+      }
+      .chip .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #12312e; margin-right: 6px; }
+      .history-empty { font-weight: 600; font-size: 14.5px; opacity: .75; }
+
+      details.info-card {
+        margin-top: 16px; background: #fff; border: 3px solid #12312e; border-radius: 20px;
+        box-shadow: 6px 6px 0 #12312e; padding: 4px 18px 14px;
+      }
+      details.info-card summary {
+        font-weight: 900; font-size: 17px; padding: 14px 0 8px; cursor: pointer; min-height: 44px;
+      }
+      .rule-row { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 2px dashed rgba(18,49,46,.25); }
+      .rule-row:first-of-type { border-top: none; }
+      .rule-dot { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #12312e; margin-top: 2px; }
+      .rule-row p { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 600; }
+      .rule-row p b { font-weight: 900; }
+      .note { font-size: 13.5px; font-weight: 600; opacity: .8; line-height: 1.55; margin: 12px 0 2px; }
+
+      .lib-group { margin-top: 14px; }
+      .lib-group h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .lib-group h3 .dot { width: 16px; height: 16px; border-radius: 50%; border: 3px solid #12312e; }
+      .lib-list { margin: 0; padding: 0; list-style: none; }
+      .lib-list li { padding: 8px 0; border-top: 2px dashed rgba(18,49,46,.2); font-size: 14.5px; line-height: 1.5; font-weight: 600; }
+      .lib-list li b { font-weight: 900; }
+      .lib-mark { font-weight: 900; }
+      .footer { text-align: center; font-size: 13px; font-weight: 700; opacity: .7; padding: 22px 8px 14px; line-height: 1.6; }
+
+
+      /* ---------- Hồi hộp lật bài ---------- */
+      .card-scene.suspense .card-inner { animation: suspenseShake .5s ease-in-out infinite; }
+      .card-scene.suspense.intense .card-inner { animation-duration: .26s; }
+      @keyframes suspenseShake {
+        0%, 100% { transform: rotate(0deg) translate(0, 0); }
+        25% { transform: rotate(-2.4deg) translate(-6px, 2px); }
+        50% { transform: rotate(1.8deg) translate(5px, -3px); }
+        75% { transform: rotate(-1.5deg) translate(-3px, -2px); }
+      }
+      .suspense-badge {
+        position: absolute; top: 16px; right: 16px; z-index: 2;
+        width: 66px; height: 66px; border-radius: 50%;
+        background: #f2542d; color: #fff; border: 4px solid #12312e;
+        box-shadow: 4px 4px 0 #12312e;
+        font-size: 34px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .suspense-badge[hidden] { display: none; }
+      .suspense-badge.tick { animation: badgePop .45s ease; }
+      @keyframes badgePop { 40% { transform: scale(1.24) rotate(-5deg); } }
+
+      /* ---------- Logo thương hiệu ---------- */
+      .logo-panel { margin-top: 10px; width: 100%; }
+      .logo-panel[hidden] { display: none; }
+      .face.front.brand-mode { padding: 14px 20px; }
+      .face.front.brand-mode .card-oval { display: none; }
+      .face.front.brand-mode .card-name { margin-top: 12px; font-size: 28px; line-height: 1.15; }
+      .face.front.brand-mode .card-divider { margin: 10px 0 8px; }
+      .face.front.brand-mode .card-task { font-size: 17.5px; line-height: 1.4; }
+      .face.front.brand-mode .card-foot { display: none; }
+      .logo-box {
+        background: #fff; border: 4px solid #12312e; border-radius: 20px;
+        box-shadow: 5px 5px 0 rgba(18, 49, 46, .85);
+        height: 96px; display: flex; align-items: center; justify-content: center;
+        padding: 8px;
+      }
+      .logo-box svg { height: 78px; width: auto; max-width: 94%; }
+      .logo-hint { margin-top: 7px; font-weight: 800; font-size: 14px; }
+      .reveal-btn {
+        margin-top: 7px; min-height: 44px; padding: 0 24px;
+        border: 3px solid #12312e; border-radius: 999px;
+        background: #12312e; color: #ffd23f;
+        font-weight: 900; font-size: 16px; box-shadow: 4px 4px 0 rgba(18, 49, 46, .55);
+      }
+      .reveal-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(18, 49, 46, .55); }
+      .reveal-btn[hidden] { display: none; }
+      .logo-answer {
+        margin-top: 7px; display: inline-block;
+        font-weight: 900; font-size: 21px;
+        background: #fff; color: #12312e;
+        border: 3px solid #12312e; border-radius: 999px;
+        padding: 8px 20px; box-shadow: 4px 4px 0 #12312e;
+      }
+      .logo-answer[hidden] { display: none; }
+
+      /* ---------- Toàn màn hình: chỉ hiện lá bài ---------- */
+      body.fs-mode { overflow: hidden; }
+      body.fs-mode .wrap {
+        max-width: none; height: 100vh; height: 100dvh;
+        padding: 62px 8px 104px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      body.fs-mode .wrap > *:not(.stage) { display: none !important; }
+      body.fs-mode .stage {
+        margin: 0 auto;
+        width: min(92vw, calc((100vh - 188px) * 0.7042), 600px);
+        width: min(92vw, calc((100dvh - 188px) * 0.7042), 600px);
+      }
+      body.fs-mode .face { padding: 26px 28px; }
+      body.fs-mode .card-name { font-size: clamp(34px, 9.5vw, 52px); }
+      body.fs-mode .card-task { font-size: clamp(20px, 5.6vw, 27px); }
+      body.fs-mode .card-oval { width: 196px; height: 122px; margin-top: 34px; }
+      body.fs-mode .card-oval svg { width: 74px; height: 74px; }
+      body.fs-mode .card-oval .glyph { font-size: 76px; }
+      body.fs-mode .back-logo { font-size: clamp(58px, 15vw, 86px); }
+      body.fs-mode .back-hint { font-size: 17px; padding: 10px 22px; }
+      body.fs-mode .suspense-badge { width: 78px; height: 78px; font-size: 40px; }
+      body.fs-mode .face.front.brand-mode .card-name { font-size: clamp(30px, 8vw, 40px); }
+      body.fs-mode .face.front.brand-mode .card-task { font-size: clamp(18px, 5vw, 23px); }
+      body.fs-mode .logo-box { height: 148px; }
+      body.fs-mode .logo-box svg { height: 128px; }
+      body.fs-mode .logo-hint { font-size: 16px; }
+      body.fs-mode .reveal-btn { min-height: 50px; font-size: 18px; padding: 0 30px; }
+      body.fs-mode .logo-answer { font-size: 24px; }
+
+      .fs-hud {
+        position: fixed; z-index: 60; inset: 0;
+        pointer-events: none;
+      }
+      .fs-hud[hidden] { display: none; }
+      .fs-status {
+        position: absolute;
+        top: max(10px, env(safe-area-inset-top, 0px)); left: 10px; right: 10px;
+        max-width: 560px; margin: 0 auto; text-align: center;
+        background: #fff; color: #12312e; border: 3px solid #12312e; border-radius: 16px;
+        box-shadow: 4px 4px 0 #12312e; padding: 8px 14px;
+        font-weight: 900; font-size: 15px; line-height: 1.4;
+      }
+      .fs-status[hidden] { display: none; }
+      .fs-status.kich { background: #ffd23f; }
+      .fs-status.boc { background: #f2542d; color: #fff; }
+      .fs-status.empty { background: #7fc8c8; }
+      .fs-exit {
+        position: absolute; left: 50%; transform: translateX(-50%);
+        bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        pointer-events: auto; white-space: nowrap;
+        min-height: 58px; padding: 0 30px;
+        background: #ffd23f; color: #12312e; border: 4px solid #12312e;
+        border-radius: 999px; font-weight: 900; font-size: 18px;
+        box-shadow: 5px 5px 0 #12312e;
+      }
+      .fs-exit:active { transform: translateX(-50%) translate(3px, 3px); box-shadow: 2px 2px 0 #12312e; }
+
+      /* Màn hình thấp (xoay ngang): thu gọn nội dung lá bài để không bị cắt */
+      @media (max-height: 560px) {
+        body.fs-mode .wrap { padding: 56px 8px 14px; }
+        body.fs-mode .stage {
+          width: min(92vw, calc((100vh - 92px) * 0.7042), 600px);
+          width: min(92vw, calc((100dvh - 92px) * 0.7042), 600px);
+        }
+        .fs-exit {
+          left: auto; right: 12px; transform: none;
+          bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          min-height: 48px; padding: 0 22px; font-size: 16px;
+        }
+        .fs-exit:active { transform: translate(3px, 3px); }
+        body.fs-mode .face { padding: 14px 18px; }
+        body.fs-mode .card-oval { width: 96px; height: 58px; margin-top: 10px; }
+        body.fs-mode .card-oval svg { width: 36px; height: 36px; }
+        body.fs-mode .card-oval .glyph { font-size: 36px; }
+        body.fs-mode .card-name { font-size: 24px; margin-top: 10px; }
+        body.fs-mode .card-divider { margin: 8px 0; }
+        body.fs-mode .card-task { font-size: 15.5px; line-height: 1.35; }
+        body.fs-mode .card-foot { display: none; }
+        body.fs-mode .face.front.brand-mode .card-name { font-size: 22px; margin-top: 6px; }
+        body.fs-mode .face.front.brand-mode .card-task { font-size: 15px; }
+        body.fs-mode .face.front.brand-mode .logo-box { height: 62px; }
+        body.fs-mode .face.front.brand-mode .logo-box svg { height: 52px; }
+        body.fs-mode .logo-hint { font-size: 12.5px; margin-top: 4px; }
+        body.fs-mode .reveal-btn { min-height: 38px; font-size: 14.5px; margin-top: 4px; }
+        body.fs-mode .logo-answer { font-size: 17px; padding: 5px 14px; margin-top: 4px; }
+        body.fs-mode .face.back { gap: 8px; }
+        body.fs-mode .back-oval { padding: 14px 22px; }
+        body.fs-mode .back-logo { font-size: 40px; }
+        body.fs-mode .back-hint { font-size: 14px; padding: 7px 16px; }
+        body.fs-mode .suspense-badge { width: 56px; height: 56px; font-size: 28px; }
+      }
+
+      @media (min-width: 720px) {
+        .wrap { padding-top: 28px; }
+        .stage { width: 400px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card-inner, .progress > div { transition: none; }
+        .back-hint, .card-scene.shuffling .card-inner, .vessel-count.pop,
+        .card-scene.suspense .card-inner, .suspense-badge.tick { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="stats" aria-label="Trạng thái bộ bài">
+        <div class="pill">Còn <b id="remainCount">66</b>/66 lá</div>
+        <div class="pill">Đã rút <b id="drawnCount">0</b> lá</div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+      <section class="death-panel" id="deathPanel" aria-label="Death-mode">
+        <div class="death-row">
+          <div>
+            <div class="death-title">DEATH-MODE</div>
+            <div class="death-sub">Dấu <b>+</b> kích: rót thêm 1 ly vào vật chứa. Dấu <b>sao</b> bộc: uống cạn vật chứa.</div>
+          </div>
+          <button class="switch" id="deathSwitch" role="switch" aria-checked="false" aria-label="Bật tắt death-mode"></button>
+        </div>
+        <div class="vessel-row">
+          <div class="vessel-label">Vật chứa chung đang tích trữ</div>
+          <div class="vessel-count" id="vesselCount">0 <small>ly</small></div>
+          <div class="vessel-controls">
+            <button class="mini-btn" id="vesselMinus" aria-label="Giảm vật chứa 1 ly">−</button>
+            <button class="mini-btn" id="vesselPlus" aria-label="Tăng vật chứa 1 ly">+</button>
+            <button class="mini-btn reset" id="vesselReset" aria-label="Đặt lại vật chứa về 0 ly">Về 0</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="banner" id="banner" role="status" aria-live="polite"><span>Xáo bài xong rồi. Bấm <b>RÚT THẺ</b>, lá bài úp rung hồi hộp vài giây rồi mới lật!</span></div>
+
+      <div class="stage-tools">
+        <button class="fs-btn" id="fsBtn" type="button" aria-label="Bật toàn màn hình, chỉ hiện lá bài">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15" /></svg>
+          Toàn màn hình
+        </button>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="card-scene" id="cardScene" tabindex="0" role="button" aria-label="Chạm để rút thẻ">
+          <div class="card-inner">
+            <div class="face back" id="cardBack">
+              <div class="back-types" aria-hidden="true">
+                <span style="background:#f2542d"></span><span style="background:#128a40"></span><span style="background:#2f3fc0"></span><span style="background:#ffd23f"></span>
+              </div>
+              <div class="back-oval"><div class="back-logo">ZÔ<br />ĐI!</div></div>
+              <div class="back-hint" id="backHint">Chạm để rút lá đầu tiên</div>
+              <div class="suspense-badge" id="suspenseBadge" hidden aria-hidden="true">8</div>
+            </div>
+            <div class="face front" id="cardFront" aria-live="polite">
+              <div class="front-top">
+                <span class="type-badge" id="typeBadge">Thức</span>
+                <span class="mark-badge" id="markBadge">+ KÍCH</span>
+              </div>
+              <div class="card-oval" id="cardOval"></div>
+              <h1 class="card-name" id="cardName">Zô đi</h1>
+              <div class="card-divider" aria-hidden="true"></div>
+              <p class="card-task" id="cardTask"></p>
+              <div class="logo-panel" id="logoPanel" hidden>
+                <div class="logo-box" id="logoBox"></div>
+                <div class="logo-hint" id="logoHint"></div>
+                <button class="reveal-btn" id="revealBtn" type="button">Hiện đáp án</button>
+                <div class="logo-answer" id="logoAnswer" hidden></div>
+              </div>
+              <div class="card-foot" id="cardFoot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="draw-btn" id="drawBtn">RÚT THẺ</button>
+        <button class="shuffle-btn" id="shuffleBtn">Xáo lại</button>
+      </div>
+
+      <section class="history" aria-label="Các lá vừa rút">
+        <h2>Vừa rút</h2>
+        <div class="chips" id="historyChips"><span class="history-empty">Chưa rút lá nào, cả bàn đang chờ đó.</span></div>
+      </section>
+
+      <details class="info-card">
+        <summary>Luật chơi nhanh</summary>
+        <div class="rule-row"><span class="rule-dot" style="background:#f2542d"></span><p><b>Cưỡng — cam đỏ (24 lá):</b> nhiệm vụ bắt buộc, trúng ai người đó làm.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#128a40"></span><p><b>Trợ — xanh lá (11 lá):</b> trợ giúp đặc biệt, giữ lại dùng đúng lúc.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#2f3fc0"></span><p><b>Chiến — xanh dương (21 lá):</b> thử thách khó nhằn, làm được thì thoát, không thì uống.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#ffd23f"></span><p><b>Thức — vàng (10 lá):</b> câu hỏi hóc búa, kể nối tiếp nhau, ai bí người đó uống. Riêng lá <b>Vị khách đặc biệt</b> web sẽ hiện một logo thương hiệu ngẫu nhiên để cả bàn đoán, bấm <b>Hiện đáp án</b> mới lộ tên.</p></div>
+        <div class="rule-row"><span class="rule-dot" style="background:#2a1454"></span><p><b>Death-mode:</b> chuẩn bị một vật chứa chung. Lá dấu <b>+</b> là <b>kích</b> — rót thêm 1 ly vào vật chứa. Lá dấu <b>sao</b> là <b>bộc</b> — người rút uống cạn toàn bộ vật chứa đang tích trữ, bộ đếm về 0.</p></div>
+        <p class="note">Chơi vui là chính: ai không uống được thì đổi sang nước ngọt, trà đá hay nước lọc cũng zô như thường. Đã uống thì không lái xe về nhé.</p>
+      </details>
+
+      <details class="info-card">
+        <summary>Xem toàn bộ 66 lá</summary>
+        <div id="library"></div>
+      </details>
+
+      <p class="footer">Zô đi — bộ bài party 66 lá, chơi ngay trên điện thoại.<br />Cưỡng 24 · Chiến 21 · Trợ 11 · Thức 10</p>
+    </main>
+
+    <div class="fs-hud" id="fsHud" hidden>
+      <div class="fs-status" id="fsStatus" role="status" aria-live="polite" hidden></div>
+      <button class="fs-exit" id="fsExit" type="button" aria-label="Thoát toàn màn hình">✕ Thoát toàn màn hình</button>
+    </div>
+
+    <script>
+      var TYPES = {
+        thuc:  { label: "Thức",   desc: "Câu hỏi hóc búa",     bg: "#ffd23f", ink: "#173f35", oval: "#e4572e", glyph: "?", glyphColor: "#ffffff", dot: "#ffd23f" },
+        tro:   { label: "Trợ",    desc: "Trợ giúp đặc biệt",   bg: "#128a40", ink: "#ffffff", oval: "#0b5c2a", glyph: "",  glyphColor: "#ffd23f", dot: "#128a40" },
+        chien: { label: "Chiến",  desc: "Thử thách khó nhằn",  bg: "#2f3fc0", ink: "#ffffff", oval: "#ff7a1a", glyph: "",  glyphColor: "#ffffff", dot: "#2f3fc0" },
+        cuong: { label: "Cưỡng",  desc: "Nhiệm vụ bắt buộc",   bg: "#f2542d", ink: "#2a1454", oval: "#8e1f3c", glyph: "!", glyphColor: "#ffd23f", dot: "#f2542d" }
+      };
+      var ICONS = {
+        tro: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 4 L54 12 V30 C54 45 45 54 32 60 C19 54 10 45 10 30 V12 Z" fill="#ffd23f" stroke="#12312e" stroke-width="3"/><path d="M22 32 L29 39 L43 24" stroke="#128a40" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+        chien: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 3 L13 37 H29 L25 61 L51 25 H35 Z" fill="#ffffff" stroke="#12312e" stroke-width="3" stroke-linejoin="round"/></svg>'
+      };
+
+      /* Dữ liệu 66 lá: 49 lá tách từ bộ bài của A Kòi + 17 lá mới A Kòi chốt thêm. m: "kich" = dấu +, "boc" = dấu sao. */
+      var CARDS = [
+        /* Thức — vàng (10) */
+        { t: "thuc", n: "Vị khách đặc biệt", d: "uống một ly nếu không biết đây là thương hiệu nào", m: "boc", brand: true },
+        { t: "thuc", n: "Ô tê tê lô cồ bờ ren", d: "lần lượt kể tên Local Brand, ai bí thì hai ly", m: "kich" },
+        { t: "thuc", n: "Thế giới động vật", d: "kể tên các con vật hai chân, ai chịu uống một ly", m: "kich" },
+        { t: "thuc", n: "Kiến thức muôn màu", d: "kể tên các thủ đô trên thế giới, ai bí thì uống một ly", m: "kich" },
+        { t: "thuc", n: "Bậc thầy văn học", d: "liệt kê các câu ca dao tục ngữ, ai bế tắc uống hai ly", m: "kich" },
+        { t: "thuc", n: "Vòng quanh Việt Nam", d: "kể tên các tỉnh thành Việt Nam, ai bí uống một ly", m: "kich" },
+        { t: "thuc", n: "Bách khoa toàn thư", d: "kể tên các nguyên tố hóa học, ai bí uống một ly", m: "kich" },
+        { t: "thuc", n: "Âm nhạc bất hủ", d: "kể tên bài hát có tên một loài hoa, ai bí uống một ly", m: "boc" },
+        { t: "thuc", n: "Ẩm thực ba miền", d: "kể tên món ăn đặc sản các vùng miền, ai bí uống hai ly", m: "kich" },
+        { t: "thuc", n: "Địa lý thế giới", d: "kể tên các quốc gia trên thế giới, ai bí uống một ly", m: "kich" },
+        /* Trợ — xanh lá (11) */
+        { t: "tro", n: "Phước lành rực rỡ", d: "Miễn nhiễm cho phép từ chối một ly phạt bất kỳ", m: "kich" },
+        { t: "tro", n: "Bạch kỵ sĩ tương trợ", d: "Gọi trợ giúp hoặc đỡ hình phạt cho người khác các lượt tới", m: "kich" },
+        { t: "tro", n: "Lá chắn tuyệt đối", d: "bạn đã được bảo vệ, tất cả mọi người nâng ly", m: "kich" },
+        { t: "tro", n: "Hắc kỵ sĩ phán quyết", d: "chọn một mục tiêu nhận hình phạt một chén", m: "kich" },
+        { t: "tro", n: "Liên kết thời không", d: "ghép đôi một cặp bất kỳ, cặp đôi kết nối với nhau 3 lần phạt", m: "boc" },
+        { t: "tro", n: "Chuyển giao vận mệnh", d: "chuyển hình phạt sắp tới của mình cho một người bất kỳ", m: "kich" },
+        { t: "tro", n: "Đồng minh bí mật", d: "chọn một người, ba lượt tới người đó uống thay bạn một nửa", m: "boc" },
+        { t: "tro", n: "Hồi sinh kỳ diệu", d: "xáo lại toàn bộ bài đã rút vào bộ bài, mọi người cùng uống một ly ăn mừng", m: "kich" },
+        { t: "tro", n: "Đặc quyền hoàng gia", d: "trong ba lượt tới bạn được quyền chỉ định ai uống thay mình", m: "boc" },
+        { t: "tro", n: "Phao cứu sinh", d: "thoát khỏi một thử thách Chiến bất kỳ mà không bị phạt", m: "kich" },
+        { t: "tro", n: "Nhân đôi niềm vui", d: "chọn một người, lượt tới hai người cùng thực hiện nhiệm vụ và cùng uống", m: "kich" },
+        /* Chiến — xanh dương (21) */
+        { t: "chien", n: "Danh ca ẩn dật", d: "hát và biểu diễn một bài hát hoặc uống hai ly", m: "kich" },
+        { t: "chien", n: "Đúng người sai thời điểm", d: "điện thoại ai có thông báo đầu tiên sẽ được một ly", m: "kich" },
+        { t: "chien", n: "Loạn ngôn cấm ngữ", d: "trong 30 phút tới ai nói từ uống sẽ nhận một ly", m: "boc" },
+        { t: "chien", n: "Tự tin khoe cá tính", d: "nhảy sexy cho ai đó trong 15s hoặc uống hai ly", m: "kich" },
+        { t: "chien", n: "Rào chắn phân tâm", d: "điện thoại trên tay nhận ngay một chén", m: "boc" },
+        { t: "chien", n: "Đoạt ngân trận", d: "tất cả im lặng cho đến hết vòng, ai nói đầu tiên uống một ly", m: "boc" },
+        { t: "chien", n: "Thử thách cực hạn", d: "uống hai ly hoặc nhắn tin xin lỗi người yêu cũ", m: "kich" },
+        { t: "chien", n: "Nắm bắt cơ hội", d: "uống một ly hoặc gửi crush tấm hình đáng yêu nhất của mình", m: "kich" },
+        { t: "chien", n: "Khoảng cách tạo khoảnh khắc", d: "Người cao nhất bế người thấp nhất, nhìn vào mắt nhau 30s không cười, thất bại giao bôi 1 ly", m: "kich" },
+        { t: "chien", n: "Cơ hội bằng vàng", d: "Chọn 1 người nhận \"nụ hôn má\", Không làm phạt hai chén, không cho hôn phạt một chén", m: "boc" },
+        { t: "chien", n: "Khẩu lệnh khẩn cấp", d: "hô \"bắt đầu\" tất cả chạm đầu, ai chậm nhất uống một ly", m: "kich" },
+        { t: "chien", n: "Gọi tên người ấy", d: "mời và nâng ly với người mà bạn muốn \"kiss\"", m: "kich" },
+        { t: "chien", n: "Ánh mắt rực lửa", d: "Đấu mắt với đối thủ bên trái, ai chớp đớp một ly", m: "kich" },
+        { t: "chien", n: "Bí mật sẽ bật mí", d: "nhận một câu hỏi từ hội đồng, chọn trả lời hoặc uống 2 ly", m: "kich" },
+        { t: "chien", n: "Thành bại tại kỹ năng", d: "chọn đối thủ thi đấu oẳn tù tì, kẻ bại tự phạt 1 ly", m: "kich" },
+        { t: "chien", n: "Vũ công bất đắc dĩ", d: "nhảy theo nhạc 30 giây do hội đồng chọn, không làm uống hai ly", m: "kich" },
+        { t: "chien", n: "Diễn viên tài ba", d: "diễn tả một con vật không dùng lời trong 30 giây, hội đồng đoán không ra uống một ly", m: "kich" },
+        { t: "chien", n: "Giọng ca vàng", d: "hát một đoạn nhạc thiếu nhi bằng giọng opera, không làm uống hai ly", m: "boc" },
+        { t: "chien", n: "Người mẫu thời trang", d: "catwalk quanh bàn một vòng, vấp hoặc cười uống một ly", m: "kich" },
+        { t: "chien", n: "Thử thách thăng bằng", d: "đứng một chân nhắm mắt 30 giây, ngã uống hai ly", m: "kich" },
+        { t: "chien", n: "Bắt chước thần thánh", d: "bắt chước một người trong bàn cho đến khi hội đồng đoán ra, không ai đoán được uống hai ly", m: "kich" },
+        /* Cưỡng — cam đỏ (24) */
+        { t: "cuong", n: "Bốn phương lạ quá!", d: "mù đường giai đoạn nào cũng lên một chén", m: "boc" },
+        { t: "cuong", n: "Nổi tiếng nổ súng", d: "ai có avatar like nhiều nhất tự hào uống một chén", m: "kich" },
+        { t: "cuong", n: "Ấn chi thuật sư", d: "tất cả cùng uống mà không dùng tay", m: "kich" },
+        { t: "cuong", n: "Nửa phần độc đáo", d: "uống một ly nếu bạn chỉ có một lỗ khuyên duy nhất", m: "kich" },
+        { t: "cuong", n: "Bậc thầy sang chảnh", d: "Outfit nặng tiền thì làm liền một ly", m: "kich" },
+        { t: "cuong", n: "Một thời đã qua", d: "tự uống một ly nếu đã từng crush ai đó đang có mặt ở đây", m: "boc" },
+        { t: "cuong", n: "Chị em hòa thanh", d: "hội chị em cụng chén với nhau một ly", m: "kich" },
+        { t: "cuong", n: "Một thời đau thương", d: "uống một ly nếu bạn đã từng bị cắm sừng", m: "kich" },
+        { t: "cuong", n: "Luật lệ tối cao", d: "uống một ly nếu đã từng bị phạt vi phạm luật giao thông", m: "kich" },
+        { t: "cuong", n: "Kỷ niệm phương xa", d: "uống một ly nếu đã từng đi du lịch cùng người ấy", m: "kich" },
+        { t: "cuong", n: "Anh em đồng ca", d: "hội anh em nâng chén uống một ly", m: "kich" },
+        { t: "cuong", n: "Bền bỉ hoan hỉ", d: "ai sở hữu mối tình dài nhất bao nhiêu năm thì bấy nhiêu chén", m: "boc" },
+        { t: "cuong", n: "Độc thân vui vẻ", d: "FA cụng một ly giải vận triền miên", m: "kich" },
+        { t: "cuong", n: "Ngư sỹ nửa mùa", d: "ai lỡ crush hai người cùng lúc thì uống một ly", m: "boc" },
+        { t: "cuong", n: "Trưởng ban mẫu mực", d: "chủ nhân bộ bài uống một ly", m: "kich" },
+        { t: "cuong", n: "Thực ảo lẫn lộn", d: "biểu quyết chọn ra người sống ảo nhất nhận một ly", m: "kich" },
+        { t: "cuong", n: "Khí khái hiền nhân", d: "Ai đeo kính uống một ly", m: "kich" },
+        { t: "cuong", n: "Lễ nghĩa hậu bồi", d: "những ai nhỏ tuổi nhất thì kính ba ly", m: "boc" },
+        { t: "cuong", n: "Nét duyên thu hút", d: "uống một ly nếu bạn sở hữu má lúm hoặc răng khểnh", m: "kich" },
+        { t: "cuong", n: "Đồng tộc cất tiếng", d: "những người họ \"Nguyễn\" nâng ly cùng nhau", m: "kich" },
+        { t: "cuong", n: "Public kích thích", d: "nếu đã thử kiss ở rạp phim thì uống một ly thôi", m: "kich" },
+        { t: "cuong", n: "Ứng dụng may mắn", d: "ai có dating app thì xác định uống một ly", m: "kich" },
+        { t: "cuong", n: "Khải hoàn hoan ca", d: "chờ mấy dịp gặp nhau, mọi người đồng khởi nào", m: "kich" },
+        { t: "cuong", n: "Không máu lửa đời đời không nể", d: "uống một ly nếu bạn đã \"Nhuộm tóc\"", m: "kich" }
+      ];
+
+      /* Logo thương hiệu vẽ cách điệu bằng SVG tự tạo trong code cho lá "Vị khách đặc biệt".
+         Chỉ dùng ký hiệu/biểu tượng, không chữ tên hãng, để người chơi đoán. */
+      var BRANDS = [
+        { name: "Nike", cat: "thương hiệu thể thao", svg: '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M4 48 C10 66 30 72 52 68 C78 63 100 40 116 10 C96 42 70 58 42 58 C24 58 10 54 4 48 Z" fill="#111111"/></svg>' },
+        { name: "Adidas", cat: "thương hiệu thể thao", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#111111"><polygon points="24,80 39,80 46,52 31,52"/><polygon points="47,80 62,80 71,38 56,38"/><polygon points="70,80 85,80 96,24 81,24"/></g></svg>' },
+        { name: "McDonald\u2019s", cat: "chuỗi đồ ăn nhanh", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="10" width="88" height="80" rx="14" fill="#da291c"/><path d="M24 78 V44 a13 13 0 0 1 26 0 V78 M50 78 V44 a13 13 0 0 1 26 0 V78" fill="none" stroke="#ffc72c" stroke-width="9"/></svg>' },
+        { name: "Apple", cat: "hãng công nghệ", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M63 36 C59 28 49 24 41 28 C29 34 25 50 31 66 C36 80 45 90 53 90 C57 90 59 88 63 88 C67 88 69 90 73 90 C81 90 90 80 94 66 C96 58 95 50 91 43 C87 35 79 30 73 32 C68 34 65 40 63 36 Z" fill="#111111"/><ellipse cx="70" cy="17" rx="6" ry="12" fill="#111111" transform="rotate(28 70 17)"/><circle cx="94" cy="52" r="11" fill="#ffffff"/></svg>' },
+        { name: "Pepsi", cat: "hãng nước ngọt", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pepsiClip"><circle cx="50" cy="50" r="40"/></clipPath></defs><g clip-path="url(#pepsiClip)"><rect x="10" y="10" width="80" height="42" fill="#e32934"/><rect x="10" y="52" width="80" height="38" fill="#004b93"/><path d="M10 45 Q30 35 50 45 T90 45 V56 Q70 46 50 56 T10 56 Z" fill="#ffffff"/></g><circle cx="50" cy="50" r="40" fill="none" stroke="#d9d9d9" stroke-width="2"/></svg>' },
+        { name: "Mercedes-Benz", cat: "hãng xe sang", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#222222" stroke-width="5"/><g stroke="#222222" stroke-width="6" stroke-linecap="round"><line x1="50" y1="50" x2="50" y2="13"/><line x1="50" y1="50" x2="18" y2="71"/><line x1="50" y1="50" x2="82" y2="71"/></g></svg>' },
+        { name: "BMW", cat: "hãng xe sang", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#111111"/><circle cx="50" cy="50" r="27" fill="#ffffff"/><path d="M50 23 A27 27 0 0 1 77 50 L50 50 Z" fill="#2e9be6"/><path d="M50 77 A27 27 0 0 1 23 50 L50 50 Z" fill="#2e9be6"/><circle cx="50" cy="50" r="27" fill="none" stroke="#c8c8c8" stroke-width="2"/></svg>' },
+        { name: "Toyota", cat: "hãng xe Nhật", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#eb0a1e" stroke-width="6"><ellipse cx="50" cy="50" rx="44" ry="31"/><ellipse cx="50" cy="53" rx="13" ry="21"/><ellipse cx="50" cy="40" rx="27" ry="10"/></g></svg>' },
+        { name: "Honda", cat: "hãng xe Nhật", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="25" y="13" width="50" height="74" rx="16" fill="none" stroke="#9aa0a6" stroke-width="7"/><g fill="#444444"><rect x="36" y="28" width="9" height="44"/><rect x="55" y="28" width="9" height="44"/><rect x="36" y="46" width="28" height="8"/></g></svg>' },
+        { name: "Mitsubishi", cat: "hãng xe Nhật", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#e60012"><polygon points="50,50 41,32 50,9 59,32"/><polygon points="50,50 41,32 50,9 59,32" transform="rotate(120 50 50)"/><polygon points="50,50 41,32 50,9 59,32" transform="rotate(240 50 50)"/></g></svg>' },
+        { name: "Audi", cat: "hãng xe sang", svg: '<svg viewBox="0 0 100 80" aria-hidden="true"><g fill="none" stroke="#555555" stroke-width="6"><circle cx="25" cy="40" r="17"/><circle cx="42" cy="40" r="17"/><circle cx="59" cy="40" r="17"/><circle cx="76" cy="40" r="17"/></g></svg>' },
+        { name: "Mazda", cat: "hãng xe Nhật", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="44" ry="30" fill="none" stroke="#333333" stroke-width="6"/><path d="M50 67 C40 53 30 47 20 45 C30 36 42 36 50 45 C58 36 70 36 80 45 C70 47 60 53 50 67 Z" fill="#333333"/></svg>' },
+        { name: "VinFast", cat: "hãng xe Việt Nam", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 20 L34 20 L47 52 L47 82 Z" fill="#8a94a6"/><path d="M88 20 L66 20 L53 52 L53 82 Z" fill="#1b4f9c"/></svg>' },
+        { name: "Facebook", cat: "mạng xã hội", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#1877f2"/><text x="55" y="84" font-family="Arial, sans-serif" font-size="74" font-weight="700" fill="#ffffff" text-anchor="middle">f</text></svg>' },
+        { name: "YouTube", cat: "nền tảng video", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="23" width="84" height="54" rx="14" fill="#ff0000"/><polygon points="42,37 42,63 66,50" fill="#ffffff"/></svg>' },
+        { name: "TikTok", cat: "mạng xã hội video ngắn", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(-3 2)" fill="#25f4ee"><ellipse cx="38" cy="72" rx="16" ry="13" transform="rotate(-18 38 72)"/><rect x="50" y="14" width="8" height="56"/><path d="M58 14 q2 16 20 18 v11 q-13 -1 -20 -9 Z"/></g><g transform="translate(3 -2)" fill="#fe2c55"><ellipse cx="38" cy="72" rx="16" ry="13" transform="rotate(-18 38 72)"/><rect x="50" y="14" width="8" height="56"/><path d="M58 14 q2 16 20 18 v11 q-13 -1 -20 -9 Z"/></g><g fill="#111111"><ellipse cx="38" cy="72" rx="16" ry="13" transform="rotate(-18 38 72)"/><rect x="50" y="14" width="8" height="56"/><path d="M58 14 q2 16 20 18 v11 q-13 -1 -20 -9 Z"/></g></svg>' },
+        { name: "Instagram", cat: "mạng xã hội", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="14" y="14" width="72" height="72" rx="20" fill="url(#igGrad)"/><rect x="30" y="30" width="40" height="40" rx="12" fill="none" stroke="#ffffff" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="none" stroke="#ffffff" stroke-width="5"/><circle cx="66" cy="34" r="3.5" fill="#ffffff"/></svg>' },
+        { name: "Spotify", cat: "ứng dụng nghe nhạc", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#1db954"/><g fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round"><path d="M27 41 Q50 31 73 41"/><path d="M30 54 Q50 45 70 54"/><path d="M34 66 Q50 58 66 66"/></g></svg>' },
+        { name: "Netflix", cat: "nền tảng xem phim", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="29" y="13" width="12" height="74" fill="#e50914"/><rect x="59" y="13" width="12" height="74" fill="#e50914"/><polygon points="29,13 41,13 71,87 59,87" fill="#b00610"/></svg>' },
+        { name: "Google Chrome", cat: "trình duyệt web", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="17"><circle cx="50" cy="50" r="33" stroke="#ea4335" stroke-dasharray="69.1 138.2" transform="rotate(-150 50 50)"/><circle cx="50" cy="50" r="33" stroke="#fbbc05" stroke-dasharray="69.1 138.2" transform="rotate(-30 50 50)"/><circle cx="50" cy="50" r="33" stroke="#34a853" stroke-dasharray="69.1 138.2" transform="rotate(90 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#4285f4" stroke="#ffffff" stroke-width="4"/></svg>' },
+        { name: "PlayStation", cat: "máy chơi game", svg: '<svg viewBox="0 0 120 80" aria-hidden="true"><polygon points="20,28 34,54 6,54" fill="none" stroke="#00a651" stroke-width="5" stroke-linejoin="round"/><circle cx="52" cy="41" r="13" fill="none" stroke="#e60012" stroke-width="5"/><g stroke="#2e6db4" stroke-width="5" stroke-linecap="round"><line x1="72" y1="29" x2="88" y2="53"/><line x1="88" y1="29" x2="72" y2="53"/></g><rect x="97" y="29" width="24" height="24" fill="none" stroke="#ec008c" stroke-width="5"/></svg>' },
+        { name: "Xbox", cat: "máy chơi game", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="xboxClip"><circle cx="50" cy="50" r="42"/></clipPath></defs><circle cx="50" cy="50" r="42" fill="#107c10"/><g clip-path="url(#xboxClip)" fill="#ffffff"><rect x="44" y="2" width="12" height="96" rx="6" transform="rotate(38 50 50)"/><rect x="44" y="2" width="12" height="96" rx="6" transform="rotate(-38 50 50)"/></g></svg>' },
+        { name: "LG", cat: "hãng điện tử", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#a50034"/><circle cx="37" cy="35" r="5" fill="#ffffff"/><path d="M64 28 a25 25 0 1 0 0 44" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><path d="M50 38 V62 H67" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { name: "Starbucks", cat: "chuỗi cà phê", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#00704a"/><polygon points="31,39 37,24 45,34 50,21 55,34 63,24 69,39" fill="#ffffff"/><text x="50" y="57" font-size="20" fill="#ffffff" text-anchor="middle">\u2605</text><g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M29 66 Q39 60 50 66 T71 66"/><path d="M29 76 Q39 70 50 76 T71 76"/></g></svg>' },
+        { name: "Shell", cat: "hãng xăng dầu", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 91 L24 65 C16 42 28 17 50 14 C72 17 84 42 76 65 Z" fill="#fbce07" stroke="#dd1d21" stroke-width="5" stroke-linejoin="round"/><g stroke="#dd1d21" stroke-width="4"><line x1="50" y1="88" x2="30" y2="33"/><line x1="50" y1="88" x2="50" y2="20"/><line x1="50" y1="88" x2="70" y2="33"/></g></svg>' },
+        { name: "Shopee", cat: "sàn thương mại điện tử", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 36 a12 12 0 0 1 24 0" fill="none" stroke="#ee4d2d" stroke-width="6"/><path d="M28 34 h44 l4 50 a7 7 0 0 1 -7 7 H31 a7 7 0 0 1 -7 -7 Z" fill="#ee4d2d"/><text x="50" y="76" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#ffffff" text-anchor="middle">S</text></svg>' },
+        { name: "7-Eleven", cat: "chuỗi cửa hàng tiện lợi", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="11" width="70" height="78" rx="10" fill="#ffffff" stroke="#dddddd" stroke-width="2"/><rect x="15" y="28" width="70" height="9" fill="#f58220"/><rect x="15" y="40" width="70" height="9" fill="#e31837"/><rect x="15" y="52" width="70" height="9" fill="#008061"/><text x="50" y="78" font-family="Arial, sans-serif" font-size="66" font-weight="900" fill="#e31837" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">7</text></svg>' },
+        { name: "Circle K", cat: "chuỗi cửa hàng tiện lợi", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" fill="none" stroke="#e31837" stroke-width="9"/><text x="50" y="70" font-family="Arial, sans-serif" font-size="54" font-weight="900" fill="#e31837" text-anchor="middle">K</text></svg>' },
+        { name: "Techcombank", cat: "ngân hàng Việt Nam", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="11" fill="#ed1c24"/><path d="M31 33 h38 l-11 13 H45 v23 H33 V46 H31 Z" fill="#ffffff"/></svg>' },
+        { name: "MB Bank", cat: "ngân hàng Việt Nam", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="17,80 17,26 37,53 50,35 63,53 83,26 83,80 69,80 69,49 50,71 31,49 31,80" fill="#e31837"/><polygon points="50,8 54,18 64,18 56,24 59,34 50,28 41,34 44,24 36,18 46,18" fill="#1b4f9c"/></svg>' },
+        { name: "Vietcombank", cat: "ngân hàng Việt Nam", svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 14 a36 36 0 1 0 30 52" fill="none" stroke="#00703c" stroke-width="11" stroke-linecap="round"/><ellipse cx="70" cy="27" rx="9" ry="17" fill="#8dc63f" transform="rotate(38 70 27)"/></svg>' }
+      ];
+      var lastBrandIdx = -1;
+      function pickBrand() {
+        var i;
+        do { i = Math.floor(Math.random() * BRANDS.length); } while (BRANDS.length > 1 && i === lastBrandIdx);
+        lastBrandIdx = i;
+        return BRANDS[i];
+      }
+
+      var TOTAL = CARDS.length;
+
+      var deck = [];
+      var current = null;
+      var drawnHistory = [];
+      var deathOn = false;
+      var vessel = 0;
+      var deathApplied = false;
+      var animating = false;
+      var pendingCard = null;
+      var suspenseEnd = 0;
+      var suspenseInterval = null;
+      var lastSecondShown = null;
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var hasStartedFirstDraw = false;
+      var fsMode = false;
+      var nativeFs = false;
+      var fsNotice = "";
+      var fsNoticeCls = "";
+
+      var el = {};
+      ["remainCount","drawnCount","progressBar","deathPanel","deathSwitch","vesselCount","banner",
+       "stage","cardScene","backHint","cardFront","typeBadge","markBadge","cardOval",
+       "cardName","cardTask","cardFoot","drawBtn","shuffleBtn","historyChips","library",
+       "vesselMinus","vesselPlus","vesselReset","suspenseBadge","logoPanel","logoBox","logoHint","revealBtn","logoAnswer",
+       "fsBtn","fsHud","fsStatus","fsExit"].forEach(function (id) { el[id] = document.getElementById(id); });
+
+      function shuffled(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      function vibrate(pattern) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} } }
+
+      function setBanner(html, cls) {
+        el.banner.className = "banner" + (cls ? " " + cls : "");
+        el.banner.innerHTML = html;
+      }
+      function updateVessel(pop) {
+        el.vesselCount.innerHTML = vessel + " <small>ly</small>";
+        syncFsHud();
+        if (pop && !reducedMotion) {
+          el.vesselCount.classList.remove("pop");
+          void el.vesselCount.offsetWidth;
+          el.vesselCount.classList.add("pop");
+        }
+      }
+      function updateStats() {
+        el.remainCount.textContent = deck.length;
+        el.drawnCount.textContent = TOTAL - deck.length;
+        el.progressBar.style.width = ((TOTAL - deck.length) / TOTAL * 100) + "%";
+        if (deck.length === 0 && current) {
+          el.drawBtn.textContent = "XÁO LẠI CHƠI TIẾP";
+        } else if (current) {
+          el.drawBtn.textContent = "RÚT LÁ TIẾP";
+        } else {
+          el.drawBtn.textContent = "RÚT THẺ";
+        }
+      }
+      function renderHistory() {
+        if (!drawnHistory.length) {
+          el.historyChips.innerHTML = '<span class="history-empty">Chưa rút lá nào, cả bàn đang chờ đó.</span>';
+          return;
+        }
+        el.historyChips.innerHTML = drawnHistory.slice(-8).reverse().map(function (c) {
+          return '<span class="chip"><span class="dot" style="background:' + TYPES[c.t].dot + '"></span>' +
+            c.n + (c.m === "boc" ? " ✳" : " +") + "</span>";
+        }).join("");
+      }
+      function renderCard(card) {
+        var meta = TYPES[card.t];
+        el.cardFront.style.background = meta.bg;
+        el.cardFront.style.color = meta.ink;
+        el.typeBadge.textContent = meta.label;
+        el.markBadge.textContent = card.m === "boc" ? "✳ BỘC" : "+ KÍCH";
+        el.markBadge.className = "mark-badge" + (card.m === "boc" ? " boc" : "");
+        el.cardOval.style.background = meta.oval;
+        el.cardOval.innerHTML = ICONS[card.t] ||
+          '<span class="glyph" style="color:' + meta.glyphColor + '">' + meta.glyph + "</span>";
+        el.cardName.textContent = card.n;
+        el.cardTask.textContent = "→ " + card.d;
+        el.cardFoot.textContent = meta.label + " · " + meta.desc;
+        var isBrand = !!card.brand;
+        el.cardFront.classList.toggle("brand-mode", isBrand);
+        if (isBrand) {
+          var brand = pickBrand();
+          el.logoBox.innerHTML = brand.svg;
+          el.logoHint.textContent = "Gợi ý: " + brand.cat;
+          el.logoAnswer.textContent = "Đáp án: " + brand.name;
+          el.logoAnswer.hidden = true;
+          el.revealBtn.hidden = false;
+          el.logoPanel.hidden = false;
+        } else {
+          el.logoPanel.hidden = true;
+        }
+        el.cardScene.setAttribute("aria-label", "Lá " + meta.label + ": " + card.n + ". " + card.d + ". Chạm để rút lá tiếp.");
+      }
+      function confettiBurst() {
+        if (reducedMotion) return;
+        var colors = ["#ffd23f", "#7fc8c8", "#f2542d", "#128a40", "#2f3fc0", "#ffffff"];
+        for (var i = 0; i < 28; i++) {
+          var p = document.createElement("div");
+          p.className = "confetti";
+          p.style.background = colors[i % colors.length];
+          p.style.left = (15 + Math.random() * 70) + "%";
+          p.style.top = "38%";
+          el.stage.appendChild(p);
+          var dx = (Math.random() - 0.5) * 320;
+          var dy = 120 + Math.random() * 260;
+          var rot = (Math.random() - 0.5) * 720;
+          p.animate([
+            { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+            { transform: "translate(" + dx + "px," + dy + "px) rotate(" + rot + "deg)", opacity: 0 }
+          ], { duration: 950 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = (function (node) {
+            return function () { node.remove(); };
+          })(p);
+        }
+      }
+      function applyDeath(card) {
+        deathApplied = true;
+        if (card.m === "kich") {
+          vessel += 1;
+          fsNotice = "+ KÍCH! Vật chứa: " + vessel + " ly";
+          fsNoticeCls = "kich";
+          updateVessel(true);
+          setBanner('<span><span class="big">+ KÍCH!</span> Rót thêm 1 ly vào vật chứa chung — đang tích trữ <b>' + vessel + " ly</b>.</span>", "kich");
+          vibrate(60);
+        } else {
+          var amount = vessel;
+          vessel = 0;
+          fsNoticeCls = "boc";
+          if (amount > 0) {
+            fsNotice = "✳ BỘC! Uống cạn " + amount + " ly";
+            updateVessel(true);
+            setBanner('<span><span class="big">✳ BỘC!</span> Uống cạn vật chứa: <span class="big">' + amount + " ly</span> — zô đi, không chừa giọt nào!</span>", "boc");
+            confettiBurst();
+            vibrate([90, 60, 160]);
+          } else {
+            fsNotice = "✳ BỘC! Vật chứa trống (0 ly)";
+            updateVessel(true);
+            setBanner('<span><span class="big">✳ BỘC!</span> Nhưng vật chứa đang trống trơn (0 ly) — thoát nạn trong gang tấc!</span>', "boc");
+            vibrate([60, 40, 60]);
+          }
+        }
+        syncFsHud();
+      }
+      function afterDraw(card) {
+        drawnHistory.push(card);
+        renderHistory();
+        updateStats();
+        if (deathOn) {
+          applyDeath(card);
+        } else {
+          deathApplied = false;
+          var markText = card.m === "boc" ? "dấu sao (bộc)" : "dấu + (kích)";
+          if (deck.length === 0) {
+            fsNotice = "Hết bài! Chạm lá bài để xáo lại chơi tiếp.";
+            fsNoticeCls = "empty";
+            setBanner("<span>Lá cuối cùng rồi — <b>hết bài!</b> Bấm <b>XÁO LẠI CHƠI TIẾP</b> để làm vòng mới.</span>", "empty");
+          } else {
+            setBanner("<span>Lá này mang " + markText + ". Bật <b>death-mode</b> nếu cả bàn muốn chơi tới bến.</span>");
+          }
+        }
+        if (deathOn && deck.length === 0) {
+          el.banner.innerHTML += "<br /><b>Hết bài rồi!</b> Xáo lại để chơi tiếp nhé.";
+          fsNotice += " · Hết bài, chạm lá để xáo lại.";
+        }
+        syncFsHud();
+      }
+      /* Hồi hộp: lá úp rung + đếm ngược ngẫu nhiên 3-8 giây rồi mới lật.
+         Chạm vào lá bài (hoặc bấm RÚT THẺ) trong lúc chờ để lật ngay. */
+      function startSuspense(card) {
+        pendingCard = card;
+        fsNotice = "";
+        fsNoticeCls = "";
+        syncFsHud();
+        animating = true;
+        el.drawBtn.disabled = true;
+        el.shuffleBtn.disabled = true;
+        el.drawBtn.textContent = "ĐANG HỒI HỘP…";
+        el.cardScene.classList.add("suspense");
+        el.cardScene.classList.remove("intense");
+        el.suspenseBadge.hidden = false;
+        hasStartedFirstDraw = true;
+        el.backHint.hidden = false;
+        el.backHint.textContent = "Chạm vào lá bài để lật ngay!";
+        el.cardScene.setAttribute("aria-label", "Lá bài đang úp, sắp lật. Chạm để lật ngay.");
+        setBanner("<span>Hồi hộp chưa? Lá bài sẽ lật trong <b>vài giây</b> nữa — chạm vào lá bài nếu không muốn chờ.</span>", "kich");
+        suspenseEnd = Date.now() + 3000 + Math.random() * 5000;
+        lastSecondShown = null;
+        suspenseTick();
+        suspenseInterval = setInterval(suspenseTick, 100);
+      }
+      function suspenseTick() {
+        var remain = suspenseEnd - Date.now();
+        if (remain <= 0) { revealPending(); return; }
+        var s = Math.ceil(remain / 1000);
+        if (s !== lastSecondShown) {
+          lastSecondShown = s;
+          el.suspenseBadge.textContent = s;
+          if (!reducedMotion) {
+            el.suspenseBadge.classList.remove("tick");
+            void el.suspenseBadge.offsetWidth;
+            el.suspenseBadge.classList.add("tick");
+          }
+          if (s <= 2) el.cardScene.classList.add("intense");
+          vibrate(18);
+        }
+      }
+      function revealPending() {
+        if (!pendingCard) return;
+        if (suspenseInterval) { clearInterval(suspenseInterval); suspenseInterval = null; }
+        var card = pendingCard;
+        pendingCard = null;
+        current = card;
+        deathApplied = false;
+        el.cardScene.classList.remove("suspense", "intense");
+        el.suspenseBadge.hidden = true;
+        el.backHint.textContent = "Chạm để rút lá tiếp";
+        renderCard(card);
+        requestAnimationFrame(function () { el.cardScene.classList.add("flipped"); });
+        animating = false;
+        el.drawBtn.disabled = false;
+        el.shuffleBtn.disabled = false;
+        afterDraw(card);
+        vibrate(35);
+      }
+      function draw() {
+        if (pendingCard) { revealPending(); return; }
+        if (animating) return;
+        if (deck.length === 0) { reshuffle(true); return; }
+        var card = deck.pop();
+        if (el.cardScene.classList.contains("flipped")) {
+          animating = true;
+          el.drawBtn.disabled = true;
+          el.shuffleBtn.disabled = true;
+          el.cardScene.classList.remove("flipped");
+          setTimeout(function () { startSuspense(card); }, reducedMotion ? 0 : 330);
+        } else {
+          startSuspense(card);
+        }
+      }
+      function reshuffle(fromEmpty) {
+        if (animating) return;
+        fsNotice = "";
+        fsNoticeCls = "";
+        syncFsHud();
+        deck = shuffled(CARDS);
+        current = null;
+        drawnHistory = [];
+        deathApplied = false;
+        el.cardScene.classList.remove("flipped", "suspense", "intense");
+        el.suspenseBadge.hidden = true;
+        if (hasStartedFirstDraw) {
+          el.backHint.hidden = true;
+        } else {
+          el.backHint.hidden = false;
+          el.backHint.textContent = "Chạm để rút lá đầu tiên";
+        }
+        el.cardScene.setAttribute("aria-label", "Chạm để rút thẻ");
+        if (!reducedMotion) {
+          el.cardScene.classList.remove("shuffling");
+          void el.cardScene.offsetWidth;
+          el.cardScene.classList.add("shuffling");
+        }
+        renderHistory();
+        updateStats();
+        setBanner(fromEmpty
+          ? "<span>Đã xáo lại đủ <b>" + TOTAL + " lá</b>. Vòng mới bắt đầu, zô đi!</span>"
+          : "<span>Đã xáo lại bộ bài <b>" + TOTAL + " lá</b>" + (deathOn ? ", vật chứa vẫn giữ nguyên <b>" + vessel + " ly</b>" : "") + ". Rút lá đầu tiên nào!</span>");
+        vibrate(40);
+      }
+
+      /* Toàn màn hình chỉ hiện lá bài: dùng Fullscreen API nếu được,
+         không được (iframe chặn, iPhone Safari) thì vẫn phóng to lá bài và ẩn UI. */
+      function syncFsHud() {
+        if (!fsMode) return;
+        var parts = [];
+        if (fsNotice) parts.push(fsNotice);
+        if (deathOn && fsNoticeCls !== "kich" && fsNoticeCls !== "boc") {
+          parts.push("Vật chứa: " + vessel + " ly");
+        }
+        if (!parts.length) { el.fsStatus.hidden = true; return; }
+        el.fsStatus.hidden = false;
+        el.fsStatus.textContent = parts.join(" · ");
+        el.fsStatus.className = "fs-status" + (fsNoticeCls ? " " + fsNoticeCls : "");
+      }
+      function enterFs() {
+        fsMode = true;
+        document.body.classList.add("fs-mode");
+        el.fsHud.hidden = false;
+        window.scrollTo(0, 0);
+        syncFsHud();
+        vibrate(30);
+        var root = document.documentElement;
+        try {
+          var p = null;
+          if (root.requestFullscreen) p = root.requestFullscreen({ navigationUI: "hide" });
+          else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {
+          try {
+            if (root.requestFullscreen) {
+              var p2 = root.requestFullscreen();
+              if (p2 && p2.catch) p2.catch(function () {});
+            }
+          } catch (e2) {}
+        }
+      }
+      function exitFs() {
+        if (!fsMode) return;
+        fsMode = false;
+        nativeFs = false;
+        document.body.classList.remove("fs-mode");
+        el.fsHud.hidden = true;
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        } catch (e) {}
+      }
+      function onNativeFsChange() {
+        var native = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (native) { nativeFs = true; return; }
+        if (nativeFs && fsMode) {
+          /* Người chơi thoát bằng Esc / cử chỉ hệ thống */
+          fsMode = false;
+          nativeFs = false;
+          document.body.classList.remove("fs-mode");
+          el.fsHud.hidden = true;
+        }
+      }
+      el.fsBtn.addEventListener("click", enterFs);
+      el.fsExit.addEventListener("click", function (e) { e.stopPropagation(); exitFs(); });
+      /* Chạm ra ngoài lá bài cũng thoát toàn màn hình, khỏi bị kẹt không thấy nút */
+      document.addEventListener("click", function (e) {
+        if (!fsMode) return;
+        if (e.target.closest && e.target.closest(".card-scene, .fs-exit, .fs-btn")) return;
+        exitFs();
+      });
+      document.addEventListener("fullscreenchange", onNativeFsChange);
+      document.addEventListener("webkitfullscreenchange", onNativeFsChange);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && fsMode && !nativeFs) exitFs();
+      });
+
+      el.revealBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        el.revealBtn.hidden = true;
+        el.logoAnswer.hidden = false;
+        vibrate(40);
+      });
+      el.drawBtn.addEventListener("click", draw);
+      el.shuffleBtn.addEventListener("click", function () { reshuffle(false); });
+      el.cardScene.addEventListener("click", draw);
+      el.cardScene.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); }
+      });
+
+      el.deathSwitch.addEventListener("click", function () {
+        deathOn = !deathOn;
+        el.deathSwitch.setAttribute("aria-checked", deathOn ? "true" : "false");
+        el.deathPanel.classList.toggle("on", deathOn);
+        if (deathOn) {
+          if (current && !deathApplied) {
+            applyDeath(current);
+          } else {
+            fsNotice = "";
+            fsNoticeCls = "";
+            setBanner("<span><b>Death-mode đã bật!</b> Chuẩn bị vật chứa chung — lá dấu <b>+</b> rót thêm 1 ly, lá dấu <b>sao</b> uống cạn.</span>", "kich");
+          }
+          vibrate([50, 40, 90]);
+        } else {
+          fsNotice = "";
+          fsNoticeCls = "";
+          setBanner("<span>Đã tắt death-mode. Vật chứa đang có <b>" + vessel + " ly</b>, bật lại lúc nào cũng được.</span>");
+        }
+        syncFsHud();
+      });
+      el.vesselPlus.addEventListener("click", function () { vessel += 1; updateVessel(true); });
+      el.vesselMinus.addEventListener("click", function () { vessel = Math.max(0, vessel - 1); updateVessel(true); });
+      el.vesselReset.addEventListener("click", function () { vessel = 0; updateVessel(true); });
+
+      /* Thư viện toàn bộ bài, gom theo loại */
+      (function buildLibrary() {
+        var order = ["cuong", "chien", "tro", "thuc"];
+        el.library.innerHTML = order.map(function (key) {
+          var meta = TYPES[key];
+          var items = CARDS.filter(function (c) { return c.t === key; }).map(function (c) {
+            return "<li><b>" + c.n + "</b> — " + c.d + (c.brand ? " (web hiện logo ngẫu nhiên để đoán)" : "") +
+              ' <span class="lib-mark">' + (c.m === "boc" ? "✳ bộc" : "+ kích") + "</span></li>";
+          }).join("");
+          var count = CARDS.filter(function (c) { return c.t === key; }).length;
+          return '<div class="lib-group"><h3><span class="dot" style="background:' + meta.dot + '"></span>' +
+            meta.label + " — " + meta.desc + " (" + count + ' lá)</h3><ul class="lib-list">' + items + "</ul></div>";
+        }).join("");
+      })();
+
+      deck = shuffled(CARDS);
+      updateStats();
+      updateVessel(false);
+      renderHistory();
+    </script>
+  </body>
+</html>
