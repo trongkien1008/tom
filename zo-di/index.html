@@ -251,7 +251,10 @@
       .confetti { position: absolute; z-index: 3; width: 10px; height: 16px; pointer-events: none; border: 2px solid rgba(18,49,46,.6); }
 
       /* ---------- Nút hành động ---------- */
-      .actions { flex: none; display: flex; gap: 10px; }
+      /* margin-top cộng với gap 8px của .play tạo ~26px trống dưới lá bài,
+         đủ tách khỏi bóng đổ và hai lá lót xoay nghiêng phía sau;
+         .stage tự co lại nên màn chơi vẫn vừa một màn hình dọc. */
+      .actions { flex: none; display: flex; gap: 10px; margin-top: 18px; }
       .draw-btn {
         flex: 1; min-height: 60px; border: 4px solid #12312e; border-radius: 20px;
         background: #ffd23f; color: #12312e; font-size: 22px; font-weight: 900;
